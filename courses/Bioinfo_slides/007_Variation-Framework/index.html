@@ -1,0 +1,390 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Songtao Gui">
+
+    
+
+    
+    
+    <meta name="keywords" content="Undef">
+    <title>Undef</title>
+    
+
+    <link rel="icon" href="/assets/favicon.svg">
+
+    <!-- Dark mode -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+    <script>
+        function addDarkmodeWidget()
+        {
+            const options = {
+                top: 'unset',
+                bottom: 'unset', /* default: '32px' */
+                right: 'unset', /* default: '32px' */
+                left: '50px', /* default: 'unset' */
+                time: '.0s', /* default: '0.3s' */
+                mixColor: '#fff', /* default: '#fff' */
+                backgroundColor: '#fff', /* default: '#fff' */
+                buttonColorDark: '#100f2c', /* default: '#100f2c' */
+                buttonColorLight: '#fff', /* default: '#fff' */
+                saveInCookies: true, /* default: true, */
+                label: '🌓', /* default: '' */
+                autoMatchOsTheme: true /* default: true */
+            };
+            new Darkmode(options).showWidget();
+        };
+        window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
+    </script> -->
+    
+<link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.5.1/leaflet.css" crossorigin=anonymous>
+<link rel="stylesheet" href="/libs/fonts/site-fonts.css">
+<!-- locally served -->
+<link rel="stylesheet" href="/css/pure.css">
+<link rel=stylesheet href="/libs/academic/academic.min.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/extra.css">
+<link rel=stylesheet href="/css/codeset.css">
+<link rel=stylesheet href="/css/admonition.css">
+<link rel=stylesheet href="/css/cv.css">
+<link rel=stylesheet href="/css/search-box.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+<link rel=stylesheet href="/css/vega.css">
+
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!-- nutshell + highlight + katex + plotly -->
+
+
+
+
+
+
+ 
+<!-- end for isnotdef revealslide -->
+
+
+<!-- end for isdef revealslide -->
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"
+        integrity="sha256-Md1qLToewPeKjfAHU1zyPwOutccPAm5tahnaw7Osw0A=" crossorigin=anonymous async></script>
+</head>
+
+<body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
+    <!-- Swiftype -->
+    <script type="text/javascript">
+        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
+        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
+        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
+        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
+        
+        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
+    </script>
+    
+     <!-- control the navbar of my blog -->
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
+    <div class=container>
+        <!-- Main name -->
+        <div class="d-none d-lg-inline-flex">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Button for narrow mode -->
+        <button type=button class=navbar-toggler data-toggle=collapse data-target=#navbar-content aria-controls=navbar
+            aria-expanded=false aria-label="Toggle navigation">
+            <span><i class="fas fa-bars"></i></span>
+        </button>
+        <!-- Main name for mobile mode -->
+        <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Menu items -->
+        <div class="navbar-collapse main-menu-item collapse justify-content-start" id=navbar-content>
+            <ul class="navbar-nav d-md-inline-flex">
+                <li class=nav-item><a class=nav-link href="/posts/"><span>Posts</span></a></li>
+                <li class=nav-item><a class=nav-link href="/courses/"><span>Courses</span></a></li>
+                <li class=nav-item><a class=nav-link href="/notebooks/"><span>Notebooks</span></a></li>
+                <li class=nav-item><a class=nav-link href="/cv/"><span>CurriculumVitae</span></a></li>
+                <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
+            </ul>
+        </div>
+        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div> -->
+        <!-- 基于bing site搜索: -->
+        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+            <form action="https://bing.com/search" id="searchForm">
+                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            </form>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div>
+        <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
+        <div class="nav-icon">
+            <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
+                src="/assets/img/giant.svg"></span></a>
+            <a class=nav-linksmall href="/achievements/" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/achievement.svg"></span></a>
+            <a class=nav-linksmall href="/feed.xml" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/rss.svg"></span></a>
+            <a class=nav-linksmall href="/musics" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/music.svg"></span></a>
+        </div>
+
+    </div>
+</nav> 
+
+    <span class="js-widget-page d-none"></span>
+
+    
+    <article class=article>
+        <div class="article-container pt-3">
+             <h1>Undef</h1> 
+        </div>
+        
+        <div class="article-container">
+            <!-- 关闭article-style, 不然跟nutshell不兼容 -->
+            <!-- <div class="gst-style"> -->
+            <div class="layout-main">
+                <!-- <div class="article-style"> -->
+                
+                
+                
+<div class="franklin-content"><h1 id="007_遗传变异从_snp_检出到作物育种"><a href="#007_遗传变异从_snp_检出到作物育种" class="header-anchor">007 遗传变异：从 SNP 检出到作物育种</a></h1>
+<h2 id="课程目标"><a href="#课程目标" class="header-anchor">课程目标</a></h2>
+<p>建立“变异类型—测序信号—统计证据—生物学效应—育种决策”的完整链条；重点掌握 SNP 的发现、genotyping、过滤与验证。</p>
+<h2 id="详细框架"><a href="#详细框架" class="header-anchor">详细框架</a></h2>
+<ol>
+<li><p>变异定义与层级：SNP、MNP、indel、SV、CNV、倒位、易位、重复扩增、线粒体/叶绿体变异、体细胞嵌合；按尺度、频率、来源和功能分类。</p>
+</li>
+<li><p>变异来源：复制错误、重组、转座子、DNA 损伤修复、诱变、杂交与基因渗入、多倍化；区分生殖系、体细胞、环境诱导和测序/比对伪影。</p>
+</li>
+<li><p>生物学与农业意义：等位基因、杂合度、连锁不平衡、编码/调控影响；抗病、开花期、株高、产量、品质和胁迫适应案例。</p>
+</li>
+<li><p>SNP 检出原理：FASTQ/QC → 比对（BWA-MEM2/minimap2）→ BAM 排序与去重复 → 局部重组装/候选 haplotype → variant likelihood → VCF；覆盖度、碱基质量、比对质量、链偏好和重复区。</p>
+</li>
+<li><p>GATK 经典流程：HaplotypeCaller GVCF、GenomicsDBImport、GenotypeGVCFs、VQSR/硬过滤；解释 joint genotyping 的必要性、PL/DP/GQ/AD、缺失与等位基因平衡。补充植物多倍体参数与参考基因组偏差。</p>
+</li>
+<li><p>群体 genotyping：低深度测序、GBS、RAD-seq、芯片、skim-seq；联合调用、缺失填补、参考面板、imputation 质量；区分“发现变异”和“对样本定型”。</p>
+</li>
+<li><p>QC 与验证：MAF、missingness、depth、heterozygosity、Hardy–Weinberg（谨慎用于自交/结构化作物）、亲缘关系、重复样本、Sanger/芯片验证。</p>
+</li>
+<li><p>应用：群体结构、GWAS、QTL、选择信号、遗传多样性、分子标记辅助选择、基因组选择、品种鉴定与种质资源管理。</p>
+</li>
+<li><p>新进展：长读长 SV、pangenome graph、复杂嵌合变异、单细胞/组织嵌合、AI variant calling、表型—变异联合预测；讨论可解释性、基准数据和未来验证。</p>
+</li>
+</ol>
+<h2 id="实践与考核"><a href="#实践与考核" class="header-anchor">实践与考核</a></h2>
+<ul>
+<li><p>实践：对一批水稻/玉米样本完成 BAM→VCF→过滤→PCA；比较不同 DP/MAF 阈值对下游结果的影响。</p>
+</li>
+<li><p>必考：VCF 核心字段、GVCF/joint calling、质量过滤与伪阳性来源。</p>
+</li>
+<li><p>讨论：为什么“更多 SNP”不等于“更好的育种标记”？</p>
+</li>
+</ul>
+<h2 id="参考与素材"><a href="#参考与素材" class="header-anchor">参考与素材</a></h2>
+<p>GATK Best Practices、Li &amp; Durbin &#40;2009&#41;、McKenna et al. &#40;2010&#41;、DePristo et al. &#40;2011&#41;、1000 Genomes、Pangenome 项目；素材以 IGV 截图、VCF 字段卡片和作物变异示意图为主。</p>
+<h2 id="分课与制作计划待确认不生成幻灯片"><a href="#分课与制作计划待确认不生成幻灯片" class="header-anchor">分课与制作计划（待确认，不生成幻灯片）</a></h2>
+<p>建议 <strong>6 学时 / 65–75 页</strong>：变异与生物意义 40 分钟、读段证据 40 分钟、GATK 与联合定型 80 分钟、作物 QC/应用 50 分钟、SV/图基因组/AI 60 分钟。本科掌握二倍体 SNP 链条，研究生增加倍性、结构变异和基准评估。</p>
+<h3 id="gatk_必讲算法链条"><a href="#gatk_必讲算法链条" class="header-anchor">GATK 必讲算法链条</a></h3>
+<ol>
+<li><p>候选活动区域：由与参考不一致的证据定位，不等于已经判定变异。</p>
+</li>
+<li><p>局部单倍型重组装：将 reads 的局部序列关系表示为图，提出候选 haplotype；区分与一般“重新比对”的差别。</p>
+</li>
+<li><p>read–haplotype 似然：用 Pair-HMM 的匹配/插入/删除状态解释测序错误与 indel。</p>
+</li>
+<li><p>基因型似然与后验：<code>P&#40;G|D&#41; ∝ P&#40;D|G&#41;P&#40;G&#41;</code>；似然不是后验，PL 是相对 Phred-scaled likelihood，GQ 与 DP 不是同义词。</p>
+</li>
+<li><p>gVCF 保存非变异区域参考置信信息，便于跨样本联合定型；不是把每个样本 VCF 简单求并集。</p>
+</li>
+<li><p>讲清 read groups、排序、重复标记、参考索引和版本一致性。若实施 BQSR，植物缺少可靠 known-sites 时不能直接套用人类资源；训练/bootstrapping 必须防止循环偏差。</p>
+</li>
+<li><p>VQSR 依赖可靠训练资源和变异数量，许多作物小项目需有理由地采用硬过滤；阈值须由分布、验证集和目标任务决定，不教授“万能过滤参数”。</p>
+</li>
+</ol>
+<h3 id="植物倍性专题"><a href="#植物倍性专题" class="header-anchor">植物倍性专题</a></h3>
+<p>二倍体双等位基因有 0/0、0/1、1/1；四倍体还有等位剂量。要区分同源多倍体与异源多倍体、等位与同源亚基因组差异、分离规律与局部拷贝数。设置 caller 的 ploidy 并不能解决所有错配；联合样本倍性与染色体倍性需核对。高度自交材料中高杂合区域首先排查 paralog 合并与参考问题。</p>
+<h3 id="sv_嵌合与_ai单独设计证据图"><a href="#sv_嵌合与_ai单独设计证据图" class="header-anchor">SV / 嵌合与 AI：单独设计证据图</a></h3>
+<table><tr><th align="right">类型</th><th align="right">信号</th><th align="right">必讲局限</th></tr><tr><td align="right">缺失/重复/CNV</td><td align="right">depth、split reads、discordant pairs</td><td align="right">重复区域与 GC 影响深度；平衡重排未必改变拷贝数</td></tr><tr><td align="right">倒位/易位/复杂重排</td><td align="right">跨断点 reads、长读长/组装对齐</td><td align="right">多断点不能总分解成独立小 indel</td></tr><tr><td align="right">组织嵌合</td><td align="right">低等位比例、组织间差异</td><td align="right">污染、拷贝数和错配可模拟嵌合；需独立组织/技术验证</td></tr><tr><td align="right">图基因组调用</td><td align="right">多路径映射、图上单倍型</td><td align="right">降低部分参考偏差，但图的代表性和坐标互通仍是问题</td></tr><tr><td align="right">AI 调用器</td><td align="right">局部多信号学习与概率评分</td><td align="right">植物/倍性/平台 domain shift；不能把人类基准精度照搬</td></tr></table>
+<h3 id="实践数据与验收计划"><a href="#实践数据与验收计划" class="header-anchor">实践数据与验收计划</a></h3>
+<ul>
+<li><p>提供小染色体区间 BAM、匹配参考、带真值的模拟 VCF；把“教学模拟”与真实样本明确分开。</p>
+</li>
+<li><p>手算 1 个二倍体位点：基于 AD、误差率比较候选基因型，再观察 PL/GQ 与 posterior 的关系。</p>
+</li>
+<li><p>交付每一步输入/输出/参数、样本缺失热图、Ti/Tv 诊断、深度/等位平衡图和 3 个 IGV 证据页。Ti/Tv 不设跨物种统一达标线。</p>
+</li>
+<li><p>应用作业：把一个耐盐候选 SNP 转成 KASP 标记计划，说明连锁不等于因果、跨群体验证和背景依赖。</p>
+</li>
+<li><p>参考入口：<a href="https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels">https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels</a>。新技术专题用来源与检索日期标记，不把展望写成已解决问题。</p>
+</li>
+</ul>
+
+
+</div>
+<!-- article style -->
+
+
+ <!-- add comments to page -->
+<hr>
+<script src="https://utteranc.es/client.js"
+    repo="songtaogui/blog_comments"
+    issue-term="pathname"
+    theme="github-light"
+    crossorigin="anonymous"
+    async>
+</script>
+
+<hr> 
+
+<div class="container">
+    
+    <footer class="site-footer">
+        <p class="powered-by">
+          <script type="text/javascript" src="//rf.revolvermaps.com/0/0/4.js?i=5jnkqismgmy&amp;m=5&amp;h=128&amp;c=baff00&amp;r=0" async="async"></script><br>
+            Total visits: <span id="busuanzi_value_site_pv"></span>.<br>
+            Built with <a href="https://franklinjl.org" target="_blank" rel="noopener">Franklin.jl</a> and <a
+                href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
+            Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+            Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
+            <strong>&copy; Songtao Gui</strong>. Last modified: October 29, 2026.
+          </p>
+    </footer>
+    
+</div>
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+
+
+
+</div>
+
+<!--article container -->
+</article>
+
+
+<!-- CONTENT ENDS HERE -->
+
+
+
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js
+    integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js
+    integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js
+    integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin=anonymous></script>
+<script src="/libs/academic/academic.min.js"></script>
+<script src="/libs/pure/ui.js"></script>
+
+</body>
+
+ <!-- add back to top button to the end of the page -->
+<a class="js-back-to-top back-to-top-button" href="#">
+    <img src="/assets/img/up.svg" style="width: 100px;">
+</a>
+<!-- <button class="js-back-to-top back-to-top-button" title="BackToTop">︽</button> -->
+<script src="https://cdn.staticfile.org/jquery/2.2.4/jquery.min.js"></script>
+<script>
+    $(function () {
+        var $win = $(window);
+        var $backToTop = $('.js-back-to-top');
+        // show the button when the user scrolls past 100 pixels
+        $win.scroll(function () {
+            if ($win.scrollTop() > 100) {
+                $backToTop.show();
+            } else {
+                $backToTop.hide();
+            }
+        });
+        // when the user clicks on the button, scroll to the top of the document
+        $backToTop.click(function () {
+            $('html, body').animate({
+                scrollTop: 0
+            }, 200);
+        });
+    });
+</script>
+<style>
+    /* back to top button */
+    .back-to-top-button {
+        display: none;
+        position: fixed;
+        width: 50px;
+        bottom: 3%;
+        right: 3%;
+        z-index: 99;
+        font-size: 15px;
+        border: 0px solid #696969;
+        background-color: #fff;
+        color: #222222;
+        outline: none;
+        cursor: pointer;
+        padding: 7px;
+        border-radius: 40px;
+    }
+
+    .back-to-top-button:hover {
+        background-color: #c0dbf5;
+        color: #fff;
+    }
+</style> 
+
+
+</html>
+
+
+

@@ -1,0 +1,390 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Songtao Gui">
+
+    
+
+    
+    
+    <meta name="keywords" content="Undef">
+    <title>Undef</title>
+    
+
+    <link rel="icon" href="/assets/favicon.svg">
+
+    <!-- Dark mode -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+    <script>
+        function addDarkmodeWidget()
+        {
+            const options = {
+                top: 'unset',
+                bottom: 'unset', /* default: '32px' */
+                right: 'unset', /* default: '32px' */
+                left: '50px', /* default: 'unset' */
+                time: '.0s', /* default: '0.3s' */
+                mixColor: '#fff', /* default: '#fff' */
+                backgroundColor: '#fff', /* default: '#fff' */
+                buttonColorDark: '#100f2c', /* default: '#100f2c' */
+                buttonColorLight: '#fff', /* default: '#fff' */
+                saveInCookies: true, /* default: true, */
+                label: '🌓', /* default: '' */
+                autoMatchOsTheme: true /* default: true */
+            };
+            new Darkmode(options).showWidget();
+        };
+        window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
+    </script> -->
+    
+<link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.5.1/leaflet.css" crossorigin=anonymous>
+<link rel="stylesheet" href="/libs/fonts/site-fonts.css">
+<!-- locally served -->
+<link rel="stylesheet" href="/css/pure.css">
+<link rel=stylesheet href="/libs/academic/academic.min.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/extra.css">
+<link rel=stylesheet href="/css/codeset.css">
+<link rel=stylesheet href="/css/admonition.css">
+<link rel=stylesheet href="/css/cv.css">
+<link rel=stylesheet href="/css/search-box.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+<link rel=stylesheet href="/css/vega.css">
+
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!-- nutshell + highlight + katex + plotly -->
+
+
+
+
+
+
+ 
+<!-- end for isnotdef revealslide -->
+
+
+<!-- end for isdef revealslide -->
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"
+        integrity="sha256-Md1qLToewPeKjfAHU1zyPwOutccPAm5tahnaw7Osw0A=" crossorigin=anonymous async></script>
+</head>
+
+<body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
+    <!-- Swiftype -->
+    <script type="text/javascript">
+        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
+        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
+        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
+        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
+        
+        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
+    </script>
+    
+     <!-- control the navbar of my blog -->
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
+    <div class=container>
+        <!-- Main name -->
+        <div class="d-none d-lg-inline-flex">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Button for narrow mode -->
+        <button type=button class=navbar-toggler data-toggle=collapse data-target=#navbar-content aria-controls=navbar
+            aria-expanded=false aria-label="Toggle navigation">
+            <span><i class="fas fa-bars"></i></span>
+        </button>
+        <!-- Main name for mobile mode -->
+        <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Menu items -->
+        <div class="navbar-collapse main-menu-item collapse justify-content-start" id=navbar-content>
+            <ul class="navbar-nav d-md-inline-flex">
+                <li class=nav-item><a class=nav-link href="/posts/"><span>Posts</span></a></li>
+                <li class=nav-item><a class=nav-link href="/courses/"><span>Courses</span></a></li>
+                <li class=nav-item><a class=nav-link href="/notebooks/"><span>Notebooks</span></a></li>
+                <li class=nav-item><a class=nav-link href="/cv/"><span>CurriculumVitae</span></a></li>
+                <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
+            </ul>
+        </div>
+        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div> -->
+        <!-- 基于bing site搜索: -->
+        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+            <form action="https://bing.com/search" id="searchForm">
+                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            </form>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div>
+        <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
+        <div class="nav-icon">
+            <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
+                src="/assets/img/giant.svg"></span></a>
+            <a class=nav-linksmall href="/achievements/" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/achievement.svg"></span></a>
+            <a class=nav-linksmall href="/feed.xml" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/rss.svg"></span></a>
+            <a class=nav-linksmall href="/musics" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/music.svg"></span></a>
+        </div>
+
+    </div>
+</nav> 
+
+    <span class="js-widget-page d-none"></span>
+
+    
+    <article class=article>
+        <div class="article-container pt-3">
+             <h1>Undef</h1> 
+        </div>
+        
+        <div class="article-container">
+            <!-- 关闭article-style, 不然跟nutshell不兼容 -->
+            <!-- <div class="gst-style"> -->
+            <div class="layout-main">
+                <!-- <div class="article-style"> -->
+                
+                
+                
+<div class="franklin-content"><h1 id="008_作物群体遗传学与选择信号"><a href="#008_作物群体遗传学与选择信号" class="header-anchor">008 作物群体遗传学与选择信号</a></h1>
+<h2 id="课程目标"><a href="#课程目标" class="header-anchor">课程目标</a></h2>
+<p>从等位基因频率和群体历史出发，理解作物驯化、迁移、瓶颈、选择与基因流如何塑造基因组，并能选择、计算和解释选择信号指标。</p>
+<h2 id="内容结构"><a href="#内容结构" class="header-anchor">内容结构</a></h2>
+<ol>
+<li><p>群体、基因库、等位基因频率、基因型频率、杂合度、LD、连锁与重组；自交作物与异交作物的差异。</p>
+</li>
+<li><p>Hardy–Weinberg 定律：假设、推导、偏离原因；在自交、近交和群体结构明显的作物中如何谨慎解释。</p>
+</li>
+<li><p>漂变与历史：有限群体、瓶颈、扩张、孤岛效应、奠基者效应；有效群体大小 Ne、繁殖方差、性别比例、多倍体和种子库。</p>
+</li>
+<li><p>演化力：突变、迁移/基因流、自然选择、遗传负荷、背景选择、选择扫荡；驯化综合征与改良选择案例。</p>
+</li>
+<li><p>Fst 与群体分化：Weir–Cockerham、窗口统计、分组与样本量；与 Dxy、PBS、D 等指标联合避免单指标误判。</p>
+</li>
+<li><p>多样性与中性检验：π、Watterson θ、窗口 Δπ、Tajima’s D；解释正/负值与人口史混淆。</p>
+</li>
+<li><p>频谱与似然方法：CLR、SweepFinder/<code>SweeD</code>；XP-CLR 的跨群体优势与 LD/标记密度依赖。</p>
+</li>
+<li><p>单倍型方法：EHH、iHS、XP-EHH；核心思想、标准化、缺失和相位对结果的影响。</p>
+</li>
+<li><p>实际流程：VCF QC → 群体定义 → 窗口统计 → 多指标整合 → 候选区注释 → 候选基因与实验验证；玉米驯化、稻作起源和抗逆选择案例。</p>
+</li>
+<li><p>进阶：pangenome、结构变异、局部祖源、时间序列与机器学习选择扫描；功效评估和模拟验证。</p>
+</li>
+</ol>
+<h2 id="实践考核"><a href="#实践考核" class="header-anchor">实践/考核</a></h2>
+<p>用玉米野生近缘种与地方品种的模拟 VCF，计算 Fst、π、Tajima’s D，比较 CLR/XP-CLR/iHS 的候选区，提交“统计量—假设—混淆因素—验证方案”表。</p>
+<h2 id="参考"><a href="#参考" class="header-anchor">参考</a></h2>
+<p>Wright &#40;1943&#41;、Kimura &#40;1983&#41;、Tajima &#40;1989&#41;、Hudson et al. &#40;1992&#41;、Voight et al. &#40;2006&#41;、Chen et al. &#40;2010&#41;；软件：VCFtools、PLINK、Selscan、SweeD、PopGenome。</p>
+<h2 id="课程边界与进度"><a href="#课程边界与进度" class="header-anchor">课程边界与进度</a></h2>
+<p><strong>群体遗传学</strong>研究频率、历史与演化；<strong>数量遗传学</strong>研究数量性状的遗传分解，两者有关但不能混称。建议 6 学时 / 65 页：数量遗传桥接 35 分钟、演化力 55 分钟、统计量 100 分钟、实践与解释 80 分钟。</p>
+<h3 id="数量遗传桥接新增必修模块"><a href="#数量遗传桥接新增必修模块" class="header-anchor">数量遗传桥接（新增必修模块）</a></h3>
+<ul>
+<li><p><code>P &#61; μ &#43; G &#43; E</code>，加性/显性/上位性与 G×E；方差分解须说明独立/协方差假设。</p>
+</li>
+<li><p>广义遗传力 <code>H²&#61;VG/VP</code> 与狭义遗传力 <code>h²&#61;VA/VP</code>；它们依赖群体、环境和试验设计，不是性状固定常数。</p>
+</li>
+<li><p>育种值、选择差 S、理想条件下 <code>R&#61;h²S</code>；解释为什么 GWAS 显著位点只解释部分遗传方差。</p>
+</li>
+<li><p>LD、亲缘、共祖与遗传力估计连接 010 的 K 矩阵；多环境与随机区组连接 203 的混合模型。</p>
+</li>
+</ul>
+<h3 id="基础推导和术语澄清"><a href="#基础推导和术语澄清" class="header-anchor">基础推导和术语澄清</a></h3>
+<ul>
+<li><p>二等位基因 HWE：随机结合产生 <code>p², 2pq, q²</code>；随机交配并不保证等位频率跨世代不变。</p>
+</li>
+<li><p>Wright–Fisher 示意：<code>Var&#40;Δp&#41;&#61;p&#40;1-p&#41;/&#40;2Ne&#41;</code>；自交、性别比与繁殖方差改变 Ne，Ne 不等于采样数。</p>
+</li>
+<li><p>用户所说“孤岛效应”拆成<strong>隔离/岛屿群体的漂变</strong>与 <strong>island model 的迁移</strong>，不把二者当同一机制。</p>
+</li>
+<li><p>瓶颈是群体规模下降；奠基者效应是少数个体建立新群体；常同时发生但不等义。</p>
+</li>
+</ul>
+<h3 id="选择扫描核心表拟制作_23_张对照页"><a href="#选择扫描核心表拟制作_23_张对照页" class="header-anchor">选择扫描核心表（拟制作 2–3 张对照页）</a></h3>
+<table><tr><th align="right">指标</th><th align="right">计算直觉/输入</th><th align="right">候选方向</th><th align="right">关键限制</th></tr><tr><td align="right">Fst</td><td align="right">群体间相对分化；指定估计量</td><td align="right">高值</td><td align="right">分化也可由漂变/迁移/结构引起；不是选择概率</td></tr><tr><td align="right">π</td><td align="right">每位点平均成对差异</td><td align="right">扫荡区可能降低</td><td align="right">分母使用可调用位点，不能只用 SNP 数</td></tr><tr><td align="right">Δπ / π 比值</td><td align="right">两群体局部多样性差异</td><td align="right">取决于方向定义</td><td align="right">明确 pop1−pop2 或 log 比值；零值与覆盖要处理</td></tr><tr><td align="right">Tajima’s D</td><td align="right">π 与基于分离位点 θW 的标准化差</td><td align="right">正/负均可有意义</td><td align="right">负值可为扩张/纯化选择/扫荡；正值可为结构/瓶颈/平衡选择</td></tr><tr><td align="right">CLR</td><td align="right">位点频率谱相对中性背景的复合似然比</td><td align="right">高值</td><td align="right">背景 SFS、祖先状态、人口史和重组率</td></tr><tr><td align="right">XP-CLR</td><td align="right">跨群体多位点频率变化的复合似然</td><td align="right">高值</td><td align="right">群体定义、遗传距离与局部相关性</td></tr><tr><td align="right">EHH</td><td align="right">核心单倍型周围同质性衰减</td><td align="right">长距离保留</td><td align="right">是核心量，不是单独统一显著性检验</td></tr><tr><td align="right">iHS</td><td align="right">祖先/衍生等位单倍型积分之比并标准化</td><td align="right">大绝对值</td><td align="right">频率标准化、相位；接近固定时功效有限</td></tr><tr><td align="right">XP-EHH</td><td align="right">两群体单倍型同质性积分之比</td><td align="right">有方向的极端值</td><td align="right">先查软件正负方向；群体史和重组率混淆</td></tr></table>
+<h3 id="实践与验证方案"><a href="#实践与验证方案" class="header-anchor">实践与验证方案</a></h3>
+<ul>
+<li><p>固定窗口 bp 长度和可调用区域；同时报告样本量、缺失、有效位点数、重组背景和标准化方式。</p>
+</li>
+<li><p>用中性、瓶颈、扫荡三套模拟数据展示同一指标不同原因；多指标重叠不是独立验证，因为它们共享数据与相关信号。</p>
+</li>
+<li><p>阈值比较：经验分位数只能产生候选，不自动控制 FDR；研究生增加人口史拟合与模拟 null。</p>
+</li>
+<li><p>评分：定义与方向 25&#37;，QC/计算可复现 30&#37;，混淆因素 30&#37;，生物学验证 15&#37;。</p>
+</li>
+<li><p>候选区域结合驯化性状、转录、SV、功能实验与独立材料，不以“窗口内有一个知名基因”结束论证。</p>
+</li>
+<li><p>文档：<a href="https://github.com/szpiech/selscan">https://github.com/szpiech/selscan</a>；经典文献拟补 Tajima 1989、Sabeti et al. 2002/2007、Voight et al. 2006、Chen et al. 2010 的完整书目信息。</p>
+</li>
+</ul>
+
+
+</div>
+<!-- article style -->
+
+
+ <!-- add comments to page -->
+<hr>
+<script src="https://utteranc.es/client.js"
+    repo="songtaogui/blog_comments"
+    issue-term="pathname"
+    theme="github-light"
+    crossorigin="anonymous"
+    async>
+</script>
+
+<hr> 
+
+<div class="container">
+    
+    <footer class="site-footer">
+        <p class="powered-by">
+          <script type="text/javascript" src="//rf.revolvermaps.com/0/0/4.js?i=5jnkqismgmy&amp;m=5&amp;h=128&amp;c=baff00&amp;r=0" async="async"></script><br>
+            Total visits: <span id="busuanzi_value_site_pv"></span>.<br>
+            Built with <a href="https://franklinjl.org" target="_blank" rel="noopener">Franklin.jl</a> and <a
+                href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
+            Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+            Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
+            <strong>&copy; Songtao Gui</strong>. Last modified: October 29, 2026.
+          </p>
+    </footer>
+    
+</div>
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+
+
+
+</div>
+
+<!--article container -->
+</article>
+
+
+<!-- CONTENT ENDS HERE -->
+
+
+
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js
+    integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js
+    integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js
+    integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin=anonymous></script>
+<script src="/libs/academic/academic.min.js"></script>
+<script src="/libs/pure/ui.js"></script>
+
+</body>
+
+ <!-- add back to top button to the end of the page -->
+<a class="js-back-to-top back-to-top-button" href="#">
+    <img src="/assets/img/up.svg" style="width: 100px;">
+</a>
+<!-- <button class="js-back-to-top back-to-top-button" title="BackToTop">︽</button> -->
+<script src="https://cdn.staticfile.org/jquery/2.2.4/jquery.min.js"></script>
+<script>
+    $(function () {
+        var $win = $(window);
+        var $backToTop = $('.js-back-to-top');
+        // show the button when the user scrolls past 100 pixels
+        $win.scroll(function () {
+            if ($win.scrollTop() > 100) {
+                $backToTop.show();
+            } else {
+                $backToTop.hide();
+            }
+        });
+        // when the user clicks on the button, scroll to the top of the document
+        $backToTop.click(function () {
+            $('html, body').animate({
+                scrollTop: 0
+            }, 200);
+        });
+    });
+</script>
+<style>
+    /* back to top button */
+    .back-to-top-button {
+        display: none;
+        position: fixed;
+        width: 50px;
+        bottom: 3%;
+        right: 3%;
+        z-index: 99;
+        font-size: 15px;
+        border: 0px solid #696969;
+        background-color: #fff;
+        color: #222222;
+        outline: none;
+        cursor: pointer;
+        padding: 7px;
+        border-radius: 40px;
+    }
+
+    .back-to-top-button:hover {
+        background-color: #c0dbf5;
+        color: #fff;
+    }
+</style> 
+
+
+</html>
+
+
+

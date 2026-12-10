@@ -1,0 +1,386 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Songtao Gui">
+
+    
+    <meta name="description" content="SDAU Bioinformatics Slides
+">
+    
+
+    
+    
+    <meta name="keywords" content="生信PPT汇总">
+    <title>生信PPT汇总</title>
+    
+
+    <link rel="icon" href="/assets/favicon.svg">
+
+    <!-- Dark mode -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+    <script>
+        function addDarkmodeWidget()
+        {
+            const options = {
+                top: 'unset',
+                bottom: 'unset', /* default: '32px' */
+                right: 'unset', /* default: '32px' */
+                left: '50px', /* default: 'unset' */
+                time: '.0s', /* default: '0.3s' */
+                mixColor: '#fff', /* default: '#fff' */
+                backgroundColor: '#fff', /* default: '#fff' */
+                buttonColorDark: '#100f2c', /* default: '#100f2c' */
+                buttonColorLight: '#fff', /* default: '#fff' */
+                saveInCookies: true, /* default: true, */
+                label: '🌓', /* default: '' */
+                autoMatchOsTheme: true /* default: true */
+            };
+            new Darkmode(options).showWidget();
+        };
+        window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
+    </script> -->
+    
+<link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.5.1/leaflet.css" crossorigin=anonymous>
+<link rel="stylesheet" href="/libs/fonts/site-fonts.css">
+<!-- locally served -->
+<link rel="stylesheet" href="/css/pure.css">
+<link rel=stylesheet href="/libs/academic/academic.min.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/extra.css">
+<link rel=stylesheet href="/css/codeset.css">
+<link rel=stylesheet href="/css/admonition.css">
+<link rel=stylesheet href="/css/cv.css">
+<link rel=stylesheet href="/css/search-box.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+<link rel=stylesheet href="/css/vega.css">
+
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!-- nutshell + highlight + katex + plotly -->
+
+
+
+
+
+
+ 
+<!-- end for isnotdef revealslide -->
+
+
+<!-- end for isdef revealslide -->
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"
+        integrity="sha256-Md1qLToewPeKjfAHU1zyPwOutccPAm5tahnaw7Osw0A=" crossorigin=anonymous async></script>
+</head>
+
+<body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
+    <!-- Swiftype -->
+    <script type="text/javascript">
+        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
+        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
+        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
+        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
+        
+        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
+    </script>
+    
+     <!-- control the navbar of my blog -->
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
+    <div class=container>
+        <!-- Main name -->
+        <div class="d-none d-lg-inline-flex">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Button for narrow mode -->
+        <button type=button class=navbar-toggler data-toggle=collapse data-target=#navbar-content aria-controls=navbar
+            aria-expanded=false aria-label="Toggle navigation">
+            <span><i class="fas fa-bars"></i></span>
+        </button>
+        <!-- Main name for mobile mode -->
+        <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Menu items -->
+        <div class="navbar-collapse main-menu-item collapse justify-content-start" id=navbar-content>
+            <ul class="navbar-nav d-md-inline-flex">
+                <li class=nav-item><a class=nav-link href="/posts/"><span>Posts</span></a></li>
+                <li class=nav-item><a class=nav-link href="/courses/"><span>Courses</span></a></li>
+                <li class=nav-item><a class=nav-link href="/notebooks/"><span>Notebooks</span></a></li>
+                <li class=nav-item><a class=nav-link href="/cv/"><span>CurriculumVitae</span></a></li>
+                <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
+            </ul>
+        </div>
+        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div> -->
+        <!-- 基于bing site搜索: -->
+        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+            <form action="https://bing.com/search" id="searchForm">
+                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            </form>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div>
+        <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
+        <div class="nav-icon">
+            <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
+                src="/assets/img/giant.svg"></span></a>
+            <a class=nav-linksmall href="/achievements/" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/achievement.svg"></span></a>
+            <a class=nav-linksmall href="/feed.xml" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/rss.svg"></span></a>
+            <a class=nav-linksmall href="/musics" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/music.svg"></span></a>
+        </div>
+
+    </div>
+</nav> 
+
+    <span class="js-widget-page d-none"></span>
+
+    
+    <article class=article>
+        <div class="article-container pt-3">
+             <h1>生信PPT汇总</h1> 
+        </div>
+        
+        <div class="article-container">
+            <!-- 关闭article-style, 不然跟nutshell不兼容 -->
+            <!-- <div class="gst-style"> -->
+            <div class="layout-main">
+                <!-- <div class="article-style"> -->
+                
+                
+                
+<div class="franklin-content">
+<h2 id="touying_新版课件"><a href="#touying_新版课件" class="header-anchor">Touying 新版课件</a></h2>
+<p>已迁移的课件使用统一的植物/作物科学展示主题；HTML 可以直接在浏览器中打开。</p>
+<ul>
+<li><p><a href="touying.html">课件总入口：Touying</a></p>
+</li>
+<li><p><a href="TOUYING_README.md">迁移范围、编译命令与素材说明</a></p>
+</li>
+</ul>
+<table><tr><th align="right">已有内容</th><th align="right">在线课件</th><th align="right">可编辑源码</th></tr><tr><td align="right">生物大数据</td><td align="right"><a href="000_Bigdata.html">HTML</a></td><td align="right"><a href="000_Bigdata.typ">Typst</a></td></tr><tr><td align="right">数据库</td><td align="right"><a href="002_Database.html">HTML</a></td><td align="right"><a href="002_Database.typ">Typst</a></td></tr><tr><td align="right">序列比对</td><td align="right"><a href="003_Align.html">HTML</a></td><td align="right"><a href="003_Align.typ">Typst</a></td></tr><tr><td align="right">测序技术</td><td align="right"><a href="005_Sequencing.html">HTML</a></td><td align="right"><a href="005_Sequencing.typ">Typst</a></td></tr><tr><td align="right">RNA-Seq</td><td align="right"><a href="006_RNASeq.html">HTML</a></td><td align="right"><a href="006_RNASeq.typ">Typst</a></td></tr><tr><td align="right">Linux</td><td align="right"><a href="102_Linux.html">HTML</a></td><td align="right"><a href="102_Linux.typ">Typst</a></td></tr><tr><td align="right">编程基础</td><td align="right"><a href="103_Code.html">HTML</a></td><td align="right"><a href="103_Code.typ">Typst</a></td></tr><tr><td align="right">统计基础</td><td align="right"><a href="201_Stats-base.html">HTML</a></td><td align="right"><a href="201_Stats-base.typ">Typst</a></td></tr><tr><td align="right">R 与可视化</td><td align="right"><a href="205_R_Visualization.html">HTML</a></td><td align="right"><a href="205_R_Visualization.typ">Typst</a></td></tr></table>
+<p>007–010 已增加综述图解、统计模型与适用假设（每章54–55页）；原 Framework 文件保留。新增博士生专题401（88页，8学时）。001、104、105与空白实验课维持原状。</p>
+<ul>
+<li><p><a href="/courses/Bioinfo_slides/401_PopGen" target="_blank" rel="noopener noreferrer"> 博士生专题：群体遗传变异与遗传定位</a> · 连锁 / BSA / GWAS / POST-GWAS</p>
+</li>
+</ul>
+<h2 id="markdown_与课程规划目录"><a href="#markdown_与课程规划目录" class="header-anchor">Markdown 与课程规划目录</a></h2>
+<ul>
+<li><p><a href="/courses/Bioinfo_slides/000_Bigdata" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">大数据</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/001_Intro" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">生信史</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/002_Database" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">数据库</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/003_Align" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">序列比对</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/004_Phylotree" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">系统发生</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/005_Sequencing" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">测序技术</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/006_RNASeq" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">转录组分析</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/007_Variation" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">遗传变异</span> · <a href="/courses/Bioinfo_slides/007_Variation-Framework" target="_blank" rel="noopener noreferrer"> 框架</a></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/008_PopGen" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">群体与数量遗传</span> · <a href="/courses/Bioinfo_slides/008_PopGen-Framework" target="_blank" rel="noopener noreferrer"> 框架</a></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/009_Linkage" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">连锁作图与BSA</span> · <a href="/courses/Bioinfo_slides/009_Linkage-Framework" target="_blank" rel="noopener noreferrer"> 框架</a></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/010_XWAS" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">GWAS与扩展分析</span> · <a href="/courses/Bioinfo_slides/010_XWAS-Framework" target="_blank" rel="noopener noreferrer"> 框架</a></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/011_Genome" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">基因组分析</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/100_Algorithm" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">生信算法</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/101_Hardware" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">硬件介绍</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/102_Linux" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">Linux系统</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/103_Code" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">编程语言</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/104_BioTools" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">生信工具</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/105_CodeSkills" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">编程技巧</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/201_Stats-base" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">统计基础</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/202_Stats-tests" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">分布与检验规划</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/203_Stats-regression" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">回归分析规划</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/204_DataMine" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">数据挖掘规划</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/205_R_Visualization" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-error">R语言和可视化</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/301_Exp1_SearchDB_dld" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">实验1: 检索和下载数据</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/302_Exp2_LocalBlast" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">实验2: 本地BLAST</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/303_Exp3_MSA" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">实验3: 多序列比对</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/304_Exp4_Phylotree" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">实验4: 系统发育树</span></p>
+</li>
+<li><p><a href="/courses/Bioinfo_slides/305_Exp5_RNASeq" target="_blank" rel="noopener noreferrer"> 🏷</a> <span class="sadmon sadmon-hack">实验5: RNA-Seq</span></p>
+</li>
+</ul>
+
+
+</div>
+<!-- article style -->
+
+
+
+
+<div class="container">
+    
+    <footer class="site-footer">
+        <p class="powered-by">
+          <script type="text/javascript" src="//rf.revolvermaps.com/0/0/4.js?i=5jnkqismgmy&amp;m=5&amp;h=128&amp;c=baff00&amp;r=0" async="async"></script><br>
+            Total visits: <span id="busuanzi_value_site_pv"></span>.<br>
+            Built with <a href="https://franklinjl.org" target="_blank" rel="noopener">Franklin.jl</a> and <a
+                href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
+            Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+            Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
+            <strong>&copy; Songtao Gui</strong>. Last modified: December 07, 2026.
+          </p>
+    </footer>
+    
+</div>
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+
+
+
+</div>
+
+<!--article container -->
+</article>
+
+
+<!-- CONTENT ENDS HERE -->
+
+
+
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js
+    integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js
+    integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js
+    integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin=anonymous></script>
+<script src="/libs/academic/academic.min.js"></script>
+<script src="/libs/pure/ui.js"></script>
+
+</body>
+
+ <!-- add back to top button to the end of the page -->
+<a class="js-back-to-top back-to-top-button" href="#">
+    <img src="/assets/img/up.svg" style="width: 100px;">
+</a>
+<!-- <button class="js-back-to-top back-to-top-button" title="BackToTop">︽</button> -->
+<script src="https://cdn.staticfile.org/jquery/2.2.4/jquery.min.js"></script>
+<script>
+    $(function () {
+        var $win = $(window);
+        var $backToTop = $('.js-back-to-top');
+        // show the button when the user scrolls past 100 pixels
+        $win.scroll(function () {
+            if ($win.scrollTop() > 100) {
+                $backToTop.show();
+            } else {
+                $backToTop.hide();
+            }
+        });
+        // when the user clicks on the button, scroll to the top of the document
+        $backToTop.click(function () {
+            $('html, body').animate({
+                scrollTop: 0
+            }, 200);
+        });
+    });
+</script>
+<style>
+    /* back to top button */
+    .back-to-top-button {
+        display: none;
+        position: fixed;
+        width: 50px;
+        bottom: 3%;
+        right: 3%;
+        z-index: 99;
+        font-size: 15px;
+        border: 0px solid #696969;
+        background-color: #fff;
+        color: #222222;
+        outline: none;
+        cursor: pointer;
+        padding: 7px;
+        border-radius: 40px;
+    }
+
+    .back-to-top-button:hover {
+        background-color: #c0dbf5;
+        color: #fff;
+    }
+</style> 
+
+
+</html>
+
+
+

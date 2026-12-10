@@ -1,0 +1,1537 @@
+
+                 <!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="keywords" content="GWAS 与扩展分析：从关联峰到可检验机制">
+    <title>GWAS 与扩展分析：从关联峰到可检验机制</title>
+     
+<!-- end for isnotdef revealslide -->
+
+
+<!-- reveal.js related -->
+<link rel="stylesheet" href="/libs/katex/katex.min.css">
+<link rel=stylesheet href="/css/admonition-reveal.css">
+<link rel="icon" href="/assets/favicon-bright.svg">
+<link rel="stylesheet" href="/libs/reveal/dist/reset.css">
+<link rel="stylesheet" href="/libs/reveal/dist/reveal.css">
+<link rel="stylesheet" href="/libs/reveal/plugin/chalkboard/style.css">
+<link rel="stylesheet" href="/libs/reveal/plugin/customcontrols/style.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+
+
+    <link rel="stylesheet" href="/libs/reveal/dist/theme/SDAU.css"> 
+<!-- Theme used for syntax highlighted code -->
+<link rel="stylesheet" href="/libs/reveal/plugin/highlight/atom-one.css">
+<!-- end reveal.js related -->
+
+<link rel="stylesheet" href="/css/darkmode.css">
+
+
+<!-- end for isdef revealslide -->
+
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+</head>
+
+<!-- <body oncontextmenu="event.returnValue=false" onselectstart="event.returnValue=false"> -->
+
+<body oncontextmenu="event.returnValue=false">
+    <noscript><iframe src="*.htm"></iframe> </noscript>
+    
+    <div class="reveal">
+ 
+<div class="franklin-content">
+<p>
+<link rel="stylesheet" href="/courses/Bioinfo_slides/data/007_010_Reveal/course.css"><link rel="stylesheet" href="/libs/courses/401-popgen/expert.css"><script>if (typeof window.vegaEmbed !== "function") window.vegaEmbed = () => Promise.resolve(null);</script><div class="slides">
+ <section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 植物与作物</div>
+</p>
+<h1 id="gwas_与扩展分析从关联峰到可检验机制"><a href="#gwas_与扩展分析从关联峰到可检验机制" class="header-anchor">GWAS 与扩展分析：从关联峰到可检验机制</a></h1>
+
+<div class="course-cover"><p>一个漂亮的曼哈顿峰，离因果基因还有多远？</p><hr><p>植物 / 作物生物信息学 · 桂松涛</p><p>观察现象 → 建立模型 → 识别边界 → 验证结论</p></div>
+
+<p>
+<aside class="notes">开场：请学生先给出一个可检验的解释，不急于展示软件流程。</aside>
+ </section></p>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">教学导航</div>
+</p>
+<h1 id="这节课怎样学"><a href="#这节课怎样学" class="header-anchor">这节课怎样学？</a></h1>
+
+<fieldset class="hadmon admon-note"><legend class="hadmon-legend admon-legend-note"> 4 学时主线</legend>
+  4 学时主线 &#43; 2 学时拓展；模型 60′ / 方法 45′ / 解读 45′ / XWAS 30′ 
+</fieldset>
+
+
+<fieldset class="hadmon admon-tip"><legend class="hadmon-legend admon-legend-tip"> 2 学时可选拓展</legend>
+  交互预测 20′ &#43; 小组方案设计 35′ &#43; 结果互评 20′ &#43; 文献复盘 15′ 
+</fieldset>
+
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 学习目标</legend>
+  能解释图形；能选择证据；能指出推断的边界。 
+</fieldset>
+ 
+<aside class="notes">每学时按45分钟设计。主线180分钟，拓展90分钟；不要求逐页等时讲授。图表练习先预测，后调参，最后解释。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课程地图</div>
+</p>
+<h1 id="知识地图"><a href="#知识地图" class="header-anchor">知识地图</a></h1>
+<p>
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/overview.svg" alt="四个教学模块">
+ 
+<fieldset class="hadmon admon-tip"><legend class="hadmon-legend admon-legend-tip"> 贯穿问题</legend>
+  一个漂亮的曼哈顿峰，离因果基因还有多远？ 
+</fieldset>
+ 
+<aside class="notes">先给出全局框架；每完成一个模块回顾一次证据链。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="gwas在很多位点重复一个问题"><a href="#gwas在很多位点重复一个问题" class="header-anchor">GWAS：在很多位点重复一个问题</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/01.svg" alt="GWAS：在很多位点重复一个问题">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">等位剂量是否与性状相关？</div>
+
+
+<div class="course-caption">样本 × SNP · 样本 × 表型 · 协变量与设计</div>
+
+<p>
+<aside class="notes">基因型与表型必须按同一 ID 对齐；自交作物主要有两种纯合剂量仍可关联分析，但解释不同。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="连锁作图与_gwas_再会合"><a href="#连锁作图与_gwas_再会合" class="header-anchor">连锁作图与 GWAS 再会合</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/02.svg" alt="连锁作图与 GWAS 再会合">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">历史重组提高分辨率，也带来混杂</div>
+
+
+<div class="course-caption">连锁：受控群体 · GWAS：多样材料 · LD 与等位频率</div>
+
+<p>
+<aside class="notes">多样材料往往结构更强；分辨率依赖 LD 与样本，不保证总比 QTL 精细。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="先把农业问题写成统计目标"><a href="#先把农业问题写成统计目标" class="header-anchor">先把农业问题写成统计目标</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/03.svg" alt="先把农业问题写成统计目标">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">估计关联，还是预测育种值？</div>
+
+
+<div class="course-caption">位点效应 · 环境响应 · 群体外预测</div>
+
+<p>
+<aside class="notes">课后阅读 Huang et al. 2010 水稻14个农艺性状GWAS，DOI:10.1038/ng.695，辨认其研究目标与群体设计。GWAS不等于GS；若目标是预测，应设计跨家系/地点/年份的验证，而非仅看显著位点数。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="表型小区地点年份"><a href="#表型小区地点年份" class="header-anchor">表型：小区、地点、年份</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/04.svg" alt="表型：小区、地点、年份">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">表型误差会稀释真实信号</div>
+
+
+<div class="course-caption">随机区组 · 多环境重复 · 批次与单位</div>
+
+<p>
+<aside class="notes">同株多次测量不增加相同数量独立材料。明确表型协变量和 G×E。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="从重复测量到_gwas_表型"><a href="#从重复测量到_gwas_表型" class="header-anchor">从重复测量到 GWAS 表型</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/05.svg" alt="从重复测量到 GWAS 表型">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">BLUE / BLUP 都带模型假设</div>
+
+
+<div class="course-caption">原始测量 · 试验设计模型 · 校正值 / 可靠性 · 关联模型</div>
+
+<p>
+<aside class="notes">两阶段 BLUP 的收缩与不平衡带来的不确定性不可忽略；研究生阅读加权/一阶段方法。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="基因型_qc_与_ld"><a href="#基因型_qc_与_ld" class="header-anchor">基因型 QC 与 LD</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/06.svg" alt="基因型 QC 与 LD">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">能进入分析，不等于都提供独立信息</div>
+
+
+<div class="course-caption">缺失 / MAF / 质量 · 样本重复 / 亲缘 · LD 冗余</div>
+
+<p>
+<aside class="notes">HWE 对自交和结构化作物需谨慎；插补质量及参考面板也影响稀有变异分析。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="单位点线性模型"><a href="#单位点线性模型" class="header-anchor">单位点线性模型</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/07.svg" alt="单位点线性模型">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">y = 截距 + SNP 效应 + 误差</div>
+
+
+<div class="course-caption">y = α + gβ + ε · g：0 / 1 / 2 剂量 · β：每个等位的平均差</div>
+
+<p>
+<aside class="notes">加性剂量模型是工作模型；显性、非线性和稀有等位可能不适合简单近似。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="检验效应是否偏离零"><a href="#检验效应是否偏离零" class="header-anchor">检验效应是否偏离零</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/08.svg" alt="检验效应是否偏离零">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">效应量与不确定性一起看</div>
+
+
+<div class="course-caption">H₀：β = 0 · t = β̂ / SE(β̂) · p：零假设下的极端程度</div>
+
+<p>
+<aside class="notes">普通线性回归在相应正态独立误差模型下用残差自由度的t分布；大样本Wald检验可用正态/卡方近似，混合模型的自由度与近似要按实现核对。p不是无效应概率；小p可能对应很小效应。结合效应量、置信区间和多重检验解释。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="混杂群体结构同时影响_g_与_y"><a href="#混杂群体结构同时影响_g_与_y" class="header-anchor">混杂：群体结构同时影响 G 与 Y</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/09.svg" alt="混杂：群体结构同时影响 G 与 Y">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">不是每条关联都经过候选基因</div>
+
+
+<div class="course-caption">祖源 / 来源 · 基因型 · 表型 / 环境</div>
+
+<p>
+<aside class="notes">用籼粳稻抽穗期示意，但模拟不代表真实籼粳遗传结构；结构还可反映共同环境。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 设计与统计模型</div>
+</p>
+<h1 id="交互辛普森悖论与群体结构"><a href="#交互辛普森悖论与群体结构" class="header-anchor">交互：辛普森悖论与群体结构</a></h1>
+<p>
+<div class="course-chart"><img class="course-fallback" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/confound.svg" alt="交互加载失败时显示默认参数的静态图"><span class="course-offline">静态后备图 · 交互需 Vega CDN</span>
+ 
+<div id="bio-010-confound"></div>
+<script>
+    var opt = {
+        renderer: "svg",
+        actions: false
+    };
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 870,
+  "height": 345,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 19
+    },
+    "legend": {
+      "labelFontSize": 16,
+      "titleFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "difference",
+      "value": 10,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "name": "群体表型差："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/confound.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "50+datum.noise+difference*datum.offset",
+      "as": "phenotype"
+    },
+    {
+      "calculate": "datum.dose+datum.jitter",
+      "as": "plotdose"
+    }
+  ],
+  "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 75
+  },
+  "encoding": {
+    "x": {
+      "field": "plotdose",
+      "type": "quantitative",
+      "title": "等位剂量（抖动仅为展示）",
+      "scale": {
+        "domain": [
+          -0.2,
+          2.2
+        ]
+      }
+    },
+    "y": {
+      "field": "phenotype",
+      "type": "quantitative",
+      "title": "模拟表型",
+      "scale": {
+        "domain": [
+          42,
+          78
+        ]
+      }
+    },
+    "color": {
+      "field": "group",
+      "type": "nominal",
+      "title": "来源"
+    },
+    "tooltip": [
+      {
+        "field": "group"
+      },
+      {
+        "field": "dose"
+      },
+      {
+        "field": "phenotype",
+        "format": ".2f"
+      }
+    ]
+  }
+    };
+    vegaEmbed('#bio-010-confound', vlSpec, opt);
+</script>
+ 
+</div>
+</p>
+
+<p class="course-caption">教学模拟 / 非真实作物数据 · 拖动控件，先预测再解释 · seed 20261204</p>
+
+
+<div class="course-takeaway">整体相关，可以来自组间差异</div>
+
+
+<div class="course-caption">调整群体表型差 · 观察组内趋势 · 比较 pooled 与分组</div>
+
+<p>
+<aside class="notes">两群体的剂量分布不同，组内 SNP 效应设为 0；控制群体不是人为抹去真信号，而是在回答条件效应。 课堂活动：先预测参数变化的方向；修改一个参数；记录观察；指出模型省略的生物过程。完整 spec 和模拟数据在同名 .vl.json / .data.json。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="q_pc描述大尺度结构"><a href="#q_pc描述大尺度结构" class="header-anchor">Q / PC：描述大尺度结构</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/11.svg" alt="Q / PC：描述大尺度结构">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">协变量数量需要理由</div>
+
+
+<div class="course-caption">祖源比例 Q · 主成分 PC · 协变量 X</div>
+
+<p>
+<aside class="notes">不能为了让 QQ 图变直随意增加 PC；结构与因果位点相关时存在功效/混杂权衡。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="k亲缘是连续的相关性"><a href="#k亲缘是连续的相关性" class="header-anchor">K：亲缘是连续的相关性</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/12.svg" alt="K：亲缘是连续的相关性">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">近亲的残差不能当独立</div>
+
+
+<div class="course-caption">对角：自身相关 · 非对角：亲缘 · K 决定随机效应协方差</div>
+
+<p>
+<aside class="notes">K 不是一个加进表格的普通单列协变量；常由标准化基因型构建，估计方式需报告。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="svg_动画把_k_q_放进模型"><a href="#svg_动画把_k_q_放进模型" class="header-anchor">SVG 动画：把 K &#43; Q 放进模型</a></h1>
+
+<div data-animate><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 400" role="img" aria-label="SVG 动画：把 K + Q 放进模型"><title>SVG 动画：把 K + Q 放进模型</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4393c3"/></marker></defs><g font-family="Microsoft YaHei, sans-serif"><g class="phase-0"><rect x="65" y="35" width="760" height="78" rx="9" fill="#4393c3"/><text x="445.0" y="81.66666666666667" text-anchor="middle" font-size="23" fill="white">Xβ + gjbj</text></g><g class="phase-1"><rect x="85" y="140" width="760" height="78" rx="9" fill="#bb4840"/><text x="465.0" y="186.66666666666666" text-anchor="middle" font-size="23" fill="white">u ∼ N(0,Kσg²)</text></g><g class="phase-2"><rect x="105" y="245" width="760" height="78" rx="9" fill="#378568"/><text x="485.0" y="291.6666666666667" text-anchor="middle" font-size="23" fill="white">ε ∼ N(0,Iσe²)</text></g></g></svg><!--{"setup": [{"element": ".phase-1", "modifier": "opacity", "parameters": [0]}, {"element": ".phase-2", "modifier": "opacity", "parameters": [0]}], "animation": [[{"element": ".phase-0", "modifier": "opacity", "parameters": [1], "duration": 1}], [{"element": ".phase-1", "modifier": "opacity", "parameters": [1], "duration": 500}], [{"element": ".phase-2", "modifier": "opacity", "parameters": [1], "duration": 500}]]}--></div>
+
+
+<div class="course-labels"><span>① 观察输入</span><span class="fragment" data-fragment-index="0">② 添加证据</span><span class="fragment" data-fragment-index="1">③ 比较解释</span></div>
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">Q 进固定部分，K 进协方差</div>
+
+
+<div class="course-caption">Xβ + gjbj · u ∼ N(0,Kσg²) · ε ∼ N(0,Iσe²)</div>
+
+<p>
+<aside class="notes">X 含截距、PC/Q、区组或环境协变量。动画逐层揭示均值、亲缘背景与噪声，避免混称 K+Q 两个固定项。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="mlm在相关背景下检验一个位点"><a href="#mlm在相关背景下检验一个位点" class="header-anchor">MLM：在相关背景下检验一个位点</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/14.svg" alt="MLM：在相关背景下检验一个位点">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">y = Xβ + gjbj + u + ε</div>
+
+
+<div class="course-caption">估计方差分量 · 描述相关结构 · 检验 bj · 校准与功效</div>
+
+<p>
+<aside class="notes">只讲 GLS/REML 直觉。Wald、score、LRT 的实现和近似并不完全相同。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="近端污染与_loco"><a href="#近端污染与_loco" class="header-anchor">近端污染与 LOCO</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/15.svg" alt="近端污染与 LOCO">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">背景模型可能吸走待检信号</div>
+
+
+<div class="course-caption">待检染色体 · 背景 GRM · leave-one-chromosome-out</div>
+
+<p>
+<aside class="notes">LOCO 是处理局部信号进入 GRM 的一种策略，不是所有模型必须通用开启的参数。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="多重检验为什么_005_不够"><a href="#多重检验为什么_005_不够" class="header-anchor">多重检验：为什么 0.05 不够？</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/16.svg" alt="多重检验：为什么 0.05 不够？">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">扫描越多，偶然极端越常见</div>
+
+
+<div class="course-caption">单次错误率 · 大量 SNP 检验 · 全扫描错误控制</div>
+
+<p>
+<aside class="notes">Bonferroni 以检验数校正，LD 有效检验数或置换需说明方法。FDR 与 FWER 目标不同。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="交互曼哈顿图与阈值"><a href="#交互曼哈顿图与阈值" class="header-anchor">交互：曼哈顿图与阈值</a></h1>
+<p>
+<div class="course-chart"><img class="course-fallback" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/manhattan.svg" alt="交互加载失败时显示默认参数的静态图"><span class="course-offline">静态后备图 · 交互需 Vega CDN</span>
+ 
+<div id="bio-010-manhattan"></div>
+<script>
+    var opt = {
+        renderer: "svg",
+        actions: false
+    };
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 870,
+  "height": 345,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 19
+    },
+    "legend": {
+      "labelFontSize": 16,
+      "titleFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "cutoff",
+      "value": 5,
+      "bind": {
+        "input": "range",
+        "min": 2,
+        "max": 9,
+        "step": 0.25,
+        "name": "示意阈值 −log10(p)："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/manhattan.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 45
+      },
+      "encoding": {
+        "x": {
+          "field": "genome",
+          "type": "quantitative",
+          "title": "染色体顺序拼接的模拟坐标"
+        },
+        "y": {
+          "field": "score",
+          "type": "quantitative",
+          "title": "−log10(p)",
+          "scale": {
+            "domain": [
+              0,
+              10
+            ]
+          }
+        },
+        "color": {
+          "field": "chr",
+          "type": "nominal",
+          "title": "染色体"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.score>=cutoff",
+            "value": 1
+          },
+          "value": 0.4
+        },
+        "tooltip": [
+          {
+            "field": "id"
+          },
+          {
+            "field": "score",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#bb4840",
+        "strokeDash": [
+          7,
+          5
+        ]
+      },
+      "encoding": {
+        "y": {
+          "datum": {
+            "expr": "cutoff"
+          },
+          "type": "quantitative"
+        }
+      }
+    }
+  ]
+    };
+    vegaEmbed('#bio-010-manhattan', vlSpec, opt);
+</script>
+ 
+</div>
+</p>
+
+<p class="course-caption">教学模拟 / 非真实作物数据 · 拖动控件，先预测再解释 · seed 20261204</p>
+
+
+<div class="course-takeaway">显著峰是起点，不是答案</div>
+
+
+<div class="course-caption">调节 −log10(p) 阈值 · 查看候选点信息 · 区分坐标与效应</div>
+
+<p>
+<aside class="notes">p 值为教学合成，峰由预设函数注入；不声称是真实模型跑出的结果，也不将滑块阈值当推荐标准。 课堂活动：先预测参数变化的方向；修改一个参数；记录观察；指出模型省略的生物过程。完整 spec 和模拟数据在同名 .vl.json / .data.json。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="qq_图观察校准不是比谁更直"><a href="#qq_图观察校准不是比谁更直" class="header-anchor">QQ 图：观察校准，不是比谁更直</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/18.svg" alt="QQ 图：观察校准，不是比谁更直">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">尾部偏离有多种来源</div>
+
+
+<div class="course-caption">中性校准 · 混杂膨胀 · 真实多基因信号</div>
+
+<p>
+<aside class="notes">λGC 受样本规模和多基因性影响；没有实验设计与模型诊断，QQ 图单独不能判别。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="glm快而透明"><a href="#glm快而透明" class="header-anchor">GLM：快而透明</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/19.svg" alt="GLM：快而透明">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">结构简单时可以是合理基线</div>
+
+
+<div class="course-caption">固定协变量 · 逐 SNP 回归 · 难处理复杂亲缘</div>
+
+<p>
+<aside class="notes">不说 GLM 永远错误，也不把加 Q 当已经完全消除家系相关；通过模拟比较类型 I 错误。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="mlm稳健背景建模的起点"><a href="#mlm稳健背景建模的起点" class="header-anchor">MLM：稳健背景建模的起点</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/20.svg" alt="MLM：稳健背景建模的起点">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">校准好不等于功效永远最高</div>
+
+
+<div class="course-caption">K + Q · 方差分量 · 近端污染 / 计算</div>
+
+<p>
+<aside class="notes">强调诊断与参数记录；CMLM 等可作为课后扩展而不堆叠缩写。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="farmcpu固定与随机步骤交替"><a href="#farmcpu固定与随机步骤交替" class="header-anchor">FarmCPU：固定与随机步骤交替</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/21.svg" alt="FarmCPU：固定与随机步骤交替">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">迭代更新背景标记</div>
+
+
+<div class="course-caption">固定模型检验 · 选择 pseudo-QTN · 随机模型评估 · 迭代</div>
+
+<p>
+<aside class="notes">pseudo-QTN 是算法选择的候选，不等于真实致因位点。参数、架构与结构会改变稳定性。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="blinkld_筛选_信息准则"><a href="#blinkld_筛选_信息准则" class="header-anchor">BLINK：LD 筛选 &#43; 信息准则</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/22.svg" alt="BLINK：LD 筛选 + 信息准则">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">高效的多位点迭代策略</div>
+
+
+<div class="course-caption">候选标记 · LD 筛选 · BIC 模型选择 · 更新检验</div>
+
+<p>
+<aside class="notes">BLINK 与 FarmCPU 不同，不只是速度加快版；没有所有作物上绝对最优的算法。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="fastgwa稀疏亲缘换取规模"><a href="#fastgwa稀疏亲缘换取规模" class="header-anchor">fastGWA：稀疏亲缘换取规模</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/23.svg" alt="fastGWA：稀疏亲缘换取规模">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">适用性取决于亲缘结构</div>
+
+
+<div class="course-caption">大样本 · 稀疏 GRM · 高度亲缘作物需验证</div>
+
+<p>
+<aside class="notes">原方法主要为大规模人群开发；在近交育种群体中需检查稀疏近似是否合理，不列为作物万能首选。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="iht一次选择_k_个效应"><a href="#iht一次选择_k_个效应" class="header-anchor">IHT：一次选择 k 个效应</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/24.svg" alt="IHT：一次选择 k 个效应">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">稀疏联合模型，不是另一种单位点 p 值</div>
+
+
+<div class="course-caption">梯度更新 · 保留 k 个系数 · 交叉验证 k · 联合预测 / 选择</div>
+
+<p>
+<aside class="notes">以 MendelIHT 作为实现阅读入口；标准化、相关标记和 CV 设计关键，选择结果不自动具备校准 p 值。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / GLM / MLM 与多位点</div>
+</p>
+<h1 id="如何选择方法"><a href="#如何选择方法" class="header-anchor">如何选择方法？</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/25.svg" alt="如何选择方法？">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">先看问题、亲缘与规模</div>
+
+
+<div class="course-caption">基线：GLM / MLM · 架构探索：FarmCPU / BLINK · 规模 / 稀疏：fastGWA / IHT</div>
+
+<p>
+<aside class="notes">比较功效与校准时应同一输入/协变量/过滤，不能以显著 SNP 数最多判定最佳。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 结果与 post-GWAS</div>
+</p>
+<h1 id="从_lead_snp_到一个_ld_区域"><a href="#从_lead_snp_到一个_ld_区域" class="header-anchor">从 lead SNP 到一个 LD 区域</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/26.svg" alt="从 lead SNP 到一个 LD 区域">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">最显著的标记未必最接近因果</div>
+
+
+<div class="course-caption">lead SNP · 相关标记 · 候选基因 / 调控区</div>
+
+<p>
+<aside class="notes">LD 参考必须匹配分析材料；人群 LD 资源不适用于作物，跨亚群 LD 也可能不同。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 结果与 post-GWAS</div>
+</p>
+<h1 id="效应量小_p_与大作用不等价"><a href="#效应量小_p_与大作用不等价" class="header-anchor">效应量：小 p 与大作用不等价</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/27.svg" alt="效应量：小 p 与大作用不等价">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">注意 winner’s curse</div>
+
+
+<div class="course-caption">发现集 β̂ · 独立验证 β̂ · 方向与区间</div>
+
+<p>
+<aside class="notes">首次选择出的显著效应常被高估。不同等位编码必须统一，否则效应方向可翻转。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 结果与 post-GWAS</div>
+</p>
+<h1 id="作物_post-gwas_的证据阶梯"><a href="#作物_post-gwas_的证据阶梯" class="header-anchor">作物 post-GWAS 的证据阶梯</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/28.svg" alt="作物 post-GWAS 的证据阶梯">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">关联、定位、功能，逐级补证据</div>
+
+
+<div class="course-caption">群体与单倍型验证 · 表达 / 调控 / SV · 编辑 / 互补 / 育种验证</div>
+
+<p>
+<aside class="notes">优先多个独立证据来源；不能只因峰附近是熟悉基因就忽略其他候选。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="twas把表达层接进来"><a href="#twas把表达层接进来" class="header-anchor">TWAS：把表达层接进来</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/29.svg" alt="TWAS：把表达层接进来">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">关联的是表达代理，不自动是中介</div>
+
+
+<div class="course-caption">基因型 · 预测 / 测得表达 · 性状 · LD / 共调控</div>
+
+<p>
+<aside class="notes">组织、时期、环境和训练群体必须匹配。表达权重需要独立训练或避免数据泄漏。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="set_analysis从单点到集合"><a href="#set_analysis从单点到集合" class="header-anchor">Set analysis：从单点到集合</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/30.svg" alt="Set analysis：从单点到集合">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">检验基因或通路的整体信息</div>
+
+
+<div class="course-caption">SNP 集合 · 基因 / 通路 · 聚合统计量</div>
+
+<p>
+<aside class="notes">burden 与方差组分思路不同；集合大小、LD 和按显著结果选集合会产生偏差，背景定义要清楚。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="共定位两个性状是否共享信号"><a href="#共定位两个性状是否共享信号" class="header-anchor">共定位：两个性状是否共享信号？</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/31.svg" alt="共定位：两个性状是否共享信号？">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">两个峰重叠，不等于同一原因</div>
+
+
+<div class="course-caption">性状 GWAS · eQTL · 共享 vs 相邻变异</div>
+
+<p>
+<aside class="notes">coloc 等方法的先验、单/多因果变异假设与 LD 要匹配。高支持共享并不证明表达导致性状。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="fine-mapping一组可信候选"><a href="#fine-mapping一组可信候选" class="header-anchor">Fine-mapping：一组可信候选</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/32.svg" alt="Fine-mapping：一组可信候选">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">PIP 与 credible set 是模型条件下的概率</div>
+
+
+<div class="course-caption">关联统计 · 匹配 LD / 先验 · PIP / credible set</div>
+
+<p>
+<aside class="notes">单点最高 PIP 仍不是实验确证；LD 错配、模型错配和未检测 SV 可影响结果。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="交互ld_让定位分辨率变差"><a href="#交互ld_让定位分辨率变差" class="header-anchor">交互：LD 让定位分辨率变差</a></h1>
+<p>
+<div class="course-chart"><img class="course-fallback" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/ld.svg" alt="交互加载失败时显示默认参数的静态图"><span class="course-offline">静态后备图 · 交互需 Vega CDN</span>
+ 
+<div id="bio-010-ld"></div>
+<script>
+    var opt = {
+        renderer: "svg",
+        actions: false
+    };
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 870,
+  "height": 345,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 19
+    },
+    "legend": {
+      "labelFontSize": 16,
+      "titleFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "correlation",
+      "value": 0.8,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 0.99,
+        "step": 0.01,
+        "name": "潜变量相关 r："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/ld.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "correlation*datum.latent+sqrt(1-correlation*correlation)*datum.noise",
+      "as": "markerB"
+    }
+  ],
+  "mark": {
+    "type": "point",
+    "filled": true,
+    "opacity": 0.6
+  },
+  "encoding": {
+    "x": {
+      "field": "latent",
+      "type": "quantitative",
+      "title": "标记 A 的连续代理（非真实剂量）",
+      "scale": {
+        "domain": [
+          -4,
+          4
+        ]
+      }
+    },
+    "y": {
+      "field": "markerB",
+      "type": "quantitative",
+      "title": "标记 B 的连续代理",
+      "scale": {
+        "domain": [
+          -4,
+          4
+        ]
+      }
+    },
+    "color": {
+      "value": "#4393c3"
+    }
+  }
+    };
+    vegaEmbed('#bio-010-ld', vlSpec, opt);
+</script>
+ 
+</div>
+</p>
+
+<p class="course-caption">教学模拟 / 非真实作物数据 · 拖动控件，先预测再解释 · seed 20261204</p>
+
+
+<div class="course-takeaway">近乎相同的基因型难以区分</div>
+
+
+<div class="course-caption">调节标记相关 r · 观察共享信号形状 · 不把此图当正式 PIP</div>
+
+<p>
+<aside class="notes">用解析构造的相关变量云展示信息冗余；不输出伪造可信集合概率。 课堂活动：先预测参数变化的方向；修改一个参数；记录观察；指出模型省略的生物过程。完整 spec 和模拟数据在同名 .vl.json / .data.json。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="mr用遗传工具提出因果问题"><a href="#mr用遗传工具提出因果问题" class="header-anchor">MR：用遗传工具提出因果问题</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/34.svg" alt="MR：用遗传工具提出因果问题">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">工具相关、独立、无旁路</div>
+
+
+<div class="course-caption">工具 Z → 暴露 X · X → 结局 Y · 混杂 U 与旁路</div>
+
+<p>
+<aside class="notes">三条假设：相关性、与混杂独立、排除限制。作物结构、多效性和发育时间混杂使假设尤其需审查。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="mr_的失败模式"><a href="#mr_的失败模式" class="header-anchor">MR 的失败模式</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/35.svg" alt="MR 的失败模式">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">强关联也可能是坏工具</div>
+
+
+<div class="course-caption">弱工具 · 水平多效性 · LD / 结构 / 样本重叠</div>
+
+<p>
+<aside class="notes">敏感性分析不可能证明所有假设成立。不要用 GWAS 显著性替代独立性与排除限制的论证。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="xwas_地图各自补哪块证据"><a href="#xwas_地图各自补哪块证据" class="header-anchor">XWAS 地图：各自补哪块证据？</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/36.svg" alt="XWAS 地图：各自补哪块证据？">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">工具之间不是自动因果流水线</div>
+
+
+<div class="course-caption">GWAS：位点关联 · TWAS：表达层 · 共定位 / fine-map：候选 · MR：假设下的因果估计</div>
+
+<p>
+<aside class="notes">结果可能互相矛盾，这是需要解释的信息，而不是筛掉不支持结论的工具。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="泛基因组与_sv-gwas"><a href="#泛基因组与_sv-gwas" class="header-anchor">泛基因组与 SV-GWAS</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/37.svg" alt="泛基因组与 SV-GWAS">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">缺失的等位，需要先被观察到</div>
+
+
+<div class="course-caption">多参考 / PAV · SV / 单倍型 · 材料一致的定型</div>
+
+<p>
+<aside class="notes">图基因组、复杂变异与多组学是拓展方向；不同变异表示和缺失机制会影响统计模型。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="模拟练习哪个模型真的更好"><a href="#模拟练习哪个模型真的更好" class="header-anchor">模拟练习：哪个模型真的更好？</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/38.svg" alt="模拟练习：哪个模型真的更好？">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">同时看假阳性、功效与稳定性</div>
+
+
+<div class="course-caption">无结构 null · 有结构 null · 有真实效应</div>
+
+<p>
+<aside class="notes">用同一设计比较模型；本轮交互数据是解释性合成，不宣称已跑完 GLM/MLM/FarmCPU benchmark。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="实践交付一份可复核的关联报告"><a href="#实践交付一份可复核的关联报告" class="header-anchor">实践交付：一份可复核的关联报告</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/39.svg" alt="实践交付：一份可复核的关联报告">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">把模型理由写得比软件名字更清楚</div>
+
+
+<div class="course-caption">QC 与样本设计 · 模型 / 协变量依据 · QQ / Manhattan / LD · 候选与验证计划</div>
+
+<p>
+<aside class="notes">建议 2 学时拓展。禁止挑阈值制造显著峰，要求报告无显著结果与功效限制。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / TWAS / 共定位 / MR</div>
+</p>
+<h1 id="最后一道判断题"><a href="#最后一道判断题" class="header-anchor">最后一道判断题</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/010_XWAS/40.svg" alt="最后一道判断题">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">关联 ≠ 定位 ≠ 因果 ≠ 育种可用</div>
+
+
+<div class="course-caption">统计关联 · 候选机制 · 独立验证 · 目标环境与材料</div>
+
+<p>
+<aside class="notes">以一个假想抽穗期峰串联 007–010：变异质量、群体历史、重组、关联和验证。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="mlmq影响均值k影响协方差"><a href="#mlmq影响均值k影响协方差" class="header-anchor">MLM：Q影响均值，K影响协方差</a></h1>
+
+<div data-animate><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 400" role="img" aria-label="MLM：Q影响均值，K影响协方差"><title>MLM：Q影响均值，K影响协方差</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4393c3"/></marker></defs><g font-family="Microsoft YaHei, sans-serif"><g class="phase-0"><rect x="65" y="35" width="760" height="78" rx="9" fill="#4393c3"/><text x="445.0" y="81.66666666666667" text-anchor="middle" font-size="23" fill="white">Xα + gβ</text></g><g class="phase-1"><rect x="85" y="140" width="760" height="78" rx="9" fill="#bb4840"/><text x="465.0" y="186.66666666666666" text-anchor="middle" font-size="23" fill="white">u ∼ N(0,Kσg²)</text></g><g class="phase-2"><rect x="105" y="245" width="760" height="78" rx="9" fill="#378568"/><text x="485.0" y="291.6666666666667" text-anchor="middle" font-size="23" fill="white">ε ∼ N(0,Iσe²)</text></g></g></svg><!--{"setup": [{"element": ".phase-1", "modifier": "opacity", "parameters": [0]}, {"element": ".phase-2", "modifier": "opacity", "parameters": [0]}], "animation": [[{"element": ".phase-0", "modifier": "opacity", "parameters": [1], "duration": 1}], [{"element": ".phase-1", "modifier": "opacity", "parameters": [1], "duration": 450}], [{"element": ".phase-2", "modifier": "opacity", "parameters": [1], "duration": 450}]]}--></div><div class="course-labels"><span>① 起点</span><span class="fragment" data-fragment-index="0">② 增加条件</span><span class="fragment" data-fragment-index="1">③ 形成推断</span></div>
+
+
+<div class="expert-inline">y=Xα+gβ+u+ε · u~N(0,σg²K)；ε~N(0,σe²I) · V=σg²K+σe²I</div>
+
+
+<div class="course-takeaway">K不是一列普通固定协变量</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://doi.org/10.1038/ng1702" target="_blank" rel="noopener">Yu et al. · Unified mixed model</a> · <a href="https://doi.org/10.1038/s43586-021-00056-9" target="_blank" rel="noopener">Uffelmann et al. · GWAS Primer</a></div><aside class="notes">X可包含Q/PC和区组。以V加权的GLS直觉解释校正相关样本，而不是背“MLM比GLM高级”。方差组分常用REML；不同软件的score/Wald/LRT和近似有区别。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="bonferroni分母究竟是什么"><a href="#bonferroni分母究竟是什么" class="header-anchor">Bonferroni：分母究竟是什么？</a></h1>
+
+<div class="expert-equation">P(任一假阳性) ≤ Σⱼ P(pⱼ ≤ α/m) ≤ m·α/m = α</div><ul class="expert-points"><li>m=预先定义检验家族中的检验数</li><li>FWER≤ΣP(误拒绝H₀j)≤α</li><li>用Meff替代m必须额外估计与校准</li></ul>
+
+
+<div class="course-takeaway">α/m对任意依赖结构均有效；独立性不是前提</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://doi.org/10.1038/s43586-021-00056-9" target="_blank" rel="noopener">Uffelmann et al. · GWAS Primer</a> · <a href="https://cloufield.github.io/GWASTutorial/" target="_blank" rel="noopener">HE Yunye et al. · GWASTutorial</a></div><aside class="notes">这里纠正常见误解：保守性可能因相关检验增强，但Bonferroni的并集界不要求独立。若声称0.05/n中的n是有效独立检验数，必须说明其估计方法（特征值、置换等）和FWER验证；不能直接拿LD block数或显著clump数替换。多性状/多环境扫描的检验家族也需明确。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="把峰汇总为候选区域plink_clump"><a href="#把峰汇总为候选区域plink_clump" class="header-anchor">把峰汇总为候选区域：PLINK clump</a></h1>
+
+<div data-animate><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 400" role="img"><title>把峰汇总为候选区域：PLINK clump</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4393c3"/></marker></defs><g font-family="Microsoft YaHei,sans-serif"><g class="phase-0"><text x="450" y="40" text-anchor="middle" font-size="25" fill="#263747">① p值排序：v3最强</text><rect x="90" y="65" width="62" height="40" rx="9" fill="#b2bec8"/><text x="121.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v1</text><rect x="165" y="65" width="62" height="40" rx="9" fill="#b2bec8"/><text x="196.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v2</text><rect x="240" y="65" width="62" height="40" rx="9" fill="#bb4840"/><text x="271.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v3</text><rect x="315" y="65" width="62" height="40" rx="9" fill="#b2bec8"/><text x="346.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v4</text><rect x="390" y="65" width="62" height="40" rx="9" fill="#b2bec8"/><text x="421.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v5</text><rect x="465" y="65" width="62" height="40" rx="9" fill="#b2bec8"/><text x="496.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v6</text><rect x="540" y="65" width="62" height="40" rx="9" fill="#b2bec8"/><text x="571.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v7</text><rect x="615" y="65" width="62" height="40" rx="9" fill="#b2bec8"/><text x="646.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v8</text><rect x="690" y="65" width="62" height="40" rx="9" fill="#b2bec8"/><text x="721.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v9</text><rect x="765" y="65" width="62" height="40" rx="9" fill="#b2bec8"/><text x="796.0" y="92.66666666666667" text-anchor="middle" font-size="23" fill="white">v10</text></g><g class="phase-1"><text x="450" y="165" text-anchor="middle" font-size="25" fill="#263747">② 按与index的LD纳入</text><rect x="90" y="190" width="62" height="40" rx="9" fill="#b2bec8"/><text x="121.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v1</text><rect x="165" y="190" width="62" height="40" rx="9" fill="#bb4840"/><text x="196.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v2</text><rect x="240" y="190" width="62" height="40" rx="9" fill="#bb4840"/><text x="271.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v3</text><rect x="315" y="190" width="62" height="40" rx="9" fill="#bb4840"/><text x="346.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v4</text><rect x="390" y="190" width="62" height="40" rx="9" fill="#bb4840"/><text x="421.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v5</text><rect x="465" y="190" width="62" height="40" rx="9" fill="#b2bec8"/><text x="496.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v6</text><rect x="540" y="190" width="62" height="40" rx="9" fill="#b2bec8"/><text x="571.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v7</text><rect x="615" y="190" width="62" height="40" rx="9" fill="#b2bec8"/><text x="646.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v8</text><rect x="690" y="190" width="62" height="40" rx="9" fill="#b2bec8"/><text x="721.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v9</text><rect x="765" y="190" width="62" height="40" rx="9" fill="#b2bec8"/><text x="796.0" y="217.66666666666666" text-anchor="middle" font-size="23" fill="white">v10</text></g><g class="phase-2"><text x="450" y="290" text-anchor="middle" font-size="25" fill="#263747">③ 剩余候选继续选index</text><rect x="90" y="315" width="62" height="40" rx="9" fill="#b2bec8"/><text x="121.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v1</text><rect x="165" y="315" width="62" height="40" rx="9" fill="#bb4840"/><text x="196.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v2</text><rect x="240" y="315" width="62" height="40" rx="9" fill="#bb4840"/><text x="271.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v3</text><rect x="315" y="315" width="62" height="40" rx="9" fill="#bb4840"/><text x="346.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v4</text><rect x="390" y="315" width="62" height="40" rx="9" fill="#bb4840"/><text x="421.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v5</text><rect x="465" y="315" width="62" height="40" rx="9" fill="#b2bec8"/><text x="496.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v6</text><rect x="540" y="315" width="62" height="40" rx="9" fill="#b2bec8"/><text x="571.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v7</text><rect x="615" y="315" width="62" height="40" rx="9" fill="#378568"/><text x="646.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v8</text><rect x="690" y="315" width="62" height="40" rx="9" fill="#378568"/><text x="721.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v9</text><rect x="765" y="315" width="62" height="40" rx="9" fill="#378568"/><text x="796.0" y="342.6666666666667" text-anchor="middle" font-size="23" fill="white">v10</text></g></g></svg><!--{"setup": [{"element": ".phase-1", "modifier": "opacity", "parameters": [0]}, {"element": ".phase-2", "modifier": "opacity", "parameters": [0]}], "animation": [[{"element": ".phase-0", "modifier": "opacity", "parameters": [1], "duration": 1}], [{"element": ".phase-1", "modifier": "opacity", "parameters": [1], "duration": 450}], [{"element": ".phase-2", "modifier": "opacity", "parameters": [1], "duration": 450}]]}--></div><div class="course-labels"><span>① 起点</span><span class="fragment" data-fragment-index="0">② 增加条件</span><span class="fragment" data-fragment-index="1">③ 形成推断</span></div>
+
+
+<div class="expert-inline">p1：index候选门槛 · p2：可归入的邻居门槛 · kb半径 + r²阈值 + 匹配LD参考</div>
+
+
+<div class="course-takeaway">按显著性选代表，再按LD收邻居</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://www.cog-genomics.org/plink/1.9/postproc#clump" target="_blank" rel="noopener">PLINK 1.9 · --clump 官方文档</a> · <a href="https://cloufield.github.io/GWASTutorial/" target="_blank" rel="noopener">HE Yunye et al. · GWASTutorial</a></div><aside class="notes">PLINK 1.9的贪心算法先按p排序，从尚未分组且满足p1的位点中选index；纳入满足p2、距离和与index LD阈值的位点，重复。默认非重叠分配等行为依选项；不能把clump当严格LD block或已条件独立因果信号。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="讨论twas与exp-magma检验同一件事吗"><a href="#讨论twas与exp-magma检验同一件事吗" class="header-anchor">讨论：TWAS与“EXP-MAGMA”检验同一件事吗？</a></h1>
+
+<table class="expert-table"><thead><tr><th>比较项</th><th>预测型TWAS</th><th>表达joint-set（本课定义）</th></tr></thead><tbody><tr><td>变量</td><td>Êgene=Gw</td><td>一组实测/预测E特征</td></tr><tr><td>H₀</td><td>βÊ=0</td><td>γ1=…=γk=0</td></tr><tr><td>维数/方向</td><td>1个加权方向</td><td>多方向；df/正则化需说明</td></tr><tr><td>因果解释</td><td>不能直接推出</td><td>同样不能；实测E更易环境/反向混杂</td></tr></tbody></table><ul class="expert-points"><li>TWAS：一个训练方向的关联</li><li>表达joint-set：一组表达系数联合为0？</li><li>“EXP-MAGMA”在本课是操作性称呼</li></ul>
+
+
+<div class="course-takeaway">不能只比较输入名字；要比较设计矩阵与H₀</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://doi.org/10.1371/journal.pcbi.1004219" target="_blank" rel="noopener">de Leeuw et al. · MAGMA</a> · <a href="https://doi.org/10.1371/journal.pgen.1010921" target="_blank" rel="noopener">de Leeuw et al. · Interpretation of TWAS</a> · <a href="https://doi.org/10.1038/s41588-019-0385-z" target="_blank" rel="noopener">Wainberg et al. · Opportunities and challenges for TWAS</a></div><aside class="notes">未在所给论文、GWASTutorial与可核对的标准MAGMA资料中确定一个统一名为EXP-MAGMA的实现。本课按用户“表达量joint set”定义：Y=Cα+Esetγ+ε，H0:γ=0；若采用表达summary+相关矩阵做类MAGMA检验也须说明校准。它不是eMAGMA、不是标准MAGMA的默认功能。若实际代码采用其他定义须重新核对。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="bayesian_fine-mapping从模型后验到pip"><a href="#bayesian_fine-mapping从模型后验到pip" class="header-anchor">Bayesian fine-mapping：从模型后验到PIP</a></h1>
+
+<div class="expert-equation">PIPⱼ = ΣM: j∈M P(M | 数据、LD、先验)</div><ul class="expert-points"><li>P(M|D) ∝ P(D|M)P(M)</li><li>PIPj=ΣM:j∈M P(M|D)</li><li>95% credible set是模型条件下的覆盖陈述</li></ul>
+
+
+<div class="course-takeaway">PIP是包含该位点的所有因果模型后验概率之和</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://doi.org/10.1038/s41576-018-0016-z" target="_blank" rel="noopener">Schaid et al. · Statistical fine-mapping</a> · <a href="https://doi.org/10.1111/rssb.12388" target="_blank" rel="noopener">Wang et al. · SuSiE</a> · <a href="https://doi.org/10.1038/s41576-025-00869-4" target="_blank" rel="noopener">Li &amp; Zhou · Improved fine-mapping</a></div><aside class="notes">多因果模型中所有SNP的PIP之和通常为预期因果数，不必为1。SuSiE的credible set通常按单效应组件构建，不能简单把全局PIP从高到低累加95%就称多因果95%集合。还需纯度、收敛与L敏感性诊断。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">010 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="共定位两个峰是否来自同一个因果变异"><a href="#共定位两个峰是否来自同一个因果变异" class="header-anchor">共定位：两个峰是否来自同一个因果变异？</a></h1>
+
+<div class="expert-columns"><figure class="expert-figure"><a href="/courses/Bioinfo_slides/REFS/2023%2CNatRevMethodsPrimers%2CMol%20QTL%20MUSTSEE.pdf#page=13" target="_blank" rel="noopener"><img src="/courses/Bioinfo_slides/data/401_PopGen/figures/molqtl-sharing.png" alt="Aguet et al. · Molecular quantitative trait loci Fig. 6"></a><figcaption>Fig. 6 · PDF第13页 · 原图裁剪；点击查看原页<br>人类/原论文实例不改标为作物实测结果</figcaption></figure><div class="expert-side"><ul class="expert-points"><li>H0：均无；H1/H2：仅一性状</li><li>H3：都有但因果不同</li><li>H4：都有且共享</li></ul></div></div>
+
+
+<div class="course-takeaway">位置重叠与同一lead SNP都不足以证明共享</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://doi.org/10.1038/s43586-022-00188-6" target="_blank" rel="noopener">Aguet et al. · Molecular quantitative trait loci</a> · <a href="https://doi.org/10.1371/journal.pgen.1004383" target="_blank" rel="noopener">Giambartolomei et al. · coloc</a> · <a href="https://chr1swallace.github.io/coloc/articles/a01_intro.html" target="_blank" rel="noopener">coloc · Assumptions and SuSiE extension</a></div><aside class="notes">常见coloc.abf每个性状每区间至多一个因果假设；coloc.susie等可扩展多信号。需提供完整区域统计而非只显著位点、明确p1/p2/p12并做敏感性。人类表达论文图中的LD污染机制可迁移到作物，但必须用作物自身LD。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课后工具 / 1</div>
+</p>
+<h1 id="工具箱从输入输出开始自学"><a href="#工具箱从输入输出开始自学" class="header-anchor">工具箱：从输入输出开始自学</a></h1>
+<p>
+<div class="course-resource">
+ <a href="https://maize-genetics.github.io/tassel/" target="_blank" rel="noopener noreferrer"> TASSEL</a></p>
+<p>植物关联与多样性分析的常用环境 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://github.com/jiabowang/GAPIT" target="_blank" rel="noopener noreferrer"> GAPIT</a></p>
+<p>GLM / MLM / FarmCPU / BLINK；作物 GWAS 常见工具 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://github.com/genetics-statistics/GEMMA" target="_blank" rel="noopener noreferrer"> GEMMA</a></p>
+<p>线性混合模型与方差组分 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://yanglab.westlake.edu.cn/software/gcta/" target="_blank" rel="noopener noreferrer"> GCTA / fastGWA</a></p>
+<p>大样本混合模型；稀疏 GRM 适用性需验证 
+</div>
+</p>
+<p>
+<aside class="notes">阅读任务：写出问题、材料、方法、假设与限制；选择一项迁移到自己的作物研究。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课后工具 / 2</div>
+</p>
+<h1 id="工具箱从输入输出开始自学__2"><a href="#工具箱从输入输出开始自学__2" class="header-anchor">工具箱：从输入输出开始自学</a></h1>
+<p>
+<div class="course-resource">
+ <a href="https://openmendel.github.io/MendelIHT.jl/stable/" target="_blank" rel="noopener noreferrer"> MendelIHT</a></p>
+<p>IHT 稀疏多位点模型；调 k 与交叉验证 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://chr1swallace.github.io/coloc/" target="_blank" rel="noopener noreferrer"> coloc</a></p>
+<p>共定位假设、先验与多信号扩展 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://stephenslab.github.io/susieR/" target="_blank" rel="noopener noreferrer"> susieR</a></p>
+<p>PIP 与 credible sets；输入 LD 必须匹配 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://mrcieu.github.io/TwoSampleMR/" target="_blank" rel="noopener noreferrer"> TwoSampleMR</a></p>
+<p>方法学习入口；人类 GWAS 数据库不是作物数据源 
+</div>
+</p>
+<p>
+<aside class="notes">阅读任务：写出问题、材料、方法、假设与限制；选择一项迁移到自己的作物研究。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课后文献 / 1</div>
+</p>
+<h1 id="经典阅读带着问题读方法"><a href="#经典阅读带着问题读方法" class="header-anchor">经典阅读：带着问题读方法</a></h1>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1038/ng1702" target="_blank" rel="noopener noreferrer"> Yu et al. 2006 · 统一混合模型</a></p>
+<p>读：结构与亲缘为什么需要同时处理？ 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1371/journal.pgen.1005767" target="_blank" rel="noopener noreferrer"> Liu et al. 2016 · FarmCPU</a></p>
+<p>读：迭代的固定和随机步骤分别做什么？ 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1093/gigascience/giy154" target="_blank" rel="noopener noreferrer"> Huang et al. 2019 · BLINK</a></p>
+<p>读：LD 筛选与 BIC 带来哪些假设？ 
+</div>
+</p>
+<p>
+<aside class="notes">阅读任务：写出问题、材料、方法、假设与限制；选择一项迁移到自己的作物研究。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课后文献 / 2</div>
+</p>
+<h1 id="经典阅读带着问题读方法__2"><a href="#经典阅读带着问题读方法__2" class="header-anchor">经典阅读：带着问题读方法</a></h1>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1038/s41588-019-0530-8" target="_blank" rel="noopener noreferrer"> Jiang et al. 2019 · fastGWA</a></p>
+<p>读：稀疏亲缘适合怎样的样本结构？ 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1038/ng.3367" target="_blank" rel="noopener noreferrer"> Gamazon et al. 2015 · PrediXcan</a></p>
+<p>读：遗传预测表达为何不是因果确证？ 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1371/journal.pgen.1004383" target="_blank" rel="noopener noreferrer"> Giambartolomei et al. 2014 · coloc</a></p>
+<p>读：共享信号的假设与先验是什么？ 
+</div>
+</p>
+<p>
+<aside class="notes">阅读任务：写出问题、材料、方法、假设与限制；选择一项迁移到自己的作物研究。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课后文献 / 3</div>
+</p>
+<h1 id="经典阅读带着问题读方法__3"><a href="#经典阅读带着问题读方法__3" class="header-anchor">经典阅读：带着问题读方法</a></h1>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1111/rssb.12388" target="_blank" rel="noopener noreferrer"> Wang et al. 2020 · SuSiE</a></p>
+<p>读：如何报告相关变量中的不确定性？ 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1038/ng.695" target="_blank" rel="noopener noreferrer"> Huang et al. 2010 · 水稻14个农艺性状GWAS</a></p>
+<p>读：群体结构、LD和农艺表型怎样共同决定定位解释？ 
+</div>
+</p>
+<p>
+<aside class="notes">阅读任务：写出问题、材料、方法、假设与限制；选择一项迁移到自己的作物研究。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">总结 / 课后实践</div>
+</p>
+<h1 id="带走一个研究方案"><a href="#带走一个研究方案" class="header-anchor">带走一个研究方案</a></h1>
+
+<fieldset class="hadmon admon-note"><legend class="hadmon-legend admon-legend-note"> 个人作业</legend>
+  为一种作物提出问题，画出数据 → 方法 → 证据 → 验证路线。 
+</fieldset>
+
+
+<fieldset class="hadmon admon-warn"><legend class="hadmon-legend admon-legend-warn"> 同伴互评</legend>
+  指出一个混杂因素、一条关键假设、一个可替代解释。 
+</fieldset>
+
+<p>
+<fieldset class="hadmon admon-tip"><legend class="hadmon-legend admon-legend-tip"> 进阶入口</legend>
+  回看本章 Framework；选读一篇经典论文，复述其适用边界。 
+</fieldset>
+ 
+<aside class="notes">评价：问题清楚25%；设计和假设25%；证据与不确定性25%；可复现与资料引用25%。</aside>
+ </section>
+
+</div><script src="/courses/Bioinfo_slides/data/007_010_Reveal/course.js"></script>
+
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+ <!-- seperate reveal.js scripts so that I can control it with 'revealslide=true' in the md file -->
+
+</div>
+
+<script src="/libs/reveal/dist/reveal.js"></script>
+<script src="/libs/reveal/plugin/notes/notes.js"></script>
+<script src="/libs/reveal/plugin/markdown/markdown.js"></script>
+<script src="/libs/reveal/plugin/highlight/highlight.js"></script>
+<script src="/libs/reveal/plugin/search/search.js"></script>
+<script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script src="/libs/katex/reveal-local.js"></script>
+<script src="/libs/reveal/plugin/animate/plugin.js"></script>
+<script src="/libs/reveal/plugin/animate/svg.min.js"></script>
+<script src="/libs/reveal/plugin/chalkboard/plugin.js"></script>
+<script src="/libs/reveal/plugin/customcontrols/plugin.js"></script>
+<script src="/libs/reveal/plugin/chart/chart.min.js"></script>
+<script src="/libs/reveal/plugin/chart/plugin.js"></script>
+<!-- <script src="/libs/reveal/plugin/reveald3/plugin.js"></script> -->
+<script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+        hash: true,
+        width: 1400,
+        height: 700,
+        margin: 0.04,
+        center: false,
+        controls: true,
+        // controlsTutorial: true,
+        disableLayout: false,
+        slideNumber: 'c/t',
+        showSlideNumber: 'all', // all | print | speaker
+        touch: true,
+        // Learn about plugins: https://revealjs.com/plugins/
+        plugins: [ 
+            RevealMarkdown,
+            RevealHighlight,
+            RevealNotes,
+            RevealLocalMath,
+            RevealSearch,
+            RevealAnimate,
+            RevealCustomControls,
+            RevealChalkboard,
+            RevealChart,
+            // Reveald3
+        ],
+        animate: {
+            autoplay: true
+        },
+        chalkboard: {
+            boardmarkerWidth: 3,
+            chalkWidth: 7,
+            chalkEffect: 1.0,
+            storage: null,
+            src: null,
+            readOnly: undefined,
+            transition: 800,
+            theme: "whiteboard", // whiteboard, chalkboard
+            // background: ['rgba(127,127,127,.1)', path + 'img/blackboard.png'],
+            // background: ['rgba(127,127,127,.1)', path + 'img/whiteboard.png'],
+            grid: { color: '#F0F0F0', distance: 80, width: 1 },
+            eraser: { src: path + 'img/sponge.png', radius: 20 },
+            boardmarkers : [
+                { color: 'rgba(50,50,50,1)', cursor: 'url(' + path + 'img/boardmarker-black.png), auto'},
+                { color: 'rgba(30,144,255, 1)', cursor: 'url(' + path + 'img/boardmarker-blue.png), auto'},
+                { color: 'rgba(220,20,60,1)',   cursor: 'url(' + path + 'img/boardmarker-red.png), auto'},
+                { color: 'rgba(50,205,50,1)',   cursor: 'url(' + path + 'img/boardmarker-green.png), auto'},
+                { color: 'rgba(255,140,0,1)',   cursor: 'url(' + path + 'img/boardmarker-orange.png), auto'},
+                { color: 'rgba(150,0,20150,1)', cursor: 'url(' + path + 'img/boardmarker-purple.png), auto'},
+                { color: 'rgba(255,220,0,1)',   cursor: 'url(' + path + 'img/boardmarker-yellow.png), auto'}
+            ],
+            chalks: [
+                { color: 'rgba(50,50,50,1)', cursor: 'url(' + path + 'img/chalk-white.png), auto'},
+                { color: 'rgba(30,144,255, 1)', cursor: 'url(' + path + 'img/chalk-blue.png), auto'},
+                { color: 'rgba(220,20,60,1)',   cursor: 'url(' + path + 'img/chalk-red.png), auto'},
+                { color: 'rgba(50,205,50,1)',   cursor: 'url(' + path + 'img/chalk-green.png), auto'},
+                { color: 'rgba(255,140,0,1)',   cursor: 'url(' + path + 'img/chalk-orange.png), auto'},
+                { color: 'rgba(150,0,20150,1)', cursor: 'url(' + path + 'img/chalk-purple.png), auto'},
+                { color: 'rgba(255,220,0,1)',   cursor: 'url(' + path + 'img/chalk-yellow.png), auto'}
+            ]
+        },
+        customcontrols: {
+            controls: [
+                {
+                    icon: '<i class="fa fa-file"></i>',
+                    title: 'Blackboard (B)',
+                    action: 'RevealChalkboard.toggleChalkboard();'
+                },
+                {
+                    icon: '<i class="fa fa-pencil"></i>',
+                    title: 'Canvas (C)',
+                    action: 'RevealChalkboard.toggleNotesCanvas();'
+                }
+            ]
+        },
+        chart: {
+            defaults: {
+                color: '#090909', // color of labels
+                scale: {
+                    // beginAtZero: true,
+                    // ticks: { stepSize: 5 },
+                    grid: { color: "#dfdfdf" }, // color of grid lines
+                },
+            },
+            line: {
+                borderColor: ["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"],
+            },
+            bar: { backgroundColor: ["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"] },
+            pie: { backgroundColor: [["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"]] },
+        },
+    });
+</script>
+</body>
+</html>
+ 

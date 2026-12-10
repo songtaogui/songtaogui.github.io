@@ -1,0 +1,79 @@
+.reveal .doctoral-course h1 {font-size:34px;line-height:1.2;max-width:94%;}
+.reveal .doctoral-course .course-kicker {font-size:15px;margin-bottom:14px;}
+.reveal .doctoral-course .doctoral-columns {display:grid;grid-template-columns:minmax(0,73%) minmax(0,27%);gap:18px;align-items:center;min-height:480px;}
+.reveal .doctoral-course .doctoral-figure {width:100%;min-width:0;}
+.reveal .doctoral-course .doctoral-figure img,.reveal .doctoral-course .doctoral-figure svg {display:block;width:100%;height:475px;object-fit:contain;margin:0;border:0;box-shadow:none;}
+.reveal .doctoral-course .doctoral-side {font-size:22px;line-height:1.5;}
+.reveal .doctoral-course .doctoral-side .expert-points {margin:0 0 18px 22px;line-height:1.55;}
+.reveal .doctoral-course .doctoral-side .course-takeaway {font-size:23px;margin:20px 0 0;padding:13px 14px;}
+.reveal .doctoral-course .doctoral-image-only img {display:block;width:100%;height:530px;object-fit:contain;border:0;box-shadow:none;margin:0;}
+.reveal .doctoral-course .expert-points {font-size:24px;line-height:1.5;margin:18px 0 18px 26px;}
+.reveal .doctoral-course .expert-table {font-size:22px;line-height:1.3;margin:12px 0;}
+.reveal .doctoral-course .expert-table td,.reveal .doctoral-course .expert-table th {padding:10px 15px;}
+.reveal .doctoral-course .course-takeaway {font-size:24px;line-height:1.45;}
+.reveal .doctoral-course .expert-equation {font-size:30px;margin:18px 0;padding:25px 20px;}
+.reveal .doctoral-course .doctoral-question {border-left:5px solid #c39739;background:#faf5e9;padding:12px 18px;font-size:22px;line-height:1.45;}
+.reveal .doctoral-course .doctoral-question p {margin:8px 0 0;}
+.reveal .doctoral-course .doctoral-chart-definitions {font-size:21px;line-height:1.4;margin-bottom:10px;}
+.reveal .doctoral-course .course-chart {min-height:405px;}
+.reveal .doctoral-course .course-fallback {height:400px;}
+.reveal .doctoral-course .vega-bindings {gap:12px;font-size:17px;}
+.reveal .doctoral-course .doctoral-code {font-family:Consolas,monospace;font-size:19px;line-height:1.65;max-width:100%;width:100%;margin:25px 0;box-shadow:none;}
+.reveal .doctoral-course .doctoral-code code {font-family:inherit;white-space:pre;overflow-x:auto;overflow-wrap:normal;padding:18px 10px;}
+.reveal .doctoral-course .doctoral-steps {display:flex;justify-content:center;gap:25px;font-size:19px;color:#378568;}
+.reveal .doctoral-course .doctoral-divider {padding:100px 65px;border-left:8px solid #326e94;background:#f0f5f8;}
+.reveal .doctoral-course .doctoral-divider h2 {font-size:46px;color:#326e94;line-height:1.4;}
+.reveal .doctoral-course .doctoral-divider p {font-size:28px;line-height:1.8;}
+.reveal .doctoral-course div.notes {display:none;}
+.reveal .doctoral-course table#lov {table-layout:fixed;width:100%;margin:0;}
+.reveal .doctoral-course td#lov {padding:0 12px;vertical-align:middle;border:0;}
+.reveal .doctoral-course .course-visual {width:100%;height:455px;object-fit:contain;box-shadow:none;border:0;margin:0;}
+.reveal .doctoral-course [data-popgen-animation] svg {height:435px;width:100%;}
+.reveal .doctoral-course [data-popgen-animation]~.fragment {display:inline-block;font-size:17px;margin-right:15px;}
+.reveal .doctoral-course .doctoral-side ul {margin:0 0 14px 22px;line-height:1.5;font-size:22px;}
+.reveal .doctoral-course .doctoral-side li {margin:8px 0;}
+.reveal .doctoral-course .hadmon {font-size:23px;line-height:1.4;margin:12px 0;}
+.reveal .doctoral-course .hadmon p {margin:5px 0;}
+.reveal .doctoral-course .hadmon .admonition-title {font-size:19px;}
+.reveal .doctoral-course table:not(#lov) {font-size:22px;line-height:1.3;width:98%;margin:15px 0;}
+.reveal .doctoral-course table:not(#lov) th {background:#326e94;color:white;padding:10px 14px;}
+.reveal .doctoral-course table:not(#lov) td {padding:10px 14px;border-bottom:1px solid #dce4eb;}
+.reveal .doctoral-course ul {font-size:23px;line-height:1.5;}
+.reveal .doctoral-course .katex-display {font-size:.95em;margin:16px 0;}
+.reveal .doctoral-course .doctoral-chart-definitions {font-size:19px;}
+.reveal .doctoral-course .course-chart {min-height:380px;text-align:center;}
+.reveal .doctoral-course .course-fallback {height:375px;}
+.reveal .doctoral-course .doctoral-reading h3 {font-size:23px;margin:10px 0;color:#326e94;}
+.reveal .doctoral-course .doctoral-reading ul,.reveal .doctoral-course .doctoral-reading .doctoral-side ul {font-size:18px;line-height:1.45;}
+.reveal .doctoral-course .doctoral-reading li {margin:6px 0;}
+.reveal .doctoral-course .doctoral-reading td#lov {vertical-align:top;}
+
+.reveal .doctoral-course .figure-source {font-size:13px;line-height:1.2;text-align:center;color:#63717d;margin:5px 0 0;}
+.reveal .doctoral-course .figure-source a {color:inherit;}
+.reveal .doctoral-course .course-visual {height:425px;}
+.reveal .doctoral-course .course-chart {min-height:380px;max-width:100%;}
+.reveal .doctoral-course .vega-bindings {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:16px;}
+.reveal .doctoral-course .vega-bind {display:inline-flex;align-items:center;gap:4px;}
+.reveal .doctoral-course .vega-bind input {max-width:140px;}
+.reveal .doctoral-course .vega-bind select {max-width:240px;}
+.reveal .doctoral-course .doctoral-side {padding-left:8px;}
+.reveal .doctoral-course .doctoral-side .katex-display {font-size:.75em;}
+.reveal .doctoral-course .doctoral-side .hadmon {font-size:21px;}
+.reveal .doctoral-course .doctoral-side .doctoral-chart-definitions {font-size:21px;line-height:1.6;}
+.reveal .doctoral-course .fragment:empty {display:block;height:0;margin:0;padding:0;}
+.reveal .doctoral-course [data-popgen-animation] svg {height:455px;}
+
+.reveal .doctoral-course [data-popgen-animation] [class^="phase-"] {transition:opacity 350ms ease;}
+
+.reveal .doctoral-course .course-kicker {margin-bottom:8px;}
+.reveal .doctoral-course .course-visual {display:block;height:510px;max-height:550px;object-fit:contain;}
+.reveal .doctoral-course .doctoral-image-only img {height:550px;}
+.reveal .doctoral-course [data-popgen-animation] svg {display:block;width:100%;height:510px;}
+.reveal .doctoral-course td#lov {padding:0 9px;}
+.reveal .doctoral-course .course-chart {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:465px;width:100%;}
+.reveal .doctoral-course .vega-embed {display:flex;flex-direction:column;align-items:center;width:100%;}
+.reveal .doctoral-course .vega-embed > svg {display:block;max-width:100%;height:auto;}
+.reveal .doctoral-course .course-chart .vega-bindings {justify-content:center;}
+.reveal .doctoral-course .doctoral-inputs {padding:5px 22px;}
+.reveal .doctoral-course .doctoral-inputs .hadmon {padding:23px 26px;margin:20px 0;font-size:27px;line-height:1.5;}
+.reveal .doctoral-course .doctoral-inputs .admonition-title {font-size:24px;}

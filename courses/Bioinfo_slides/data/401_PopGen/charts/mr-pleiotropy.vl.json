@@ -1,0 +1,144 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 740,
+  "height": 385,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 16,
+      "titleFontSize": 18,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 15
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "causalEffect",
+      "value": 0.6,
+      "bind": {
+        "input": "range",
+        "min": -0.5,
+        "max": 1.5,
+        "step": 0.1,
+        "name": "设定因果效应："
+      }
+    },
+    {
+      "name": "pleiotropy",
+      "value": 0,
+      "bind": {
+        "input": "range",
+        "min": -0.15,
+        "max": 0.15,
+        "step": 0.01,
+        "name": "共同旁路效应 α："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/mr-pleiotropy.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "causalEffect*datum.betaX+pleiotropy+datum.noise",
+      "as": "betaY"
+    },
+    {
+      "calculate": "datum.betaX*datum.betaY",
+      "as": "xy"
+    },
+    {
+      "calculate": "datum.betaX*datum.betaX",
+      "as": "xx"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "xy",
+          "as": "sumxy"
+        },
+        {
+          "op": "sum",
+          "field": "xx",
+          "as": "sumxx"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.sumxy/datum.sumxx",
+      "as": "ivw"
+    },
+    {
+      "calculate": "datum.ivw*datum.betaX",
+      "as": "fitted"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 160
+      },
+      "encoding": {
+        "x": {
+          "field": "betaX",
+          "type": "quantitative",
+          "title": "工具 → 暴露 βZX",
+          "scale": {
+            "domain": [
+              0,
+              0.35
+            ]
+          }
+        },
+        "y": {
+          "field": "betaY",
+          "type": "quantitative",
+          "title": "工具 → 结局 βZY",
+          "scale": {
+            "domain": [
+              -0.35,
+              0.65
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "instrument"
+          },
+          {
+            "field": "ivw"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "rgb(187,72,64)"
+      },
+      "encoding": {
+        "x": {
+          "field": "betaX",
+          "type": "quantitative",
+          "title": "工具 → 暴露 βZX"
+        },
+        "y": {
+          "field": "fitted",
+          "type": "quantitative",
+          "title": "工具 → 结局 βZY"
+        }
+      }
+    }
+  ]
+}

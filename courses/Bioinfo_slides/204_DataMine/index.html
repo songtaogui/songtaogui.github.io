@@ -1,0 +1,381 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Songtao Gui">
+
+    
+
+    
+    
+    <meta name="keywords" content="Undef">
+    <title>Undef</title>
+    
+
+    <link rel="icon" href="/assets/favicon.svg">
+
+    <!-- Dark mode -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+    <script>
+        function addDarkmodeWidget()
+        {
+            const options = {
+                top: 'unset',
+                bottom: 'unset', /* default: '32px' */
+                right: 'unset', /* default: '32px' */
+                left: '50px', /* default: 'unset' */
+                time: '.0s', /* default: '0.3s' */
+                mixColor: '#fff', /* default: '#fff' */
+                backgroundColor: '#fff', /* default: '#fff' */
+                buttonColorDark: '#100f2c', /* default: '#100f2c' */
+                buttonColorLight: '#fff', /* default: '#fff' */
+                saveInCookies: true, /* default: true, */
+                label: '🌓', /* default: '' */
+                autoMatchOsTheme: true /* default: true */
+            };
+            new Darkmode(options).showWidget();
+        };
+        window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
+    </script> -->
+    
+<link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.5.1/leaflet.css" crossorigin=anonymous>
+<link rel="stylesheet" href="/libs/fonts/site-fonts.css">
+<!-- locally served -->
+<link rel="stylesheet" href="/css/pure.css">
+<link rel=stylesheet href="/libs/academic/academic.min.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/extra.css">
+<link rel=stylesheet href="/css/codeset.css">
+<link rel=stylesheet href="/css/admonition.css">
+<link rel=stylesheet href="/css/cv.css">
+<link rel=stylesheet href="/css/search-box.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+<link rel=stylesheet href="/css/vega.css">
+
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!-- nutshell + highlight + katex + plotly -->
+
+
+
+
+
+
+ 
+<!-- end for isnotdef revealslide -->
+
+
+<!-- end for isdef revealslide -->
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"
+        integrity="sha256-Md1qLToewPeKjfAHU1zyPwOutccPAm5tahnaw7Osw0A=" crossorigin=anonymous async></script>
+</head>
+
+<body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
+    <!-- Swiftype -->
+    <script type="text/javascript">
+        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
+        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
+        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
+        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
+        
+        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
+    </script>
+    
+     <!-- control the navbar of my blog -->
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
+    <div class=container>
+        <!-- Main name -->
+        <div class="d-none d-lg-inline-flex">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Button for narrow mode -->
+        <button type=button class=navbar-toggler data-toggle=collapse data-target=#navbar-content aria-controls=navbar
+            aria-expanded=false aria-label="Toggle navigation">
+            <span><i class="fas fa-bars"></i></span>
+        </button>
+        <!-- Main name for mobile mode -->
+        <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Menu items -->
+        <div class="navbar-collapse main-menu-item collapse justify-content-start" id=navbar-content>
+            <ul class="navbar-nav d-md-inline-flex">
+                <li class=nav-item><a class=nav-link href="/posts/"><span>Posts</span></a></li>
+                <li class=nav-item><a class=nav-link href="/courses/"><span>Courses</span></a></li>
+                <li class=nav-item><a class=nav-link href="/notebooks/"><span>Notebooks</span></a></li>
+                <li class=nav-item><a class=nav-link href="/cv/"><span>CurriculumVitae</span></a></li>
+                <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
+            </ul>
+        </div>
+        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div> -->
+        <!-- 基于bing site搜索: -->
+        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+            <form action="https://bing.com/search" id="searchForm">
+                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            </form>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div>
+        <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
+        <div class="nav-icon">
+            <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
+                src="/assets/img/giant.svg"></span></a>
+            <a class=nav-linksmall href="/achievements/" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/achievement.svg"></span></a>
+            <a class=nav-linksmall href="/feed.xml" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/rss.svg"></span></a>
+            <a class=nav-linksmall href="/musics" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/music.svg"></span></a>
+        </div>
+
+    </div>
+</nav> 
+
+    <span class="js-widget-page d-none"></span>
+
+    
+    <article class=article>
+        <div class="article-container pt-3">
+             <h1>Undef</h1> 
+        </div>
+        
+        <div class="article-container">
+            <!-- 关闭article-style, 不然跟nutshell不兼容 -->
+            <!-- <div class="gst-style"> -->
+            <div class="layout-main">
+                <!-- <div class="article-style"> -->
+                
+                
+                
+<div class="franklin-content"><h1 id="204_数据挖掘与科学数据思维"><a href="#204_数据挖掘与科学数据思维" class="header-anchor">204 数据挖掘与科学数据思维</a></h1>
+<h2 id="课程定位"><a href="#课程定位" class="header-anchor">课程定位</a></h2>
+<p>目标不是记忆某个库，而是形成可迁移的数据思维：把科学问题转成数据表、操作、指标、验证和可复现结论。案例贯穿水稻/玉米表型、基因型、表达量和环境数据。</p>
+<h2 id="模块设计"><a href="#模块设计" class="header-anchor">模块设计</a></h2>
+<ol>
+<li><p><strong>从问题到数据产品</strong>：研究问题、观察单位、变量、数据字典、主键、粒度、长表/宽表；明确“每一行代表什么”。</p>
+</li>
+<li><p><strong>数据生命周期</strong>：采集、导入、校验、清洗、变换、探索、建模、共享、版本；原始数据只读与派生数据可追踪。</p>
+</li>
+<li><p><strong>DataFrame 心智模型</strong>：列类型、索引、缺失、排序、筛选、切片、选择、赋值；R/tidyverse、Python/pandas、Julia/DataFrames.jl 的共同逻辑与语法差异。</p>
+</li>
+<li><p><strong>核心操作代数</strong>：select、filter、mutate、rename、arrange、group-by/summarise、join、pivot、concatenate；用 SQL 对照理解数据库执行逻辑。</p>
+</li>
+<li><p><strong>数据库与文件</strong>：CSV/TSV、Parquet、SQLite；主键/外键、规范化、查询、索引、分块读取和大于内存数据。</p>
+</li>
+<li><p><strong>探索性分析</strong>：分布、缺失模式、异常值、分组比较、相关与可视化；区分发现性图形和发表图形。</p>
+</li>
+<li><p><strong>数据挖掘流程</strong>：特征工程、降维、聚类、分类、回归、异常检测、关联规则；训练/测试划分、交叉验证与数据泄漏。</p>
+</li>
+<li><p><strong>科学验证</strong>：基线、效应量、不确定性、敏感性分析、外部验证、可重复运行；不要把预测精度当因果证据。</p>
+</li>
+<li><p><strong>植物/作物综合案例</strong>：合并田间表型、天气、基因型和转录组；定位缺失、批次、重复测量和层级结构。</p>
+</li>
+<li><p><strong>可复现交付</strong>：脚本化 notebook、环境锁定、日志、数据血缘、报告和 FAIR；AI 辅助分析的审计与人工复核。</p>
+</li>
+</ol>
+<h2 id="课堂实践"><a href="#课堂实践" class="header-anchor">课堂实践</a></h2>
+<p>学生从一张“混乱的作物试验表”开始：先写数据字典和主键，再分别用 R、Python 或 Julia 完成清洗、连接、分组摘要和一张可解释图；最后提交操作日志与验证清单。</p>
+<h2 id="资源"><a href="#资源" class="header-anchor">资源</a></h2>
+<p>推荐 pandas、dplyr、DataFrames.jl、SQLBolt、Wickham &amp; Grolemund《R for Data Science》、McKinney《Python for Data Analysis》；素材使用同一份小型作物试验数据，比较三种语言的 DataFrame 逻辑。</p>
+<h2 id="重构而非继续堆叠语法本轮仅规划"><a href="#重构而非继续堆叠语法本轮仅规划" class="header-anchor">重构而非继续堆叠语法（本轮仅规划）</a></h2>
+<p>建议 6 学时 / 55–65 页，采用“提出问题→审计表→写操作计划→验证→解释”的循环。旧稿中 DataFrame、split–apply–combine 和 iris 演示保留为素材思路，但主线改为多环境作物试验；暂不生成本课 typ/HTML。</p>
+<h3 id="贯穿案例的数据契约"><a href="#贯穿案例的数据契约" class="header-anchor">贯穿案例的数据契约</a></h3>
+<table><tr><th align="right">表</th><th align="right">一行含义</th><th align="right">主键/连接键</th><th align="right">风险</th></tr><tr><td align="right">plots</td><td align="right">一个试验小区</td><td align="right">plot_id</td><td align="right">地点/年份不能靠文件名隐含</td></tr><tr><td align="right">observations</td><td align="right">一个小区一次测量</td><td align="right">plot_id &#43; time &#43; trait</td><td align="right">同一小区多行不独立</td></tr><tr><td align="right">genotypes</td><td align="right">一个种质材料的元数据</td><td align="right">accession_id</td><td align="right">别名与重复种质</td></tr><tr><td align="right">weather</td><td align="right">地点某日气象</td><td align="right">location &#43; date</td><td align="right">缺日、时区、单位、插补</td></tr><tr><td align="right">expression</td><td align="right">样本 × 基因的表达记录</td><td align="right">sample<em>id &#43; gene</em>id</td><td align="right">count/TPM 不同量纲，基因版本</td></tr></table>
+<p>第一步不是 join，而是检查唯一性与粒度。将天气汇总到生育期后再与小区产量关联，防止把日天气行错误复制成独立产量样本。</p>
+<h3 id="每一讲的具体产出"><a href="#每一讲的具体产出" class="header-anchor">每一讲的具体产出</a></h3>
+<table><tr><th align="right">讲次</th><th align="right">分钟</th><th align="right">教学内容</th><th align="right">交付物</th></tr><tr><td align="right">1 问题与数据</td><td align="right">45</td><td align="right">观察单位、主键、long/wide、数据字典</td><td align="right">表关系图与 5 条质量约束</td></tr><tr><td align="right">2 核心操作</td><td align="right">45</td><td align="right">select/filter/mutate/group-by/summarise</td><td align="right">语言无关的操作步骤</td></tr><tr><td align="right">3 连接与重塑</td><td align="right">45</td><td align="right">1:1/1:m/m:m、join、pivot、缺失</td><td align="right">join 前后行数/唯一性审计</td></tr><tr><td align="right">4 数据库与规模</td><td align="right">45</td><td align="right">SQL、索引、Parquet、lazy、pushdown</td><td align="right">同一问题的 SQL 与 DataFrame 对照</td></tr><tr><td align="right">5 挖掘与验证</td><td align="right">45</td><td align="right">EDA→特征→基线→CV→误差分析</td><td align="right">无泄漏的验证设计</td></tr><tr><td align="right">6 可复现项目</td><td align="right">45</td><td align="right">流水线、数据血缘、报告、AI 审计</td><td align="right">可一键重跑的分析报告</td></tr></table>
+<h3 id="同一操作在四种环境中的语义"><a href="#同一操作在四种环境中的语义" class="header-anchor">同一操作在四种环境中的语义</a></h3>
+<table><tr><th align="right">意图</th><th align="right">SQL</th><th align="right">R/dplyr</th><th align="right">Python/pandas</th><th align="right">Julia/DataFrames.jl</th></tr><tr><td align="right">选列</td><td align="right">SELECT</td><td align="right">select</td><td align="right">列索引 / loc</td><td align="right">select</td></tr><tr><td align="right">筛行</td><td align="right">WHERE</td><td align="right">filter</td><td align="right">布尔索引 / query</td><td align="right">subset / filter</td></tr><tr><td align="right">派生列</td><td align="right">表达式 AS</td><td align="right">mutate</td><td align="right">assign</td><td align="right">transform</td></tr><tr><td align="right">分组汇总</td><td align="right">GROUP BY &#43; aggregate</td><td align="right">group_by &#43; summarise</td><td align="right">groupby &#43; agg</td><td align="right">groupby &#43; combine</td></tr><tr><td align="right">连接</td><td align="right">LEFT/INNER JOIN</td><td align="right">left<em>join/inner</em>join</td><td align="right">merge</td><td align="right">leftjoin/innerjoin</td></tr><tr><td align="right">重塑</td><td align="right">方言依赖</td><td align="right">pivot_longer/wider</td><td align="right">melt/pivot</td><td align="right">stack/unstack</td></tr></table>
+<p>这张表只对应“意图”，不承诺默认行为一致：SQL NULL、R NA、pandas 缺失、Julia missing 在比较/连接中的语义不同；group-by 是否保留缺失分组、排序和类别水平也要显式检查。</p>
+<h3 id="三个必须设计成现场演示的陷阱"><a href="#三个必须设计成现场演示的陷阱" class="header-anchor">三个必须设计成现场演示的陷阱</a></h3>
+<ol>
+<li><p><strong>many-to-many 行数爆炸</strong>：样本表与性状表都有重复键。学生先预测行数，再执行 join；使用 validate/relationship 等机制声明预期基数（按工具版本）。</p>
+</li>
+<li><p><strong>均值的均值</strong>：不同小区样本数不等，先按株算均值再平均会改变权重。让学生明确估计目标与独立单位，而不是默认“加权更正确”。</p>
+</li>
+<li><p><strong>训练集泄漏</strong>：先对全数据做插补/PCA/特征筛选再拆分；展示为什么近缘材料的随机 CV 夸大外推能力。</p>
+</li>
+</ol>
+<h3 id="数据科学方法怎样进入课程"><a href="#数据科学方法怎样进入课程" class="header-anchor">数据科学方法怎样进入课程</a></h3>
+<ul>
+<li><p>分类/回归/聚类/降维服务于不同问题；无监督簇不是天然真实生物类别。</p>
+</li>
+<li><p>先用简单基线，再比较复杂模型；根据任务选择 MAE/RMSE、PR 曲线、校准而非统一 accuracy。</p>
+</li>
+<li><p>关联发现必须连接误差分析、效应解释和独立验证；“数据库很大”不能修复系统性偏差。</p>
+</li>
+<li><p>AI 可帮助解释错误和生成候选代码，但数据字典、主键约束、单元验证与结论由分析者负责；不上传未授权育种材料或未公开数据。</p>
+</li>
+</ul>
+<h3 id="素材与验收"><a href="#素材与验收" class="header-anchor">素材与验收</a></h3>
+<p>计划提供 4 张小型 CSV（人为植入 8–10 个问题），含答案数据字典，不伪装成真实试验。以一条完整管线串联，而不是三套独立语法教程；授课语言默认 R，Python/Julia 作对照附录，讨论后再确认。 评分：数据契约/键 25&#37;，操作正确性和审计 30&#37;，验证与解释 25&#37;，复现 20&#37;。 官方参考：<a href="https://pandas.pydata.org/docs/user_guide/merging.html">https://pandas.pydata.org/docs/user_guide/merging.html</a>；<a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">https://dplyr.tidyverse.org/reference/mutate-joins.html</a>；<a href="https://dataframes.juliadata.org/stable/man/joins/">https://dataframes.juliadata.org/stable/man/joins/</a>。图形计划：split–apply–combine 原创重绘、键关系图、连接行数变化图、无泄漏验证流程。</p>
+
+
+</div>
+<!-- article style -->
+
+
+ <!-- add comments to page -->
+<hr>
+<script src="https://utteranc.es/client.js"
+    repo="songtaogui/blog_comments"
+    issue-term="pathname"
+    theme="github-light"
+    crossorigin="anonymous"
+    async>
+</script>
+
+<hr> 
+
+<div class="container">
+    
+    <footer class="site-footer">
+        <p class="powered-by">
+          <script type="text/javascript" src="//rf.revolvermaps.com/0/0/4.js?i=5jnkqismgmy&amp;m=5&amp;h=128&amp;c=baff00&amp;r=0" async="async"></script><br>
+            Total visits: <span id="busuanzi_value_site_pv"></span>.<br>
+            Built with <a href="https://franklinjl.org" target="_blank" rel="noopener">Franklin.jl</a> and <a
+                href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
+            Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+            Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
+            <strong>&copy; Songtao Gui</strong>. Last modified: October 29, 2026.
+          </p>
+    </footer>
+    
+</div>
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+
+
+
+</div>
+
+<!--article container -->
+</article>
+
+
+<!-- CONTENT ENDS HERE -->
+
+
+
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js
+    integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js
+    integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js
+    integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin=anonymous></script>
+<script src="/libs/academic/academic.min.js"></script>
+<script src="/libs/pure/ui.js"></script>
+
+</body>
+
+ <!-- add back to top button to the end of the page -->
+<a class="js-back-to-top back-to-top-button" href="#">
+    <img src="/assets/img/up.svg" style="width: 100px;">
+</a>
+<!-- <button class="js-back-to-top back-to-top-button" title="BackToTop">︽</button> -->
+<script src="https://cdn.staticfile.org/jquery/2.2.4/jquery.min.js"></script>
+<script>
+    $(function () {
+        var $win = $(window);
+        var $backToTop = $('.js-back-to-top');
+        // show the button when the user scrolls past 100 pixels
+        $win.scroll(function () {
+            if ($win.scrollTop() > 100) {
+                $backToTop.show();
+            } else {
+                $backToTop.hide();
+            }
+        });
+        // when the user clicks on the button, scroll to the top of the document
+        $backToTop.click(function () {
+            $('html, body').animate({
+                scrollTop: 0
+            }, 200);
+        });
+    });
+</script>
+<style>
+    /* back to top button */
+    .back-to-top-button {
+        display: none;
+        position: fixed;
+        width: 50px;
+        bottom: 3%;
+        right: 3%;
+        z-index: 99;
+        font-size: 15px;
+        border: 0px solid #696969;
+        background-color: #fff;
+        color: #222222;
+        outline: none;
+        cursor: pointer;
+        padding: 7px;
+        border-radius: 40px;
+    }
+
+    .back-to-top-button:hover {
+        background-color: #c0dbf5;
+        color: #fff;
+    }
+</style> 
+
+
+</html>
+
+
+

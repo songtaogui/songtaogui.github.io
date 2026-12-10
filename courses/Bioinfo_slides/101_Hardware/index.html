@@ -1,0 +1,366 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Songtao Gui">
+
+    
+
+    
+    
+    <meta name="keywords" content="Undef">
+    <title>Undef</title>
+    
+
+    <link rel="icon" href="/assets/favicon.svg">
+
+    <!-- Dark mode -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+    <script>
+        function addDarkmodeWidget()
+        {
+            const options = {
+                top: 'unset',
+                bottom: 'unset', /* default: '32px' */
+                right: 'unset', /* default: '32px' */
+                left: '50px', /* default: 'unset' */
+                time: '.0s', /* default: '0.3s' */
+                mixColor: '#fff', /* default: '#fff' */
+                backgroundColor: '#fff', /* default: '#fff' */
+                buttonColorDark: '#100f2c', /* default: '#100f2c' */
+                buttonColorLight: '#fff', /* default: '#fff' */
+                saveInCookies: true, /* default: true, */
+                label: '🌓', /* default: '' */
+                autoMatchOsTheme: true /* default: true */
+            };
+            new Darkmode(options).showWidget();
+        };
+        window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
+    </script> -->
+    
+<link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.5.1/leaflet.css" crossorigin=anonymous>
+<link rel="stylesheet" href="/libs/fonts/site-fonts.css">
+<!-- locally served -->
+<link rel="stylesheet" href="/css/pure.css">
+<link rel=stylesheet href="/libs/academic/academic.min.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/extra.css">
+<link rel=stylesheet href="/css/codeset.css">
+<link rel=stylesheet href="/css/admonition.css">
+<link rel=stylesheet href="/css/cv.css">
+<link rel=stylesheet href="/css/search-box.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+<link rel=stylesheet href="/css/vega.css">
+
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!-- nutshell + highlight + katex + plotly -->
+
+
+
+
+
+
+ 
+<!-- end for isnotdef revealslide -->
+
+
+<!-- end for isdef revealslide -->
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"
+        integrity="sha256-Md1qLToewPeKjfAHU1zyPwOutccPAm5tahnaw7Osw0A=" crossorigin=anonymous async></script>
+</head>
+
+<body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
+    <!-- Swiftype -->
+    <script type="text/javascript">
+        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
+        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
+        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
+        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
+        
+        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
+    </script>
+    
+     <!-- control the navbar of my blog -->
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
+    <div class=container>
+        <!-- Main name -->
+        <div class="d-none d-lg-inline-flex">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Button for narrow mode -->
+        <button type=button class=navbar-toggler data-toggle=collapse data-target=#navbar-content aria-controls=navbar
+            aria-expanded=false aria-label="Toggle navigation">
+            <span><i class="fas fa-bars"></i></span>
+        </button>
+        <!-- Main name for mobile mode -->
+        <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Menu items -->
+        <div class="navbar-collapse main-menu-item collapse justify-content-start" id=navbar-content>
+            <ul class="navbar-nav d-md-inline-flex">
+                <li class=nav-item><a class=nav-link href="/posts/"><span>Posts</span></a></li>
+                <li class=nav-item><a class=nav-link href="/courses/"><span>Courses</span></a></li>
+                <li class=nav-item><a class=nav-link href="/notebooks/"><span>Notebooks</span></a></li>
+                <li class=nav-item><a class=nav-link href="/cv/"><span>CurriculumVitae</span></a></li>
+                <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
+            </ul>
+        </div>
+        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div> -->
+        <!-- 基于bing site搜索: -->
+        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+            <form action="https://bing.com/search" id="searchForm">
+                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            </form>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div>
+        <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
+        <div class="nav-icon">
+            <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
+                src="/assets/img/giant.svg"></span></a>
+            <a class=nav-linksmall href="/achievements/" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/achievement.svg"></span></a>
+            <a class=nav-linksmall href="/feed.xml" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/rss.svg"></span></a>
+            <a class=nav-linksmall href="/musics" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/music.svg"></span></a>
+        </div>
+
+    </div>
+</nav> 
+
+    <span class="js-widget-page d-none"></span>
+
+    
+    <article class=article>
+        <div class="article-container pt-3">
+             <h1>Undef</h1> 
+        </div>
+        
+        <div class="article-container">
+            <!-- 关闭article-style, 不然跟nutshell不兼容 -->
+            <!-- <div class="gst-style"> -->
+            <div class="layout-main">
+                <!-- <div class="article-style"> -->
+                
+                
+                
+<div class="franklin-content"><h1 id="101_科研计算硬件与性能思维"><a href="#101_科研计算硬件与性能思维" class="header-anchor">101 科研计算硬件与性能思维</a></h1>
+<h2 id="内容框架"><a href="#内容框架" class="header-anchor">内容框架</a></h2>
+<ol>
+<li><p>从晶体管到程序：CPU、核心、线程、频率、IPC、GPU、加速器。</p>
+</li>
+<li><p>存储层级：寄存器、L1/L2/L3、RAM、NVMe、网络存储；局部性、缓存命中和带宽。</p>
+</li>
+<li><p>性能模型：延迟 vs 吞吐、计算受限 vs I/O 受限、Amdahl 定律、Roofline 思维。</p>
+</li>
+<li><p>数据表示：bit/byte、整数/浮点、压缩、内存布局、结构体与 DataFrame；大文件为何拖慢分析。</p>
+</li>
+<li><p>生物信息案例：BAM/FASTQ 流式处理、k-mer 哈希、矩阵乘法、长读长组装和 GWAS。</p>
+</li>
+<li><p>并行：多线程、多进程、SIMD、GPU、任务并行；线程数不等于速度。</p>
+</li>
+<li><p>系统与集群：SSD、RAID、网络、作业调度、容器、云计算与成本。</p>
+</li>
+<li><p>性能诊断：time、top、iostat、perf、内存峰值、benchmark、profile-first。</p>
+</li>
+<li><p>实践：对 FASTQ 统计脚本做基线、缓存优化、流式化与并行化，记录速度、内存和可读性。</p>
+</li>
+</ol>
+<h2 id="阅读与素材"><a href="#阅读与素材" class="header-anchor">阅读与素材</a></h2>
+<p>核心阅读：Jakob Nybo Nissen, “What Scientists must know about hardware to write fast code”；配合芯片缓存示意图、Roofline 图和实际命令输出。</p>
+<h2 id="课时学习层级与素材计划"><a href="#课时学习层级与素材计划" class="header-anchor">课时、学习层级与素材计划</a></h2>
+<p>建议 4 学时 / 40 页：执行与存储 50 分钟、性能模型 45 分钟、科学工作负载 40 分钟、测量实践 45 分钟。本科能够判断瓶颈并申请合理资源；研究生扩展 SIMD、NUMA、false sharing 和 Roofline。</p>
+<h3 id="由指定阅读展开的内容"><a href="#由指定阅读展开的内容" class="header-anchor">由指定阅读展开的内容</a></h3>
+<ul>
+<li><p><strong>CPU pipeline / 分支预测</strong>：同样操作数不等于相同运行时间；随机分支可能妨碍流水线。配合“碱基分类 if 分支”与查表实现讨论，不宣称查表永远更快。</p>
+</li>
+<li><p><strong>缓存与局部性</strong>：cache line、连续遍历、跨步访问、间接寻址；用连续表型矩阵与指针式基因记录比较。</p>
+</li>
+<li><p><strong>内存布局</strong>：行主序/列主序、array of structs / struct of arrays；循环顺序须服从具体语言/容器，而非通用经验口诀。</p>
+</li>
+<li><p><strong>SIMD / 向量化</strong>：一次对多元素执行相同操作，区别于语言层“向量接口”；高级向量写法不保证生成 SIMD。</p>
+</li>
+<li><p><strong>多核</strong>：调度开销、锁、内存带宽、NUMA、false sharing；多线程 k-mer 哈希可能受争用限制。</p>
+</li>
+<li><p><strong>GPU</strong>：数据搬运、算术强度、显存与并行规模；GPU 不自动加速串行预处理或 I/O 阶段。</p>
+</li>
+</ul>
+<h3 id="必讲的两个性能模型"><a href="#必讲的两个性能模型" class="header-anchor">必讲的两个性能模型</a></h3>
+<p><code>Speedup&#40;n&#41; ≤ 1 / &#40;&#40;1-p&#41; &#43; p/n&#41;</code>：Amdahl 模型的 p 是可并行耗时比例，假设工作量固定且忽略额外开销。 <code>可达性能 ≤ min&#40;计算峰值, 内存带宽 × 算术强度&#41;</code>：Roofline 用于解释“增加核心但速度不变”。延迟与带宽分别画图，所有硬件数值标为某台机器测得而不是永久常数。</p>
+<h3 id="作物项目资源估计"><a href="#作物项目资源估计" class="header-anchor">作物项目资源估计</a></h3>
+<table><tr><th align="right">工作负载</th><th align="right">首要诊断</th><th align="right">常见误判</th></tr><tr><td align="right">FASTQ 解压/QC</td><td align="right">压缩 CPU 与磁盘吞吐</td><td align="right">把网络盘慢当算法慢</td></tr><tr><td align="right">k-mer / 组装</td><td align="right">内存峰值与随机访问</td><td align="right">只看文件压缩后大小估算 RAM</td></tr><tr><td align="right">大型 GRM</td><td align="right">O&#40;n²&#41; 存储</td><td align="right">把样本数与 SNP 数的增长影响混淆</td></tr><tr><td align="right">密集线性代数</td><td align="right">BLAS、线程、内存带宽</td><td align="right">外层并行叠加内层线程造成超订阅</td></tr><tr><td align="right">图基因组遍历</td><td align="right">不规则访问与缓存</td><td align="right">假定 GPU 一定优于 CPU</td></tr></table>
+<h3 id="实验安排与验收"><a href="#实验安排与验收" class="header-anchor">实验安排与验收</a></h3>
+<p>先记录 CPU/内存/存储/OS、输入大小、工具版本；每个实现多次计时，报告中位数和范围，并区分冷/热缓存。只在教学副本进行，不清除系统缓存、不改生产服务器参数。 交付：正确性对照、时间与峰值内存、瓶颈证据、一次优化与一次失败优化；性能提升必须说明机制，不能只给截图。 指定文章：<a href="https://viralinstruction.com/posts/hardware/">https://viralinstruction.com/posts/hardware/</a>。图均计划自行重绘；本轮不复制原文大段内容或未核实许可的图片。</p>
+
+
+</div>
+<!-- article style -->
+
+
+ <!-- add comments to page -->
+<hr>
+<script src="https://utteranc.es/client.js"
+    repo="songtaogui/blog_comments"
+    issue-term="pathname"
+    theme="github-light"
+    crossorigin="anonymous"
+    async>
+</script>
+
+<hr> 
+
+<div class="container">
+    
+    <footer class="site-footer">
+        <p class="powered-by">
+          <script type="text/javascript" src="//rf.revolvermaps.com/0/0/4.js?i=5jnkqismgmy&amp;m=5&amp;h=128&amp;c=baff00&amp;r=0" async="async"></script><br>
+            Total visits: <span id="busuanzi_value_site_pv"></span>.<br>
+            Built with <a href="https://franklinjl.org" target="_blank" rel="noopener">Franklin.jl</a> and <a
+                href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
+            Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+            Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
+            <strong>&copy; Songtao Gui</strong>. Last modified: October 29, 2026.
+          </p>
+    </footer>
+    
+</div>
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+
+
+
+</div>
+
+<!--article container -->
+</article>
+
+
+<!-- CONTENT ENDS HERE -->
+
+
+
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js
+    integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js
+    integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js
+    integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin=anonymous></script>
+<script src="/libs/academic/academic.min.js"></script>
+<script src="/libs/pure/ui.js"></script>
+
+</body>
+
+ <!-- add back to top button to the end of the page -->
+<a class="js-back-to-top back-to-top-button" href="#">
+    <img src="/assets/img/up.svg" style="width: 100px;">
+</a>
+<!-- <button class="js-back-to-top back-to-top-button" title="BackToTop">︽</button> -->
+<script src="https://cdn.staticfile.org/jquery/2.2.4/jquery.min.js"></script>
+<script>
+    $(function () {
+        var $win = $(window);
+        var $backToTop = $('.js-back-to-top');
+        // show the button when the user scrolls past 100 pixels
+        $win.scroll(function () {
+            if ($win.scrollTop() > 100) {
+                $backToTop.show();
+            } else {
+                $backToTop.hide();
+            }
+        });
+        // when the user clicks on the button, scroll to the top of the document
+        $backToTop.click(function () {
+            $('html, body').animate({
+                scrollTop: 0
+            }, 200);
+        });
+    });
+</script>
+<style>
+    /* back to top button */
+    .back-to-top-button {
+        display: none;
+        position: fixed;
+        width: 50px;
+        bottom: 3%;
+        right: 3%;
+        z-index: 99;
+        font-size: 15px;
+        border: 0px solid #696969;
+        background-color: #fff;
+        color: #222222;
+        outline: none;
+        cursor: pointer;
+        padding: 7px;
+        border-radius: 40px;
+    }
+
+    .back-to-top-button:hover {
+        background-color: #c0dbf5;
+        color: #fff;
+    }
+</style> 
+
+
+</html>
+
+
+

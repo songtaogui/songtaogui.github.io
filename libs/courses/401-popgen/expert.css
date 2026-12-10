@@ -1,0 +1,25 @@
+.reveal .expert-course {font-size:24px;}
+.reveal .expert-course h1 {font-size:35px;max-width:88%;line-height:1.25;}
+.reveal .expert-course .expert-columns {display:grid;grid-template-columns:64% 36%;gap:10px;align-items:center;min-height:400px;}
+.reveal .expert-course .expert-figure {margin:0;text-align:center;}
+.reveal .expert-course .expert-figure img {height:375px;width:100%;object-fit:contain;margin:0;box-shadow:none;border:0;}
+.reveal .expert-course .expert-figure figcaption {font-size:15px;line-height:1.25;color:#536b80;}
+.reveal .expert-course .expert-side {padding:10px 22px;background:#f0f5f8;border-left:4px solid #4393c3;}
+.reveal .expert-course .expert-points {display:block;margin:15px 0 15px 28px;line-height:1.65;}
+.reveal .expert-course .expert-points li {margin:8px 0;}
+.reveal .expert-course .expert-table {width:98%;font-size:23px;line-height:1.35;margin:20px 0;border-collapse:collapse;}
+.reveal .expert-course .expert-table th {background:#326e94;color:white;padding:14px;}
+.reveal .expert-course .expert-table td {border-bottom:1px solid #dce4eb;padding:13px;background:#f5f8fa;}
+.reveal .expert-course .expert-equation {font-family:'Cambria Math','Microsoft YaHei',sans-serif;font-size:32px;padding:35px 20px;margin:35px 0;background:#edf4f8;border-left:7px solid #4393c3;line-height:1.5;text-align:center;}
+.reveal .expert-course .course-takeaway {font-size:25px;padding:12px 18px;margin:10px 0;}
+.reveal .expert-course .expert-citations {font-size:15px;color:#536b80;line-height:1.5;margin:12px 0 0;}
+.reveal .expert-course .expert-citations a {color:#326e94;}
+.reveal .expert-course .course-chart {min-height:365px;}
+.reveal .expert-course .course-fallback {height:360px;}
+.reveal .expert-course .expert-inline {font-size:20px;line-height:1.5;color:#41586a;margin:12px 0;}
+.reveal .expert-course .expert-chart-caption {font-size:16px;color:#7a6a50;margin:7px 0;}
+.reveal .expert-course pre {font-size:21px;line-height:1.4;margin:20px 0;}
+.reveal .expert-course pre code {max-height:300px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.reveal .expert-course .expert-reading {padding:12px 18px;margin:10px 0;background:#eff5f9;border-left:4px solid #4393c3;}
+.reveal .expert-course .expert-reading small {display:block;margin-top:7px;font-size:19px;}
+.reveal .expert-course .course-kicker {font-size:16px;}

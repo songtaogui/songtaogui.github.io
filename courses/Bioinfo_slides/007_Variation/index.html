@@ -1,0 +1,1460 @@
+
+                 <!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="keywords" content="遗传变异：从测序信号到作物育种">
+    <title>遗传变异：从测序信号到作物育种</title>
+     
+<!-- end for isnotdef revealslide -->
+
+
+<!-- reveal.js related -->
+<link rel="stylesheet" href="/libs/katex/katex.min.css">
+<link rel=stylesheet href="/css/admonition-reveal.css">
+<link rel="icon" href="/assets/favicon-bright.svg">
+<link rel="stylesheet" href="/libs/reveal/dist/reset.css">
+<link rel="stylesheet" href="/libs/reveal/dist/reveal.css">
+<link rel="stylesheet" href="/libs/reveal/plugin/chalkboard/style.css">
+<link rel="stylesheet" href="/libs/reveal/plugin/customcontrols/style.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+
+
+    <link rel="stylesheet" href="/libs/reveal/dist/theme/SDAU.css"> 
+<!-- Theme used for syntax highlighted code -->
+<link rel="stylesheet" href="/libs/reveal/plugin/highlight/atom-one.css">
+<!-- end reveal.js related -->
+
+<link rel="stylesheet" href="/css/darkmode.css">
+
+
+<!-- end for isdef revealslide -->
+
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+</head>
+
+<!-- <body oncontextmenu="event.returnValue=false" onselectstart="event.returnValue=false"> -->
+
+<body oncontextmenu="event.returnValue=false">
+    <noscript><iframe src="*.htm"></iframe> </noscript>
+    
+    <div class="reveal">
+ 
+<div class="franklin-content">
+<p>
+<link rel="stylesheet" href="/courses/Bioinfo_slides/data/007_010_Reveal/course.css"><link rel="stylesheet" href="/libs/courses/401-popgen/expert.css"><script>if (typeof window.vegaEmbed !== "function") window.vegaEmbed = () => Promise.resolve(null);</script><div class="slides">
+ <section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 植物与作物</div>
+</p>
+<h1 id="遗传变异从测序信号到作物育种"><a href="#遗传变异从测序信号到作物育种" class="header-anchor">遗传变异：从测序信号到作物育种</a></h1>
+
+<div class="course-cover"><p>同一片盐碱地，为什么有的水稻能活下来？</p><hr><p>植物 / 作物生物信息学 · 桂松涛</p><p>观察现象 → 建立模型 → 识别边界 → 验证结论</p></div>
+
+<p>
+<aside class="notes">开场：请学生先给出一个可检验的解释，不急于展示软件流程。</aside>
+ </section></p>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">教学导航</div>
+</p>
+<h1 id="这节课怎样学"><a href="#这节课怎样学" class="header-anchor">这节课怎样学？</a></h1>
+
+<fieldset class="hadmon admon-note"><legend class="hadmon-legend admon-legend-note"> 4 学时主线</legend>
+  4 学时主线 &#43; 2 学时实验讨论；变异 45′ / 检出 70′ / 群体 40′ / 应用 25′ 
+</fieldset>
+
+
+<fieldset class="hadmon admon-tip"><legend class="hadmon-legend admon-legend-tip"> 2 学时可选拓展</legend>
+  交互预测 20′ &#43; 小组方案设计 35′ &#43; 结果互评 20′ &#43; 文献复盘 15′ 
+</fieldset>
+
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 学习目标</legend>
+  能解释图形；能选择证据；能指出推断的边界。 
+</fieldset>
+ 
+<aside class="notes">每学时按45分钟设计。主线180分钟，拓展90分钟；不要求逐页等时讲授。图表练习先预测，后调参，最后解释。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课程地图</div>
+</p>
+<h1 id="知识地图"><a href="#知识地图" class="header-anchor">知识地图</a></h1>
+<p>
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/overview.svg" alt="四个教学模块">
+ 
+<fieldset class="hadmon admon-tip"><legend class="hadmon-legend admon-legend-tip"> 贯穿问题</legend>
+  同一片盐碱地，为什么有的水稻能活下来？ 
+</fieldset>
+ 
+<aside class="notes">先给出全局框架；每完成一个模块回顾一次证据链。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="先分清序列差异性状差异因果"><a href="#先分清序列差异性状差异因果" class="header-anchor">先分清：序列差异、性状差异、因果</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/01.svg" alt="先分清：序列差异、性状差异、因果">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">变异是线索，不是结论</div>
+
+
+<div class="course-caption">序列差异 · 统计关联 · 机制验证</div>
+
+<p>
+<aside class="notes">盐胁迫表型还受环境、发育阶段和试验设计影响。先让学生提出对照，再展示证据层级。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="变异的尺子从一个碱基到整条染色体"><a href="#变异的尺子从一个碱基到整条染色体" class="header-anchor">变异的尺子：从一个碱基到整条染色体</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/02.svg" alt="变异的尺子：从一个碱基到整条染色体">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">尺度决定能看见它的证据</div>
+
+
+<div class="course-caption">SNP / MNP · 短 indel · SV / CNV · 染色体 / 倍性</div>
+
+<p>
+<aside class="notes">SV 常按约 50 bp 及以上操作性定义；这不是生物学上的天然分界。CNV 与结构类型可以重叠。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="snp一个字母多个可能后果"><a href="#snp一个字母多个可能后果" class="header-anchor">SNP：一个字母，多个可能后果</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/03.svg" alt="SNP：一个字母，多个可能后果">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">位置与背景决定影响</div>
+
+
+<div class="course-caption">参考 A C G T A C · 样本 A C A T A C · 编码 / 调控 / 中性</div>
+
+<p>
+<aside class="notes">SNP 是单核苷酸多态性；实验数据中还可使用 SNV 描述单碱基变异，不将任意 SNV 自动当群体多态。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="indel移码不是唯一的结局"><a href="#indel移码不是唯一的结局" class="header-anchor">InDel：移码不是唯一的结局</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/04.svg" alt="InDel：移码不是唯一的结局">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">长度、位置与转录本都重要</div>
+
+
+<div class="course-caption">参考 A C G T A C · 缺失 A C – – A C · 非编码 ≠ 无作用</div>
+
+<p>
+<aside class="notes">编码区非 3 倍数 indel 可能移码，但要考虑实际转录本、剪接和读框；不从位置预测直接跳到功能确证。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="sv丢失复制翻转搬家"><a href="#sv丢失复制翻转搬家" class="header-anchor">SV：丢失、复制、翻转、搬家</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/05.svg" alt="SV：丢失、复制、翻转、搬家">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">一个 SNP 表不能代表全部多样性</div>
+
+
+<div class="course-caption">缺失 · 串联重复 · 倒位 · 易位</div>
+
+<p>
+<aside class="notes">以带方向的色块解释 SV。平衡倒位可能不改变深度；CNV 关注剂量。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="植物特色转座子与多倍化"><a href="#植物特色转座子与多倍化" class="header-anchor">植物特色：转座子与多倍化</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/06.svg" alt="植物特色：转座子与多倍化">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">新的拷贝，也带来新的比对歧义</div>
+
+
+<div class="course-caption">祖先基因 · 复制 / TE 插入 · A / B / D 亚基因组</div>
+
+<p>
+<aside class="notes">小麦异源多倍体中的亚基因组差异不等同一个位点的等位差异；玉米 TE 变异可改变调控环境。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="变异从哪里来"><a href="#变异从哪里来" class="header-anchor">变异从哪里来？</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/07.svg" alt="变异从哪里来？">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">突变产生新等位，重组重排组合</div>
+
+
+<div class="course-caption">复制 / 修复 · 转座 / 重排 · 重组 / 基因流 · 可遗传多样性</div>
+
+<p>
+<aside class="notes">重组主要重组已有等位组合，也可能通过不等交换产生新结构；基因流引入已有变异。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="体细胞器官与细胞器"><a href="#体细胞器官与细胞器" class="header-anchor">体细胞、器官与细胞器</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/08.svg" alt="体细胞、器官与细胞器">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">取样组织影响观察结果</div>
+
+
+<div class="course-caption">同一植株 · 叶片 / 分蘖 · 生殖系 / 叶绿体</div>
+
+<p>
+<aside class="notes">低比例 ALT 可来自嵌合、污染、拷贝数或错配。组织中的变异不必传递给下一代；细胞器遗传方式依物种而定。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="功能注释是分层筛选"><a href="#功能注释是分层筛选" class="header-anchor">功能注释是分层筛选</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/09.svg" alt="功能注释是分层筛选">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">预测有害 ≠ 证实致因</div>
+
+
+<div class="course-caption">位置注释 · 保守性 / 表达 · 功能扰动验证</div>
+
+<p>
+<aside class="notes">区分同义、非同义、剪接、调控变异；同义不必完全中性，非同义也不必有明显性状效应。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="作物案例从种质到育种"><a href="#作物案例从种质到育种" class="header-anchor">作物案例：从种质到育种</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/10.svg" alt="作物案例：从种质到育种">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">目标性状与遗传背景一起考虑</div>
+
+
+<div class="course-caption">抗病 / 抗逆 · 抽穗 / 株型 · 品质 / 产量 · 独立材料验证</div>
+
+<p>
+<aside class="notes">以抗病插入片段或抽穗等位作为假想案例，不冒充具体文献发现；真实案例放在章末阅读。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 认识变异</div>
+</p>
+<h1 id="发现变异与给样本定型"><a href="#发现变异与给样本定型" class="header-anchor">发现变异，与给样本定型</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/11.svg" alt="发现变异，与给样本定型">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">位点存在，与样本携带，是两个问题</div>
+
+
+<div class="course-caption">在哪些位置不同？ · 每个样本是什么 GT？ · 没有证据 ≠ 参考纯合</div>
+
+<p>
+<aside class="notes">引出 discovery 与 genotyping。未检出记录不代表 0/0，可能是覆盖缺失或置信不足。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="路线图fastq_bam_vcf"><a href="#路线图fastq_bam_vcf" class="header-anchor">路线图：FASTQ → BAM → VCF</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/12.svg" alt="路线图：FASTQ → BAM → VCF">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">每一步都有输入契约</div>
+
+
+<div class="course-caption">reads 与样本表 · 参考比对 · 候选与似然 · 基因型与过滤</div>
+
+<p>
+<aside class="notes">先核对参考组装、染色体名称、样本名、read group 和倍性。不同版本参考不能混用。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="比对不是把_reads_随便贴上去"><a href="#比对不是把_reads_随便贴上去" class="header-anchor">比对不是把 reads 随便贴上去</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/13.svg" alt="比对不是把 reads 随便贴上去">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">重复与同源拷贝制造歧义</div>
+
+
+<div class="course-caption">唯一定位 · 多位置匹配 · 参考偏差</div>
+
+<p>
+<aside class="notes">BWA-MEM2 用于常见短读长 DNA 比对；长读长常用 minimap2，但调用方案要匹配平台与数据。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="两种质量bq_与_mq"><a href="#两种质量bq_与_mq" class="header-anchor">两种质量：BQ 与 MQ</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/14.svg" alt="两种质量：BQ 与 MQ">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">碱基可信，不代表位置可信</div>
+
+
+<div class="course-caption">BQ：字母读对了吗 · MQ：位置放对了吗 · 深度：看了多少次</div>
+
+<p>
+<aside class="notes">Q=-10log10(Perror) 是质量值的定义；实际误差校准因工具而异，MQ 不应被当作严格通用概率。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="svg_动画一个位点的证据堆积"><a href="#svg_动画一个位点的证据堆积" class="header-anchor">SVG 动画：一个位点的证据堆积</a></h1>
+
+<div data-animate><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 400" role="img" aria-label="SVG 动画：一个位点的证据堆积"><title>SVG 动画：一个位点的证据堆积</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4393c3"/></marker></defs><g font-family="Microsoft YaHei, sans-serif"><g class="phase-0"><text x="100" y="70" text-anchor="middle" font-size="20" fill="#263747">参考</text><rect x="160" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="181.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">A</text><rect x="208" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="229.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">C</text><rect x="256" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="277.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">G</text><rect x="304" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="325.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">T</text><rect x="352" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="373.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">A</text><rect x="400" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="421.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">C</text><rect x="448" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="469.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">G</text><rect x="496" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="517.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">T</text><rect x="544" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="565.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">A</text><rect x="592" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="613.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">C</text><rect x="640" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="661.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">G</text><rect x="688" y="40" width="42" height="38" rx="9" fill="#4393c3"/><text x="709.0" y="66.66666666666667" text-anchor="middle" font-size="23" fill="white">T</text><text x="100" y="118" text-anchor="middle" font-size="20" fill="#263747">read 1</text><rect x="160" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="181.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">A</text><rect x="208" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="229.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">C</text><rect x="256" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="277.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">G</text><rect x="304" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="325.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">T</text><rect x="352" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="373.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">A</text><rect x="400" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="421.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">C</text><rect x="448" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="469.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">G</text><rect x="496" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="517.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">T</text><rect x="544" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="565.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">A</text><rect x="592" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="613.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">C</text><rect x="640" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="661.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">G</text><rect x="688" y="88" width="42" height="38" rx="9" fill="#4393c3"/><text x="709.0" y="114.66666666666667" text-anchor="middle" font-size="23" fill="white">T</text></g><g class="phase-1"><text x="100" y="166" text-anchor="middle" font-size="20" fill="#263747">read 2</text><rect x="160" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="181.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">A</text><rect x="208" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="229.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">C</text><rect x="256" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="277.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">G</text><rect x="304" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="325.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">T</text><rect x="352" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="373.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">A</text><rect x="400" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="421.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">C</text><rect x="448" y="136" width="42" height="38" rx="9" fill="#bb4840"/><text x="469.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">A</text><rect x="496" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="517.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">T</text><rect x="544" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="565.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">A</text><rect x="592" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="613.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">C</text><rect x="640" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="661.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">G</text><rect x="688" y="136" width="42" height="38" rx="9" fill="#4393c3"/><text x="709.0" y="162.66666666666666" text-anchor="middle" font-size="23" fill="white">T</text><text x="100" y="214" text-anchor="middle" font-size="20" fill="#263747">read 3</text><rect x="160" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="181.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">A</text><rect x="208" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="229.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">C</text><rect x="256" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="277.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">G</text><rect x="304" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="325.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">T</text><rect x="352" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="373.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">A</text><rect x="400" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="421.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">C</text><rect x="448" y="184" width="42" height="38" rx="9" fill="#bb4840"/><text x="469.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">A</text><rect x="496" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="517.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">T</text><rect x="544" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="565.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">A</text><rect x="592" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="613.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">C</text><rect x="640" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="661.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">G</text><rect x="688" y="184" width="42" height="38" rx="9" fill="#4393c3"/><text x="709.0" y="210.66666666666666" text-anchor="middle" font-size="23" fill="white">T</text></g><g class="phase-2"><text x="100" y="262" text-anchor="middle" font-size="20" fill="#263747">read 4</text><rect x="160" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="181.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">A</text><rect x="208" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="229.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">C</text><rect x="256" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="277.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">G</text><rect x="304" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="325.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">T</text><rect x="352" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="373.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">A</text><rect x="400" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="421.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">C</text><rect x="448" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="469.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">G</text><rect x="496" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="517.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">T</text><rect x="544" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="565.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">A</text><rect x="592" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="613.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">C</text><rect x="640" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="661.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">G</text><rect x="688" y="232" width="42" height="38" rx="9" fill="#4393c3"/><text x="709.0" y="258.6666666666667" text-anchor="middle" font-size="23" fill="white">T</text><text x="450" y="325" text-anchor="middle" font-size="25" fill="#bb4840">同一位置的替代碱基：真实差异，还是误差？</text></g></g></svg><!--{"setup": [{"element": ".phase-1", "modifier": "opacity", "parameters": [0]}, {"element": ".phase-2", "modifier": "opacity", "parameters": [0]}], "animation": [[{"element": ".phase-0", "modifier": "opacity", "parameters": [1], "duration": 1}], [{"element": ".phase-1", "modifier": "opacity", "parameters": [1], "duration": 500}], [{"element": ".phase-2", "modifier": "opacity", "parameters": [1], "duration": 500}]]}--></div>
+
+
+<div class="course-labels"><span>① 观察输入</span><span class="fragment" data-fragment-index="0">② 添加证据</span><span class="fragment" data-fragment-index="1">③ 比较解释</span></div>
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">看 ALT 的数量，也看位置和方向</div>
+
+
+<div class="course-caption">参考序列 · 独立 reads · 一致 ALT 信号</div>
+
+<p>
+<aside class="notes">按右键逐步揭示对齐读段和 ALT 列。图是原创教学示意，不是真实 BAM 截图。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="交互alt_比例与深度"><a href="#交互alt_比例与深度" class="header-anchor">交互：ALT 比例与深度</a></h1>
+<p>
+<div class="course-chart"><img class="course-fallback" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/likelihood.svg" alt="交互加载失败时显示默认参数的静态图"><span class="course-offline">静态后备图 · 交互需 Vega CDN</span>
+ 
+<div id="bio-007-likelihood"></div>
+<script>
+    var opt = {
+        renderer: "svg",
+        actions: false
+    };
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 870,
+  "height": 345,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 19
+    },
+    "legend": {
+      "labelFontSize": 16,
+      "titleFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "depth",
+      "value": 20,
+      "bind": {
+        "input": "range",
+        "min": 4,
+        "max": 80,
+        "step": 1,
+        "name": "深度 n："
+      }
+    },
+    {
+      "name": "fraction",
+      "value": 0.5,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "name": "ALT 目标比例："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/likelihood.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "round(depth*fraction)",
+      "as": "ALT"
+    },
+    {
+      "calculate": "datum.ALT*log(datum.prob)+(depth-datum.ALT)*log(1-datum.prob)",
+      "as": "logL"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "logL",
+          "as": "maxL"
+        }
+      ]
+    },
+    {
+      "calculate": "exp(datum.logL-datum.maxL)",
+      "as": "relative"
+    }
+  ],
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "field": "GT",
+      "type": "nominal",
+      "title": "候选基因型"
+    },
+    "y": {
+      "field": "relative",
+      "type": "quantitative",
+      "title": "相对似然（最大者=1）",
+      "scale": {
+        "domain": [
+          0,
+          1
+        ]
+      }
+    },
+    "color": {
+      "field": "GT",
+      "type": "nominal",
+      "title": "基因型"
+    },
+    "tooltip": [
+      {
+        "field": "GT"
+      },
+      {
+        "field": "ALT"
+      },
+      {
+        "field": "relative",
+        "format": ".4f"
+      }
+    ]
+  }
+    };
+    vegaEmbed('#bio-007-likelihood', vlSpec, opt);
+</script>
+ 
+</div>
+</p>
+
+<p class="course-caption">教学模拟 / 非真实作物数据 · 拖动控件，先预测再解释 · seed 20261204</p>
+
+
+<div class="course-takeaway">同一比例，证据强度可以不同</div>
+
+
+<div class="course-caption">调节深度 · 调节 ALT 数 · 比较三个基因型</div>
+
+<p>
+<aside class="notes">独立同分布二项简化模型；固定错误率 0.01，ALT 概率设为 0.01/0.5/0.99。不是 GATK 的实际 Pair-HMM。 课堂活动：先预测参数变化的方向；修改一个参数；记录观察；指出模型省略的生物过程。完整 spec 和模拟数据在同名 .vl.json / .data.json。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="基因型似然与后验"><a href="#基因型似然与后验" class="header-anchor">基因型似然与后验</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/17.svg" alt="基因型似然与后验">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">先问数据支持谁，再考虑先验</div>
+
+
+<div class="course-caption">P(G|D) ∝ P(D|G)P(G) · 似然：给定基因型看数据 · 后验：结合先验看基因型</div>
+
+<p>
+<aside class="notes">用 10 条 reads 中 5 条 ALT 演示；相同似然可因先验不同而产生不同后验，不让群体先验覆盖低质量原始证据。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="gatk局部重组装不只数碱基"><a href="#gatk局部重组装不只数碱基" class="header-anchor">GATK：局部重组装，不只数碱基</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/18.svg" alt="GATK：局部重组装，不只数碱基">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">先提出候选单倍型</div>
+
+
+<div class="course-caption">活动区域 · 局部组装图 · 候选 haplotype · read–haplotype 似然</div>
+
+<p>
+<aside class="notes">HaplotypeCaller 的活动区、图和候选单倍型是教学化流程，不表示所有图路径均进入后续计算。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="pair-hmm允许匹配也允许缺口"><a href="#pair-hmm允许匹配也允许缺口" class="header-anchor">Pair-HMM：允许匹配，也允许缺口</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/19.svg" alt="Pair-HMM：允许匹配，也允许缺口">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">综合多个可能对齐路径</div>
+
+
+<div class="course-caption">匹配 M · 插入 I · 删除 D · reads 似然</div>
+
+<p>
+<aside class="notes">只讲三个状态与路径求和直觉；不要求手推动态规划细节，进一步阅读 GATK HaplotypeCaller 文档。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="从单倍型到_vcf"><a href="#从单倍型到_vcf" class="header-anchor">从单倍型到 VCF</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/20.svg" alt="从单倍型到 VCF">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">VCF 是结构化证据，不是一列 SNP 名</div>
+
+
+<div class="course-caption">CHROM POS REF ALT · GT:AD:DP:GQ:PL · 0/1:12,11:23:…</div>
+
+<p>
+<aside class="notes">0/1 的 0/1 指参考/第一个 ALT 索引；GT 的斜线表示未定相，竖线才表示相位关系。示例省略的字段不可当可直接运行 VCF。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="vcf_字段各回答一个问题"><a href="#vcf_字段各回答一个问题" class="header-anchor">VCF 字段：各回答一个问题</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/21.svg" alt="VCF 字段：各回答一个问题">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">不要只看 QUAL</div>
+
+
+<div class="course-caption">DP / AD：多少条 · GQ：样本定型置信 · PL：相对似然 · QUAL：位点层证据</div>
+
+<p>
+<aside class="notes">DP 与 AD 因过滤定义可能不简单相等；多等位位点 PL 数目与基因型组合有关。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="gvcf把参考置信也保存下来"><a href="#gvcf把参考置信也保存下来" class="header-anchor">gVCF：把参考置信也保存下来</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/22.svg" alt="gVCF：把参考置信也保存下来">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">没有变异记录，不代表没有信息</div>
+
+
+<div class="course-caption">候选变异 · 高置信参考区块 · 无覆盖 / 低置信</div>
+
+<p>
+<aside class="notes">HaplotypeCaller gVCF 的 NON_REF 和参考区块为联合定型保留信息；不是普通 VCF 压缩换个后缀。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 从 reads 到基因型</div>
+</p>
+<h1 id="群体联合定型补齐样本_位点"><a href="#群体联合定型补齐样本_位点" class="header-anchor">群体联合定型：补齐样本 × 位点</a></h1>
+
+<div data-animate><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 400" role="img" aria-label="群体联合定型：补齐样本 × 位点"><title>群体联合定型：补齐样本 × 位点</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4393c3"/></marker></defs><g font-family="Microsoft YaHei, sans-serif"><g class="phase-0"><rect x="70" y="30" width="100" height="65" rx="9" fill="#4393c3"/><text x="120.0" y="70.16666666666667" text-anchor="middle" font-size="23" fill="white">1</text><text x="205" y="72" text-anchor="start" font-size="28" fill="#263747">各样本 gVCF</text></g><g class="phase-1"><rect x="70" y="115" width="100" height="65" rx="9" fill="#bb4840"/><text x="120.0" y="155.16666666666666" text-anchor="middle" font-size="23" fill="white">2</text><text x="205" y="157" text-anchor="start" font-size="28" fill="#263747">统一候选等位</text></g><g class="phase-2"><rect x="70" y="200" width="100" height="65" rx="9" fill="#378568"/><text x="120.0" y="240.16666666666666" text-anchor="middle" font-size="23" fill="white">3</text><text x="205" y="242" text-anchor="start" font-size="28" fill="#263747">群体 genotype matrix</text></g></g></svg><!--{"setup": [{"element": ".phase-1", "modifier": "opacity", "parameters": [0]}, {"element": ".phase-2", "modifier": "opacity", "parameters": [0]}], "animation": [[{"element": ".phase-0", "modifier": "opacity", "parameters": [1], "duration": 1}], [{"element": ".phase-1", "modifier": "opacity", "parameters": [1], "duration": 500}], [{"element": ".phase-2", "modifier": "opacity", "parameters": [1], "duration": 500}]]}--></div>
+
+
+<div class="course-labels"><span>① 观察输入</span><span class="fragment" data-fragment-index="0">② 添加证据</span><span class="fragment" data-fragment-index="1">③ 比较解释</span></div>
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">联合定型不是简单合并文件</div>
+
+
+<div class="course-caption">各样本 gVCF · 统一候选等位 · 群体 genotype matrix</div>
+
+<p>
+<aside class="notes">逐步显示 ragged 到矩形矩阵。新增样本通常不重跑已有 BAM 局部组装，但最终群体调用与过滤应重新核查。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 群体定型与质量</div>
+</p>
+<h1 id="经典_gatk_工作流"><a href="#经典_gatk_工作流" class="header-anchor">经典 GATK 工作流</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/24.svg" alt="经典 GATK 工作流">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">流程可复用，资源不能照搬人类</div>
+
+
+<div class="course-caption">整理 BAM · HaplotypeCaller -ERC GVCF · GenomicsDBImport · GenotypeGVCFs</div>
+
+<p>
+<aside class="notes">BQSR 需要可靠 known-sites，VQSR 需要训练资源与足够数据。缺少植物资源时制定替代验证策略，不使用人类 known-sites。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 群体定型与质量</div>
+</p>
+<h1 id="最小命令地图"><a href="#最小命令地图" class="header-anchor">最小命令地图</a></h1>
+<pre><code class="language-bash">gatk HaplotypeCaller -R crop.fa -I sample.bam -O sample.g.vcf.gz -ERC GVCF
+gatk GenomicsDBImport --sample-name-map cohort.tsv --genomicsdb-workspace-path cohort_db -L intervals.list
+gatk GenotypeGVCFs -R crop.fa -V gendb://cohort_db -O cohort.vcf.gz</code></pre>
+
+<fieldset class="hadmon admon-warn"><legend class="hadmon-legend admon-legend-warn"> 流程骨架，不是开箱即跑</legend>
+  先准备参考索引、BAM 索引、read group、样本表和区间；按物种设置倍性；随后做设计匹配的质量过滤。 
+</fieldset>
+
+
+<div class="course-takeaway">理解命令的输入与输出</div>
+
+
+<div class="course-caption">同一参考 · 真实样本名 · 明确倍性</div>
+
+<p>
+<aside class="notes">这是小区间教学骨架，前置排序/索引/read groups/QC 需已完成。不是从 FASTQ 开始可直接运行的全流程。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 群体定型与质量</div>
+</p>
+<h1 id="重复标记与质量校准"><a href="#重复标记与质量校准" class="header-anchor">重复标记与质量校准</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/26.svg" alt="重复标记与质量校准">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">处理测量过程，不删除生物学差异</div>
+
+
+<div class="course-caption">PCR / optical duplicates · BQSR：错误率校准 · 评估后决定策略</div>
+
+<p>
+<aside class="notes">扩增子、UMI 与常规 WGS 的重复处理不同；PCR-free 也可能有光学重复。不要将高深度全部当重复。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 群体定型与质量</div>
+</p>
+<h1 id="植物多倍体01_不够了"><a href="#植物多倍体01_不够了" class="header-anchor">植物多倍体：0/1 不够了</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/27.svg" alt="植物多倍体：0/1 不够了">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">剂量与亚基因组都要明确</div>
+
+
+<div class="course-caption">二倍体：0 / 1 / 2 · 四倍体：0…4 · 异源多倍体：位点可区分吗</div>
+
+<p>
+<aside class="notes">设置 sample-ploidy 不会自动解决同源亚基因组错配；同源多倍体与异源多倍体的遗传模型有别。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 群体定型与质量</div>
+</p>
+<h1 id="位点过滤_样本过滤"><a href="#位点过滤_样本过滤" class="header-anchor">位点过滤 &#43; 样本过滤</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/28.svg" alt="位点过滤 + 样本过滤">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">质量控制是二维问题</div>
+
+
+<div class="course-caption">位点：深度 / 缺失 / MAF · 样本：污染 / 杂合 / 亲缘 · 群体：批次 / 结构</div>
+
+<p>
+<aside class="notes">高自交作物中全群体 HWE 过滤可能删除真实结构信号；不要照搬人群阈值。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 群体定型与质量</div>
+</p>
+<h1 id="交互阈值改变了谁留下"><a href="#交互阈值改变了谁留下" class="header-anchor">交互：阈值改变了谁留下？</a></h1>
+<p>
+<div class="course-chart"><img class="course-fallback" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/filter.svg" alt="交互加载失败时显示默认参数的静态图"><span class="course-offline">静态后备图 · 交互需 Vega CDN</span>
+ 
+<div id="bio-007-filter"></div>
+<script>
+    var opt = {
+        renderer: "svg",
+        actions: false
+    };
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 870,
+  "height": 345,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 19
+    },
+    "legend": {
+      "labelFontSize": 16,
+      "titleFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "minDP",
+      "value": 10,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "name": "最小 DP："
+      }
+    },
+    {
+      "name": "minGQ",
+      "value": 20,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 90,
+        "step": 1,
+        "name": "最小 GQ："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/filter.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.DP>=minDP && datum.GQ>=minGQ ? '保留' : '排除'",
+      "as": "decision"
+    }
+  ],
+  "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 80
+  },
+  "encoding": {
+    "x": {
+      "field": "DP",
+      "type": "quantitative",
+      "title": "读段深度"
+    },
+    "y": {
+      "field": "GQ",
+      "type": "quantitative",
+      "title": "定型质量"
+    },
+    "color": {
+      "field": "truth",
+      "type": "nominal",
+      "title": "模拟标签"
+    },
+    "opacity": {
+      "condition": {
+        "test": "datum.decision==='保留'",
+        "value": 0.95
+      },
+      "value": 0.13
+    },
+    "tooltip": [
+      {
+        "field": "site"
+      },
+      {
+        "field": "DP"
+      },
+      {
+        "field": "GQ"
+      },
+      {
+        "field": "truth"
+      },
+      {
+        "field": "decision"
+      }
+    ]
+  }
+    };
+    vegaEmbed('#bio-007-filter', vlSpec, opt);
+</script>
+ 
+</div>
+</p>
+
+<p class="course-caption">教学模拟 / 非真实作物数据 · 拖动控件，先预测再解释 · seed 20261204</p>
+
+
+<div class="course-takeaway">严格过滤也会损失真实变异</div>
+
+
+<div class="course-caption">调 DP / GQ · 观察保留数 · 看模拟真 / 假标签</div>
+
+<p>
+<aside class="notes">数据是带人为真值标签的模拟，不是评价某软件的实测 benchmark。让学生比较精确率和召回率。 课堂活动：先预测参数变化的方向；修改一个参数；记录观察；指出模型省略的生物过程。完整 spec 和模拟数据在同名 .vl.json / .data.json。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 群体定型与质量</div>
+</p>
+<h1 id="低深度与填补"><a href="#低深度与填补" class="header-anchor">低深度与填补</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/30.svg" alt="低深度与填补">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">借 LD 信息，不是凭空知道基因型</div>
+
+
+<div class="course-caption">低深度观测 · 参考单倍型 · 概率 / 剂量 · 独立验证</div>
+
+<p>
+<aside class="notes">参考面板必须代表材料与倍性；用 dosage 和 imputation 质量，不能只保留硬 GT 而忽略不确定性。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 群体定型与质量</div>
+</p>
+<h1 id="定相同一条染色体上是谁"><a href="#定相同一条染色体上是谁" class="header-anchor">定相：同一条染色体上是谁？</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/31.svg" alt="定相：同一条染色体上是谁？">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">0/1 + 0/1 有两种组合</div>
+
+
+<div class="course-caption">AB / ab · Ab / aB · 家系 / reads / 群体信息</div>
+
+<p>
+<aside class="notes">相位对 EHH、复合杂合和某些 SV 解读重要；转换到下一章的单倍型选择扫描。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="验证软件一致不是独立证据"><a href="#验证软件一致不是独立证据" class="header-anchor">验证：软件一致不是独立证据</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/32.svg" alt="验证：软件一致不是独立证据">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">换平台、换材料、看原始信号</div>
+
+
+<div class="course-caption">IGV 读段审查 · 独立技术验证 · 独立材料与表型</div>
+
+<p>
+<aside class="notes">同一数据上两个调用器共享误差，交集不是独立真值；验证样本需覆盖难区而非只挑漂亮位点。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="snp_kasp_育种选择"><a href="#snp_kasp_育种选择" class="header-anchor">SNP → KASP → 育种选择</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/33.svg" alt="SNP → KASP → 育种选择">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">标记可用性需要群体验证</div>
+
+
+<div class="course-caption">候选关联 · 引物与分型 · 分离与验证 · 育种背景评估</div>
+
+<p>
+<aside class="notes">可用于标记辅助选择的标记可能只是连锁标记；重组、种质背景与 G×E 都影响迁移。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="少数位点与全基因组预测"><a href="#少数位点与全基因组预测" class="header-anchor">少数位点与全基因组预测</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/34.svg" alt="少数位点与全基因组预测">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">MAS 与 GS 回答不同问题</div>
+
+
+<div class="course-caption">MAS：少数可靠标记 · GS：全基因组联合预测 · 跨年份 / 地点验证</div>
+
+<p>
+<aside class="notes">基因组选择重视对目标育种群体的预测能力，不要求每个标记独立显著。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="sv_检出需要多种证据"><a href="#sv_检出需要多种证据" class="header-anchor">SV 检出需要多种证据</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/35.svg" alt="SV 检出需要多种证据">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">看断点，也看拷贝数</div>
+
+
+<div class="course-caption">split reads · 异常配对 · depth / assembly</div>
+
+<p>
+<aside class="notes">短读长可能漏复杂重复中的 SV；长读长/组装比较改善可见性，但仍需验证。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="复杂嵌合一个峰不止一种解释"><a href="#复杂嵌合一个峰不止一种解释" class="header-anchor">复杂嵌合：一个峰不止一种解释</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/36.svg" alt="复杂嵌合：一个峰不止一种解释">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">低 ALT 比例不是嵌合的充分证据</div>
+
+
+<div class="course-caption">真正组织嵌合 · 污染 / CNV · 同源错配</div>
+
+<p>
+<aside class="notes">植物分生组织、组织培养和无性繁殖是有趣场景；深度、组织重复和独立验证共同约束解释。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="泛基因组参考从一条路变成多条路"><a href="#泛基因组参考从一条路变成多条路" class="header-anchor">泛基因组：参考从一条路变成多条路</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/37.svg" alt="泛基因组：参考从一条路变成多条路">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">让参考包含更多真实等位</div>
+
+
+<div class="course-caption">共同路径 · 插入 / 缺失路径 · 材料代表性</div>
+
+<p>
+<aside class="notes">图参考减少部分线性参考偏差，但坐标、计算和材料抽样代表性仍需处理。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="ai_调用器学习证据模式"><a href="#ai_调用器学习证据模式" class="header-anchor">AI 调用器：学习证据模式</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/38.svg" alt="AI 调用器：学习证据模式">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">训练域外的材料必须验证</div>
+
+
+<div class="course-caption">训练真值 · 信号表示 · 模型输出 · 植物域外评估</div>
+
+<p>
+<aside class="notes">DeepVariant 等是工具案例；不能把人类二倍体 benchmark 精度直接套到小麦或嵌合检测。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="课堂诊断自交系怎么到处杂合"><a href="#课堂诊断自交系怎么到处杂合" class="header-anchor">课堂诊断：自交系怎么到处杂合？</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/39.svg" alt="课堂诊断：自交系怎么到处杂合？">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">先查测量，再讲进化</div>
+
+
+<div class="course-caption">同源拷贝错配？ · 样本混合？ · 真实残留杂合？</div>
+
+<p>
+<aside class="notes">给 5 分钟讨论。要求每组提出一条区分解释的新证据，不要求猜出唯一原因。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="实践任务保留一个可审计的_vcf"><a href="#实践任务保留一个可审计的_vcf" class="header-anchor">实践任务：保留一个可审计的 VCF</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/40.svg" alt="实践任务：保留一个可审计的 VCF">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">每个结论都能回到 reads</div>
+
+
+<div class="course-caption">输入与版本 · QC 图与过滤依据 · 3 个位点证据 · 应用与局限</div>
+
+<p>
+<aside class="notes">建议 2 学时；采用小染色体区间教学数据。交付命令、软件版本、原始/过滤数量与验证计划。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 育种与新前沿</div>
+</p>
+<h1 id="本章带走四句话"><a href="#本章带走四句话" class="header-anchor">本章带走四句话</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/007_010_Reveal/007_Variation/41.svg" alt="本章带走四句话">
+
+
+<p class="course-caption">原创概念示意 · 不按比例 · 非实测数据</p>
+
+
+<div class="course-takeaway">变异 → 证据 → 概率 → 验证</div>
+
+
+<div class="course-caption">差异不等于致因 · 深度不等于质量 · 缺失不等于参考 · 人类流程不直接等于作物流程</div>
+
+<p>
+<aside class="notes">学生用自己的语言解释 gVCF 与联合定型，作为形成性评价。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="为什么常先保留_biallelic_snp"><a href="#为什么常先保留_biallelic_snp" class="header-anchor">为什么常先保留 biallelic SNP？</a></h1>
+
+<table class="expert-table"><thead><tr><th>位点</th><th>二倍体无序GT数</th><th>加性设计矩阵</th></tr></thead><tbody><tr><td>2种等位</td><td>3 = 2×3/2</td><td>一个剂量列</td></tr><tr><td>3种等位</td><td>6 = 3×4/2</td><td>至少两个非参考剂量列</td></tr><tr><td>k种等位</td><td>k(k+1)/2</td><td>通常k−1个独立剂量列</td></tr></tbody></table><ul class="expert-points"><li>4种碱基 ≠ 每个位点观察到4种等位</li><li>低突变率下多为一次分离突变</li><li>多等位与结构变异不是垃圾</li></ul>
+
+
+<div class="course-takeaway">二态是建模与质控的简化，不是DNA只能有两种碱基</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://samtools.github.io/hts-specs/VCFv4.3.pdf" target="_blank" rel="noopener">HTS specifications · VCF</a> · <a href="https://doi.org/10.1038/s43586-021-00056-9" target="_blank" rel="noopener">Uffelmann et al. · GWAS Primer</a></div><aside class="notes">二倍体二态模型有3种无序基因型，可用一个剂量表示；多等位位点需要更多基因型状态及多自由度检验。复发突变、样本规模、变异表示和错误都会增加多等位记录。拆分多等位VCF时要规范化并保留相互依赖，不能把拆出的记录当完全独立生物位点。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="似然与后验高深度不自动等于高可信"><a href="#似然与后验高深度不自动等于高可信" class="header-anchor">似然与后验：高深度不自动等于高可信</a></h1>
+
+<div class="expert-equation">Posterior ∝ Likelihood × Prior</div><ul class="expert-points"><li>P(G|D) ∝ P(D|G)P(G)</li><li>P(D|G) ≈ ∏ᵣ Σₕ P(r|h)P(h|G)</li><li>相关误差不能当独立证据相乘</li></ul>
+
+
+<div class="course-takeaway">P(D|G)描述观测；P(G|D)还依赖先验与模型</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://doi.org/10.1038/ng.806" target="_blank" rel="noopener">DePristo et al. · Variation discovery and genotyping</a> · <a href="https://gatk.broadinstitute.org/hc/en-us/articles/360035531412-HaplotypeCaller-in-a-nutshell" target="_blank" rel="noopener">GATK · HaplotypeCaller</a></div><aside class="notes">G是基因型，D是reads，h是候选单倍型。条件独立是假设，不是数据必然事实；PCR重复、比对偏差和亚基因组错配可让高深度更加确信一个错误模型。研究生须说清先验的来源和倍性。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="vcf一行是记录不是一条生物学结论"><a href="#vcf一行是记录不是一条生物学结论" class="header-anchor">VCF：一行是记录，不是一条生物学结论</a></h1>
+<pre><code class="language-text">#CHROM POS ID REF ALT QUAL FILTER INFO FORMAT rice01
+Chr1 100 . A G 60 PASS . GT:AD:DP:GQ:PL 0/1:12,10:22:70:90,0,70
+# GT&#61;0/1：未定相；0|1：已定相；./.：缺失
+# PL&#61;-10 log10&#40;相对基因型似然&#41;，最优项为0</code></pre>
+
+<ul class="expert-points"><li>REF / ALT：相对参考，不是祖先/有害</li><li>GT、AD、DP、GQ、PL、DS各有对象</li><li>FILTER=PASS ≠ 每个样本都高质量</li></ul>
+
+
+<div class="course-takeaway">先区分位点层、样本层和等位编码</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://samtools.github.io/hts-specs/VCFv4.3.pdf" target="_blank" rel="noopener">HTS specifications · VCF</a></div><aside class="notes">以二倍体二态示例解释PL顺序为0/0,0/1,1/1。AD与DP可能因工具过滤口径不同而不完全相等。DS通常来自插补工具，不是VCF必需字段。VCF规范由header定义Number/Type，不能只按列位置猜。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="maf与mac先数等位再讨论阈值"><a href="#maf与mac先数等位再讨论阈值" class="header-anchor">MAF与MAC：先数等位，再讨论阈值</a></h1>
+
+<div class="expert-equation">MAF = min(p, 1−p)；MAC = 2Ncalled × MAF</div><ul class="expert-points"><li>pALT = Σgᵢ / (2Ncalled)</li><li>MAF = min(pALT, 1−pALT)</li><li>MAC = min(AC, AN−AC)</li></ul>
+
+
+<div class="course-takeaway">MAF是次要等位频率；ALT不必是次要等位</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://doi.org/10.1038/s43586-021-00056-9" target="_blank" rel="noopener">Uffelmann et al. · GWAS Primer</a> · <a href="https://samtools.github.io/hts-specs/VCFv4.3.pdf" target="_blank" rel="noopener">HTS specifications · VCF</a></div><aside class="notes">公式限二倍体二态、无缺失样本按实际调用处理。混合倍性需用实际AN；插补剂量可以用于频率估计，但须说明计算口径。全群体MAF高不代表各亚群都有足够携带者。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="定相与插补两个问题一套相关信息"><a href="#定相与插补两个问题一套相关信息" class="header-anchor">定相与插补：两个问题，一套相关信息</a></h1>
+
+<div class="expert-columns"><figure class="expert-figure"><a href="/courses/Bioinfo_slides/REFS/s41576-025-00895-2.pdf#page=3" target="_blank" rel="noopener"><img src="/courses/Bioinfo_slides/data/401_PopGen/figures/phasing-imputation.png" alt="Sun &amp; Li · Advances in phasing and imputation Fig. 1"></a><figcaption>Fig. 1 · PDF第3页 · 原图裁剪；点击查看原页<br>人类/原论文实例不改标为作物实测结果</figcaption></figure><div class="expert-side"><ul class="expert-points"><li>相位：0/1 → 0|1或1|0</li><li>利用LD和参考单倍型共享片段</li><li>推断的是概率，不是补一个确定答案</li></ul></div></div>
+
+
+<div class="course-takeaway">定相推断同条染色体；插补推断未观测基因型</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://doi.org/10.1038/s41576-025-00895-2" target="_blank" rel="noopener">Sun &amp; Li · Advances in phasing and imputation</a> · <a href="https://doi.org/10.1038/nrg2796" target="_blank" rel="noopener">Marchini &amp; Howie · Genotype imputation</a> · <a href="https://doi.org/10.1146/annurev.genom.9.081307.164242" target="_blank" rel="noopener">Li et al. · Genotype Imputation（Annual Review）</a></div><aside class="notes">图来自Sun与Li的综述。人类大面板和服务器不是作物默认资源；作物需匹配物种、亚群、参考版本和倍性。完全不在参考面板中的等位不能凭空可靠恢复。</aside>
+ </section>
+<section class="bioinfo-course expert-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">007 / 专业深化：模型、假设与综述</div>
+</p>
+<h1 id="listephens像拼接参考单倍型一样推断"><a href="#listephens像拼接参考单倍型一样推断" class="header-anchor">Li–Stephens：像拼接参考单倍型一样推断</a></h1>
+
+<img class="course-visual" src="/courses/Bioinfo_slides/data/401_PopGen/figures/li-stephens-haplotype-copying-overview.svg" alt="Li–Stephens：像拼接参考单倍型一样推断">
+
+
+<div class="expert-inline">隐状态：当前复制哪条参考单倍型 · 转移：沿染色体切换的概率 · 发射：观测与参考一致/错误概率</div>
+
+
+<div class="course-takeaway">HMM把局部匹配与跨位点连续性结合</div>
+
+<p>
+<div class="expert-citations">依据 / 延伸：<a href="https://doi.org/10.1093/genetics/165.4.2213" target="_blank" rel="noopener">Li &amp; Stephens · Haplotype copying model</a> · <a href="https://doi.org/10.1038/nrg2796" target="_blank" rel="noopener">Marchini &amp; Howie · Genotype imputation</a> · <a href="https://doi.org/10.1038/s41576-025-00895-2" target="_blank" rel="noopener">Sun &amp; Li · Advances in phasing and imputation</a></div><aside class="notes">这是统计复制模型，不是声称真实染色体每段都来自面板中的某个个体。转移与遗传距离有关；前向后向算法综合所有路径，而不是逐位点找最近字母。定相、低深度likelihood输入和倍性支持依工具实现。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课后工具 / 1</div>
+</p>
+<h1 id="工具箱从输入输出开始自学"><a href="#工具箱从输入输出开始自学" class="header-anchor">工具箱：从输入输出开始自学</a></h1>
+<p>
+<div class="course-resource">
+ <a href="https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels" target="_blank" rel="noopener noreferrer"> GATK：短变异最佳实践</a></p>
+<p>看 gVCF、联合定型；区分人类资源与作物条件 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://samtools.github.io/bcftools/bcftools.html" target="_blank" rel="noopener noreferrer"> BCFtools / HTSlib</a></p>
+<p>VCF 查询、规范化、统计；先核对字段与版本 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://github.com/bwa-mem2/bwa-mem2" target="_blank" rel="noopener noreferrer"> BWA-MEM2</a></p>
+<p>短读长 DNA 比对；不是 RNA 剪接比对器 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://github.com/lh3/minimap2" target="_blank" rel="noopener noreferrer"> minimap2</a></p>
+<p>长读长/组装比对；预设需匹配平台 
+</div>
+</p>
+<p>
+<aside class="notes">阅读任务：写出问题、材料、方法、假设与限制；选择一项迁移到自己的作物研究。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课后工具 / 2</div>
+</p>
+<h1 id="工具箱从输入输出开始自学__2"><a href="#工具箱从输入输出开始自学__2" class="header-anchor">工具箱：从输入输出开始自学</a></h1>
+<p>
+<div class="course-resource">
+ <a href="https://igv.org/doc/desktop/" target="_blank" rel="noopener noreferrer"> IGV 用户指南</a></p>
+<p>回到 reads 看断点、深度和错配 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://faculty.washington.edu/browning/beagle/beagle.html" target="_blank" rel="noopener noreferrer"> Beagle</a></p>
+<p>二倍体定相/填补；面板和倍性需匹配 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://github.com/fritzsedlazeck/Sniffles" target="_blank" rel="noopener noreferrer"> Sniffles2</a></p>
+<p>长读长 SV 检出与群体定型 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://github.com/google/deepvariant" target="_blank" rel="noopener noreferrer"> DeepVariant</a></p>
+<p>学习信号模式；植物域外需独立评估 
+</div>
+</p>
+<p>
+<aside class="notes">阅读任务：写出问题、材料、方法、假设与限制；选择一项迁移到自己的作物研究。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课后文献 / 1</div>
+</p>
+<h1 id="经典阅读带着问题读方法"><a href="#经典阅读带着问题读方法" class="header-anchor">经典阅读：带着问题读方法</a></h1>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1101/gr.107524.110" target="_blank" rel="noopener noreferrer"> McKenna et al. 2010 · GATK</a></p>
+<p>读：框架怎样组织大规模测序分析？ 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1038/ng.806" target="_blank" rel="noopener noreferrer"> DePristo et al. 2011 · 变异发现与定型</a></p>
+<p>读：发现、定型、过滤为什么分开？ 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1093/bioinformatics/btp324" target="_blank" rel="noopener noreferrer"> Li & Durbin 2009 · BWA</a></p>
+<p>读：索引怎样让海量比对可行？ 
+</div>
+</p>
+<p>
+<aside class="notes">阅读任务：写出问题、材料、方法、假设与限制；选择一项迁移到自己的作物研究。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">课后文献 / 2</div>
+</p>
+<h1 id="经典阅读带着问题读方法__2"><a href="#经典阅读带着问题读方法__2" class="header-anchor">经典阅读：带着问题读方法</a></h1>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1038/nbt.4235" target="_blank" rel="noopener noreferrer"> Poplin et al. 2018 · DeepVariant</a></p>
+<p>读：模型的训练与评估域是什么？ 
+</div>
+</p>
+<p>
+<div class="course-resource">
+ <a href="https://doi.org/10.1126/science.abg5289" target="_blank" rel="noopener noreferrer"> Hufford et al. 2021 · 26 个玉米基因组</a></p>
+<p>读：单一参考遗漏了哪些多样性？ 
+</div>
+</p>
+<p>
+<aside class="notes">阅读任务：写出问题、材料、方法、假设与限制；选择一项迁移到自己的作物研究。</aside>
+ </section>
+<section class="bioinfo-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"> 
+<div class="course-kicker">总结 / 课后实践</div>
+</p>
+<h1 id="带走一个研究方案"><a href="#带走一个研究方案" class="header-anchor">带走一个研究方案</a></h1>
+
+<fieldset class="hadmon admon-note"><legend class="hadmon-legend admon-legend-note"> 个人作业</legend>
+  为一种作物提出问题，画出数据 → 方法 → 证据 → 验证路线。 
+</fieldset>
+
+
+<fieldset class="hadmon admon-warn"><legend class="hadmon-legend admon-legend-warn"> 同伴互评</legend>
+  指出一个混杂因素、一条关键假设、一个可替代解释。 
+</fieldset>
+
+<p>
+<fieldset class="hadmon admon-tip"><legend class="hadmon-legend admon-legend-tip"> 进阶入口</legend>
+  回看本章 Framework；选读一篇经典论文，复述其适用边界。 
+</fieldset>
+ 
+<aside class="notes">评价：问题清楚25%；设计和假设25%；证据与不确定性25%；可复现与资料引用25%。</aside>
+ </section>
+
+</div><script src="/courses/Bioinfo_slides/data/007_010_Reveal/course.js"></script>
+
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+ <!-- seperate reveal.js scripts so that I can control it with 'revealslide=true' in the md file -->
+
+</div>
+
+<script src="/libs/reveal/dist/reveal.js"></script>
+<script src="/libs/reveal/plugin/notes/notes.js"></script>
+<script src="/libs/reveal/plugin/markdown/markdown.js"></script>
+<script src="/libs/reveal/plugin/highlight/highlight.js"></script>
+<script src="/libs/reveal/plugin/search/search.js"></script>
+<script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script src="/libs/katex/reveal-local.js"></script>
+<script src="/libs/reveal/plugin/animate/plugin.js"></script>
+<script src="/libs/reveal/plugin/animate/svg.min.js"></script>
+<script src="/libs/reveal/plugin/chalkboard/plugin.js"></script>
+<script src="/libs/reveal/plugin/customcontrols/plugin.js"></script>
+<script src="/libs/reveal/plugin/chart/chart.min.js"></script>
+<script src="/libs/reveal/plugin/chart/plugin.js"></script>
+<!-- <script src="/libs/reveal/plugin/reveald3/plugin.js"></script> -->
+<script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+        hash: true,
+        width: 1400,
+        height: 700,
+        margin: 0.04,
+        center: false,
+        controls: true,
+        // controlsTutorial: true,
+        disableLayout: false,
+        slideNumber: 'c/t',
+        showSlideNumber: 'all', // all | print | speaker
+        touch: true,
+        // Learn about plugins: https://revealjs.com/plugins/
+        plugins: [ 
+            RevealMarkdown,
+            RevealHighlight,
+            RevealNotes,
+            RevealLocalMath,
+            RevealSearch,
+            RevealAnimate,
+            RevealCustomControls,
+            RevealChalkboard,
+            RevealChart,
+            // Reveald3
+        ],
+        animate: {
+            autoplay: true
+        },
+        chalkboard: {
+            boardmarkerWidth: 3,
+            chalkWidth: 7,
+            chalkEffect: 1.0,
+            storage: null,
+            src: null,
+            readOnly: undefined,
+            transition: 800,
+            theme: "whiteboard", // whiteboard, chalkboard
+            // background: ['rgba(127,127,127,.1)', path + 'img/blackboard.png'],
+            // background: ['rgba(127,127,127,.1)', path + 'img/whiteboard.png'],
+            grid: { color: '#F0F0F0', distance: 80, width: 1 },
+            eraser: { src: path + 'img/sponge.png', radius: 20 },
+            boardmarkers : [
+                { color: 'rgba(50,50,50,1)', cursor: 'url(' + path + 'img/boardmarker-black.png), auto'},
+                { color: 'rgba(30,144,255, 1)', cursor: 'url(' + path + 'img/boardmarker-blue.png), auto'},
+                { color: 'rgba(220,20,60,1)',   cursor: 'url(' + path + 'img/boardmarker-red.png), auto'},
+                { color: 'rgba(50,205,50,1)',   cursor: 'url(' + path + 'img/boardmarker-green.png), auto'},
+                { color: 'rgba(255,140,0,1)',   cursor: 'url(' + path + 'img/boardmarker-orange.png), auto'},
+                { color: 'rgba(150,0,20150,1)', cursor: 'url(' + path + 'img/boardmarker-purple.png), auto'},
+                { color: 'rgba(255,220,0,1)',   cursor: 'url(' + path + 'img/boardmarker-yellow.png), auto'}
+            ],
+            chalks: [
+                { color: 'rgba(50,50,50,1)', cursor: 'url(' + path + 'img/chalk-white.png), auto'},
+                { color: 'rgba(30,144,255, 1)', cursor: 'url(' + path + 'img/chalk-blue.png), auto'},
+                { color: 'rgba(220,20,60,1)',   cursor: 'url(' + path + 'img/chalk-red.png), auto'},
+                { color: 'rgba(50,205,50,1)',   cursor: 'url(' + path + 'img/chalk-green.png), auto'},
+                { color: 'rgba(255,140,0,1)',   cursor: 'url(' + path + 'img/chalk-orange.png), auto'},
+                { color: 'rgba(150,0,20150,1)', cursor: 'url(' + path + 'img/chalk-purple.png), auto'},
+                { color: 'rgba(255,220,0,1)',   cursor: 'url(' + path + 'img/chalk-yellow.png), auto'}
+            ]
+        },
+        customcontrols: {
+            controls: [
+                {
+                    icon: '<i class="fa fa-file"></i>',
+                    title: 'Blackboard (B)',
+                    action: 'RevealChalkboard.toggleChalkboard();'
+                },
+                {
+                    icon: '<i class="fa fa-pencil"></i>',
+                    title: 'Canvas (C)',
+                    action: 'RevealChalkboard.toggleNotesCanvas();'
+                }
+            ]
+        },
+        chart: {
+            defaults: {
+                color: '#090909', // color of labels
+                scale: {
+                    // beginAtZero: true,
+                    // ticks: { stepSize: 5 },
+                    grid: { color: "#dfdfdf" }, // color of grid lines
+                },
+            },
+            line: {
+                borderColor: ["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"],
+            },
+            bar: { backgroundColor: ["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"] },
+            pie: { backgroundColor: [["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"]] },
+        },
+    });
+</script>
+</body>
+</html>
+ 

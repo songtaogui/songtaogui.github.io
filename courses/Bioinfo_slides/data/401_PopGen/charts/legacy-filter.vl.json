@@ -1,0 +1,102 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 735,
+  "height": 400,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 19,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 16,
+      "titleFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "minDP",
+      "value": 10,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "name": "最小 DP："
+      }
+    },
+    {
+      "name": "minGQ",
+      "value": 20,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 90,
+        "step": 1,
+        "name": "最小 GQ："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/legacy-filter.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.DP>=minDP && datum.GQ>=minGQ ? '保留' : '排除'",
+      "as": "decision"
+    }
+  ],
+  "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 80
+  },
+  "encoding": {
+    "x": {
+      "field": "DP",
+      "type": "quantitative",
+      "title": "读段深度"
+    },
+    "y": {
+      "field": "GQ",
+      "type": "quantitative",
+      "title": "定型质量"
+    },
+    "color": {
+      "field": "truth",
+      "type": "nominal",
+      "title": "模拟标签"
+    },
+    "opacity": {
+      "condition": {
+        "test": "datum.decision==='保留'",
+        "value": 0.95
+      },
+      "value": 0.13
+    },
+    "tooltip": [
+      {
+        "field": "site"
+      },
+      {
+        "field": "DP"
+      },
+      {
+        "field": "GQ"
+      },
+      {
+        "field": "truth"
+      },
+      {
+        "field": "decision"
+      }
+    ]
+  }
+}

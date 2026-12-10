@@ -1,0 +1,108 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 850,
+  "height": 385,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 19,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 16,
+      "titleFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "window",
+      "value": 9,
+      "bind": {
+        "input": "select",
+        "options": [
+          3,
+          9,
+          21
+        ],
+        "name": "窗口 SNP 数："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/legacy-bsa.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.width===window"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "position",
+      "type": "quantitative",
+      "title": "模拟位置（等间距单位）"
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "opacity": 0.5
+      },
+      "encoding": {
+        "y": {
+          "field": "delta",
+          "type": "quantitative",
+          "title": "ΔSNP-index",
+          "scale": {
+            "domain": [
+              -0.5,
+              0.8
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "position"
+          },
+          {
+            "field": "delta"
+          },
+          {
+            "field": "high_alt"
+          },
+          {
+            "field": "low_alt"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "rgb(187,72,64)",
+        "strokeWidth": 4
+      },
+      "encoding": {
+        "y": {
+          "field": "smoothed",
+          "type": "quantitative",
+          "title": "ΔSNP-index",
+          "scale": {
+            "domain": [
+              -0.5,
+              0.8
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

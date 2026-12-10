@@ -1,0 +1,186 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 740,
+  "height": 385,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 16,
+      "titleFontSize": 18
+    }
+  },
+  "params": [
+    {
+      "name": "signal",
+      "value": 5,
+      "bind": {
+        "input": "range",
+        "min": 3,
+        "max": 7,
+        "step": 0.5,
+        "name": "中心位点 z："
+      }
+    },
+    {
+      "name": "ld",
+      "value": 0.9,
+      "bind": {
+        "input": "range",
+        "min": 0.2,
+        "max": 0.99,
+        "step": 0.01,
+        "name": "每10 kb相关 r："
+      }
+    },
+    {
+      "name": "priorBoost",
+      "value": 1,
+      "bind": {
+        "input": "range",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "name": "中心位点先验倍数："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/fine-mapping.data.json"
+  },
+  "transform": [
+    {
+      "calculate": "pow(ld,abs(datum.position-500)/10)",
+      "as": "correlation"
+    },
+    {
+      "calculate": "datum.correlation*signal+sqrt(1-datum.correlation*datum.correlation)*datum.offset",
+      "as": "z"
+    },
+    {
+      "calculate": "-log(max(2*cumulativeNormal(-abs(datum.z)),1e-16))/log(10)",
+      "as": "score"
+    },
+    {
+      "calculate": "exp(0.5*(0.8*datum.z*datum.z-log(5)))*(datum.position===500 ? priorBoost : 1)",
+      "as": "weight"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "weight",
+          "as": "total"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.weight/datum.total",
+      "as": "PIP"
+    },
+    {
+      "window": [
+        {
+          "op": "sum",
+          "field": "PIP",
+          "as": "cumulative"
+        }
+      ],
+      "sort": [
+        {
+          "field": "PIP",
+          "order": "descending"
+        }
+      ],
+      "frame": [
+        null,
+        0
+      ]
+    },
+    {
+      "calculate": "datum.cumulative-datum.PIP<0.95 ? '95% CS' : '其余'",
+      "as": "CS"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "position",
+      "type": "quantitative",
+      "title": "基因组位置 / kb"
+    },
+    "tooltip": [
+      {
+        "field": "variant"
+      },
+      {
+        "field": "z"
+      },
+      {
+        "field": "score"
+      },
+      {
+        "field": "PIP"
+      },
+      {
+        "field": "CS"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "size": 5,
+        "color": "#378568",
+        "opacity": 0.55
+      },
+      "encoding": {
+        "y": {
+          "field": "PIP",
+          "type": "quantitative",
+          "title": "PIP（绿色柱，右轴）",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "orient": "right",
+            "grid": false,
+            "titleColor": "#378568"
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 45,
+        "color": "#bd4547"
+      },
+      "encoding": {
+        "y": {
+          "field": "score",
+          "type": "quantitative",
+          "title": "−log₁₀P（红色点，左轴）",
+          "axis": {
+            "orient": "left",
+            "titleColor": "#bd4547"
+          },
+          "scale": {
+            "domain": [
+              0,
+              13
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "y": "independent"
+    }
+  }
+}

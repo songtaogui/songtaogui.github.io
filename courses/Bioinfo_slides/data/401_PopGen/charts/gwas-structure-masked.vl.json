@@ -1,0 +1,199 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 740,
+  "height": 385,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 18,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "scenario",
+      "value": "掩盖真实效应",
+      "bind": {
+        "input": "select",
+        "options": [
+          "虚假关联",
+          "掩盖真实效应"
+        ],
+        "name": "情景："
+      }
+    },
+    {
+      "name": "groupShift",
+      "value": 4,
+      "bind": {
+        "input": "select",
+        "options": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "name": "亚群均值差："
+      }
+    },
+    {
+      "name": "adjustment",
+      "value": "未校正",
+      "bind": {
+        "input": "select",
+        "options": [
+          "未校正",
+          "校正Q"
+        ],
+        "name": "模型："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-structure-masked.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.scenario===scenario && datum.shift===groupShift && datum.model===adjustment"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 55,
+        "opacity": 0.55
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": "基因型（0/0编码0；1/1编码1）",
+          "scale": {
+            "domain": [
+              -0.2,
+              1.2
+            ]
+          }
+        },
+        "y": {
+          "field": "phenotype",
+          "type": "quantitative",
+          "title": "表型值",
+          "scale": {
+            "padding": 32,
+            "zero": false
+          }
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": "亚群",
+          "scale": {
+            "range": [
+              "rgb(67,147,195)",
+              "rgb(187,72,64)"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "phenotype"
+          },
+          {
+            "field": "summary"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "rgb(41,62,81)",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": "基因型（0/0编码0；1/1编码1）"
+        },
+        "y": {
+          "field": "mean",
+          "type": "quantitative",
+          "title": "表型值",
+          "scale": {
+            "padding": 32,
+            "zero": false
+          }
+        }
+      },
+      "transform": [
+        {
+          "calculate": "round(datum.x)",
+          "as": "x"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "mean",
+              "field": "mean",
+              "as": "mean"
+            }
+          ],
+          "groupby": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "min",
+              "field": "summary",
+              "as": "summary"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 19,
+        "color": "rgb(187,72,64)"
+      },
+      "encoding": {
+        "x": {
+          "value": 10
+        },
+        "y": {
+          "value": -43
+        },
+        "text": {
+          "field": "summary"
+        }
+      }
+    }
+  ],
+  "padding": {
+    "top": 58,
+    "right": 15,
+    "bottom": 5,
+    "left": 5
+  }
+}

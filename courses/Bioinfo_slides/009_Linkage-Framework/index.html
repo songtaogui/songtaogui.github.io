@@ -1,0 +1,378 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Songtao Gui">
+
+    
+
+    
+    
+    <meta name="keywords" content="Undef">
+    <title>Undef</title>
+    
+
+    <link rel="icon" href="/assets/favicon.svg">
+
+    <!-- Dark mode -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+    <script>
+        function addDarkmodeWidget()
+        {
+            const options = {
+                top: 'unset',
+                bottom: 'unset', /* default: '32px' */
+                right: 'unset', /* default: '32px' */
+                left: '50px', /* default: 'unset' */
+                time: '.0s', /* default: '0.3s' */
+                mixColor: '#fff', /* default: '#fff' */
+                backgroundColor: '#fff', /* default: '#fff' */
+                buttonColorDark: '#100f2c', /* default: '#100f2c' */
+                buttonColorLight: '#fff', /* default: '#fff' */
+                saveInCookies: true, /* default: true, */
+                label: '🌓', /* default: '' */
+                autoMatchOsTheme: true /* default: true */
+            };
+            new Darkmode(options).showWidget();
+        };
+        window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
+    </script> -->
+    
+<link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.5.1/leaflet.css" crossorigin=anonymous>
+<link rel="stylesheet" href="/libs/fonts/site-fonts.css">
+<!-- locally served -->
+<link rel="stylesheet" href="/css/pure.css">
+<link rel=stylesheet href="/libs/academic/academic.min.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/extra.css">
+<link rel=stylesheet href="/css/codeset.css">
+<link rel=stylesheet href="/css/admonition.css">
+<link rel=stylesheet href="/css/cv.css">
+<link rel=stylesheet href="/css/search-box.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+<link rel=stylesheet href="/css/vega.css">
+
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!-- nutshell + highlight + katex + plotly -->
+
+
+
+
+
+
+ 
+<!-- end for isnotdef revealslide -->
+
+
+<!-- end for isdef revealslide -->
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"
+        integrity="sha256-Md1qLToewPeKjfAHU1zyPwOutccPAm5tahnaw7Osw0A=" crossorigin=anonymous async></script>
+</head>
+
+<body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
+    <!-- Swiftype -->
+    <script type="text/javascript">
+        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
+        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
+        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
+        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
+        
+        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
+    </script>
+    
+     <!-- control the navbar of my blog -->
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
+    <div class=container>
+        <!-- Main name -->
+        <div class="d-none d-lg-inline-flex">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Button for narrow mode -->
+        <button type=button class=navbar-toggler data-toggle=collapse data-target=#navbar-content aria-controls=navbar
+            aria-expanded=false aria-label="Toggle navigation">
+            <span><i class="fas fa-bars"></i></span>
+        </button>
+        <!-- Main name for mobile mode -->
+        <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Menu items -->
+        <div class="navbar-collapse main-menu-item collapse justify-content-start" id=navbar-content>
+            <ul class="navbar-nav d-md-inline-flex">
+                <li class=nav-item><a class=nav-link href="/posts/"><span>Posts</span></a></li>
+                <li class=nav-item><a class=nav-link href="/courses/"><span>Courses</span></a></li>
+                <li class=nav-item><a class=nav-link href="/notebooks/"><span>Notebooks</span></a></li>
+                <li class=nav-item><a class=nav-link href="/cv/"><span>CurriculumVitae</span></a></li>
+                <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
+            </ul>
+        </div>
+        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div> -->
+        <!-- 基于bing site搜索: -->
+        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+            <form action="https://bing.com/search" id="searchForm">
+                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            </form>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div>
+        <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
+        <div class="nav-icon">
+            <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
+                src="/assets/img/giant.svg"></span></a>
+            <a class=nav-linksmall href="/achievements/" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/achievement.svg"></span></a>
+            <a class=nav-linksmall href="/feed.xml" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/rss.svg"></span></a>
+            <a class=nav-linksmall href="/musics" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/music.svg"></span></a>
+        </div>
+
+    </div>
+</nav> 
+
+    <span class="js-widget-page d-none"></span>
+
+    
+    <article class=article>
+        <div class="article-container pt-3">
+             <h1>Undef</h1> 
+        </div>
+        
+        <div class="article-container">
+            <!-- 关闭article-style, 不然跟nutshell不兼容 -->
+            <!-- <div class="gst-style"> -->
+            <div class="layout-main">
+                <!-- <div class="article-style"> -->
+                
+                
+                
+<div class="franklin-content"><h1 id="009_连锁作图qtl_与_bsa"><a href="#009_连锁作图qtl_与_bsa" class="header-anchor">009 连锁作图、QTL 与 BSA</a></h1>
+<h2 id="学习目标"><a href="#学习目标" class="header-anchor">学习目标</a></h2>
+<p>掌握重组、连锁、标记和 QTL 定位的原理，能够为作物性状选择合适的作图群体与 BSA 方案。</p>
+<h2 id="课程框架"><a href="#课程框架" class="header-anchor">课程框架</a></h2>
+<ol>
+<li><p>连锁与重组率：减数分裂、交换、相引/相斥、遗传距离、LOD 与连锁图谱；为什么 1 cM 不是固定物理距离。</p>
+</li>
+<li><p>标记体系：RFLP、SSR、AFLP、SNP、InDel、KASP、GBS；标记质量、共显性和多等位信息。</p>
+</li>
+<li><p>作图群体：F2、BC、DH、RIL、NAM、MAGIC；自交/异交作物中的群体规模、表型重复与环境设计。</p>
+</li>
+<li><p>算法：两点/多点估计、Kosambi/Haldane、缺失错误检测、linkage grouping、order、interval mapping、CIM、ICIM、MQM；多倍体与复杂分离比。</p>
+</li>
+<li><p>常用软件：JoinMap、MSTmap、MapDisto、R/qtl、QTL IciMapping、TASSEL；结果报告和可复现参数。</p>
+</li>
+<li><p>BSA 原理：极端表型池、等位基因频率差、ΔSNP-index、G&#39;、滑动窗口和置换阈值；BSA-seq 与传统 QTL 的关系。</p>
+</li>
+<li><p>BSA-Seq 流程：建池→测序→比对/变异调用→过滤→SNP-index→候选区→注释与验证；注意池内深度、亲本差异和参考偏差。</p>
+</li>
+<li><p>BSA-RNA：在极端池中同时利用表达差异与等位差异；RNA-seq 的表达混淆、等位特异表达和共定位解释。</p>
+</li>
+<li><p>作物案例：水稻株高/抽穗期、玉米抗旱/抗病、小麦多倍体性状；候选基因验证与育种转化。</p>
+</li>
+<li><p>展望：长读长 BSA、pangenome-aware mapping、单倍型与图基因组、AI 表型和多组学定位。</p>
+</li>
+</ol>
+<h2 id="实践"><a href="#实践" class="header-anchor">实践</a></h2>
+<p>给定亲本、两个极端池和模拟 SNP-index，完成窗口平滑、阈值估计、候选区可视化，并写出至少三种伪阳性来源。</p>
+<h2 id="课时与具体制作路线"><a href="#课时与具体制作路线" class="header-anchor">课时与具体制作路线</a></h2>
+<p>建议 6 学时 / 60–70 页，其中 <strong>BSA 占约一半</strong>：连锁与群体 60 分钟、图谱/QTL 60 分钟、BSA 原理算法 80 分钟、实践及验证 70 分钟。本科完成二倍体 F2 示例；研究生扩展多倍体、RNA 池与模拟。</p>
+<h3 id="算法推导页"><a href="#算法推导页" class="header-anchor">算法推导页</a></h3>
+<ul>
+<li><p>两点重组率 <code>r &#61; 重组配子数 / 可判定配子数</code>；极远位点 r 趋近 0.5，不可线性累加。</p>
+</li>
+<li><p>Haldane：<code>d&#61;-0.5 ln&#40;1-2r&#41;</code> Morgan（无干涉模型）；Kosambi 使用不同干涉假设。解释遗传图谱与物理图谱差异。</p>
+</li>
+<li><p><code>LOD&#61;log10&#40;L&#40;linkage&#41;/L&#40;no linkage&#41;&#41;</code>；阈值与检验设计相关，不能把任意 LOD&#61;3 当通用 QTL 显著线。</p>
+</li>
+<li><p>缺失基因型可用隐马尔可夫思想整合，作图顺序/分型错误会制造异常双重交换。</p>
+</li>
+<li><p>QTL interval mapping 在位置扫描基因型条件概率；CIM/ICIM 用背景标记降低其他 QTL 的混杂，置换应遵守群体结构和设计。</p>
+</li>
+</ul>
+<h3 id="bsa_技术与统计量"><a href="#bsa_技术与统计量" class="header-anchor">BSA 技术与统计量</a></h3>
+<table><tr><th align="right">方案</th><th align="right">生物样本与比较</th><th align="right">算法要点</th><th align="right">首要风险</th></tr><tr><td align="right">BSA-seq / QTL-seq</td><td align="right">分离群体两个极端 DNA 池</td><td align="right">SNP-index、ΔSNP-index、窗口/平滑、模拟置信带</td><td align="right">池大小、等量混样、深度与连锁</td></tr><tr><td align="right">MutMap</td><td align="right">突变体 × 亲本后代</td><td align="right">突变表型池中候选等位频率接近固定</td><td align="right">杂交设计与背景突变；不能与所有 BSA 混称</td></tr><tr><td align="right">G / G′ 方法</td><td align="right">两池 ref/alt 计数</td><td align="right">似然比计数统计 &#43; 局部平滑</td><td align="right">低深度、异常位点、相关窗口</td></tr><tr><td align="right">BSR-seq / BSA-RNA</td><td align="right">极端表型 RNA 池</td><td align="right">转录区 SNP 频率 &#43; 表达证据</td><td align="right">表达量、ASE、组织组成与剪接使计数不再纯反映基因型</td></tr></table>
+<ul>
+<li><p><code>SNP-index &#61; AD_alt/&#40;AD_ref&#43;AD_alt&#41;</code>；Δ 必须写明高池减低池，亲本等位编码要一致。</p>
+</li>
+<li><p>零假设下期望频率取决于 F2/BC/RIL、显隐性和筛选模型，不能默认所有实验为 0.5。</p>
+</li>
+<li><p>两层抽样：个体/染色体进池的不确定性 &#43; reads 抽样；高测序深度不能弥补小池和表型误分类。</p>
+</li>
+<li><p>置信带需依赖样本池大小、深度、群体设计和重复模拟；点置信区间不等于全基因组家族错误率控制。</p>
+</li>
+<li><p>小麦重点检查同源亚基因组错配；筛选亲本多态并审查结构变异导致的映射偏差。</p>
+</li>
+</ul>
+<h3 id="数据图与验收"><a href="#数据图与验收" class="header-anchor">数据、图与验收</a></h3>
+<p>用教学模拟表提供 chrom、pos、ref/alt counts、depth、两个池的 index；不预设真实基因座。交付原始散点、窗口曲线、阈值说明、候选区长度与独立 KASP/重组体验证设计。 拟绘 5 张原创图：F2 分离与建池、两层抽样、SNP-index 三种情况、滑窗与连锁、RNA 计数混淆。经典案例采用 Takagi et al. 2013 水稻 QTL-seq（doi:10.1111/tpj.12105），使用原论文时标明图号与许可。</p>
+
+
+</div>
+<!-- article style -->
+
+
+ <!-- add comments to page -->
+<hr>
+<script src="https://utteranc.es/client.js"
+    repo="songtaogui/blog_comments"
+    issue-term="pathname"
+    theme="github-light"
+    crossorigin="anonymous"
+    async>
+</script>
+
+<hr> 
+
+<div class="container">
+    
+    <footer class="site-footer">
+        <p class="powered-by">
+          <script type="text/javascript" src="//rf.revolvermaps.com/0/0/4.js?i=5jnkqismgmy&amp;m=5&amp;h=128&amp;c=baff00&amp;r=0" async="async"></script><br>
+            Total visits: <span id="busuanzi_value_site_pv"></span>.<br>
+            Built with <a href="https://franklinjl.org" target="_blank" rel="noopener">Franklin.jl</a> and <a
+                href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
+            Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+            Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
+            <strong>&copy; Songtao Gui</strong>. Last modified: October 29, 2026.
+          </p>
+    </footer>
+    
+</div>
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+
+
+
+</div>
+
+<!--article container -->
+</article>
+
+
+<!-- CONTENT ENDS HERE -->
+
+
+
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js
+    integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js
+    integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js
+    integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin=anonymous></script>
+<script src="/libs/academic/academic.min.js"></script>
+<script src="/libs/pure/ui.js"></script>
+
+</body>
+
+ <!-- add back to top button to the end of the page -->
+<a class="js-back-to-top back-to-top-button" href="#">
+    <img src="/assets/img/up.svg" style="width: 100px;">
+</a>
+<!-- <button class="js-back-to-top back-to-top-button" title="BackToTop">︽</button> -->
+<script src="https://cdn.staticfile.org/jquery/2.2.4/jquery.min.js"></script>
+<script>
+    $(function () {
+        var $win = $(window);
+        var $backToTop = $('.js-back-to-top');
+        // show the button when the user scrolls past 100 pixels
+        $win.scroll(function () {
+            if ($win.scrollTop() > 100) {
+                $backToTop.show();
+            } else {
+                $backToTop.hide();
+            }
+        });
+        // when the user clicks on the button, scroll to the top of the document
+        $backToTop.click(function () {
+            $('html, body').animate({
+                scrollTop: 0
+            }, 200);
+        });
+    });
+</script>
+<style>
+    /* back to top button */
+    .back-to-top-button {
+        display: none;
+        position: fixed;
+        width: 50px;
+        bottom: 3%;
+        right: 3%;
+        z-index: 99;
+        font-size: 15px;
+        border: 0px solid #696969;
+        background-color: #fff;
+        color: #222222;
+        outline: none;
+        cursor: pointer;
+        padding: 7px;
+        border-radius: 40px;
+    }
+
+    .back-to-top-button:hover {
+        background-color: #c0dbf5;
+        color: #fff;
+    }
+</style> 
+
+
+</html>
+
+
+

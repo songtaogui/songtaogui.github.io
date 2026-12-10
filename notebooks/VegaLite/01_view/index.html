@@ -1,0 +1,806 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Songtao Gui">
+
+    
+    <meta name="description" content="Vega-Lite系列: 01_view
+">
+    
+
+    
+    
+    <meta name="keywords" content="Vega-Lite文档: 01_view">
+    <title>Vega-Lite文档: 01_view</title>
+    
+
+    <link rel="icon" href="/assets/favicon.svg">
+
+    <!-- Dark mode -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+    <script>
+        function addDarkmodeWidget()
+        {
+            const options = {
+                top: 'unset',
+                bottom: 'unset', /* default: '32px' */
+                right: 'unset', /* default: '32px' */
+                left: '50px', /* default: 'unset' */
+                time: '.0s', /* default: '0.3s' */
+                mixColor: '#fff', /* default: '#fff' */
+                backgroundColor: '#fff', /* default: '#fff' */
+                buttonColorDark: '#100f2c', /* default: '#100f2c' */
+                buttonColorLight: '#fff', /* default: '#fff' */
+                saveInCookies: true, /* default: true, */
+                label: '🌓', /* default: '' */
+                autoMatchOsTheme: true /* default: true */
+            };
+            new Darkmode(options).showWidget();
+        };
+        window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
+    </script> -->
+    
+<link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.5.1/leaflet.css" crossorigin=anonymous>
+<link rel="stylesheet" href="/libs/fonts/site-fonts.css">
+<!-- locally served -->
+<link rel="stylesheet" href="/css/pure.css">
+<link rel=stylesheet href="/libs/academic/academic.min.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/extra.css">
+<link rel=stylesheet href="/css/codeset.css">
+<link rel=stylesheet href="/css/admonition.css">
+<link rel=stylesheet href="/css/cv.css">
+<link rel=stylesheet href="/css/search-box.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+<link rel=stylesheet href="/css/vega.css">
+
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!-- nutshell + highlight + katex + plotly -->
+
+
+    <link rel=stylesheet href="/libs/highlight/styles/atom-one-light.min.css"> 
+
+
+
+
+ 
+<!-- end for isnotdef revealslide -->
+
+
+<!-- end for isdef revealslide -->
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"
+        integrity="sha256-Md1qLToewPeKjfAHU1zyPwOutccPAm5tahnaw7Osw0A=" crossorigin=anonymous async></script>
+</head>
+
+<body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
+    <!-- Swiftype -->
+    <script type="text/javascript">
+        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
+        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
+        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
+        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
+        
+        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
+    </script>
+    
+     <!-- control the navbar of my blog -->
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
+    <div class=container>
+        <!-- Main name -->
+        <div class="d-none d-lg-inline-flex">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Button for narrow mode -->
+        <button type=button class=navbar-toggler data-toggle=collapse data-target=#navbar-content aria-controls=navbar
+            aria-expanded=false aria-label="Toggle navigation">
+            <span><i class="fas fa-bars"></i></span>
+        </button>
+        <!-- Main name for mobile mode -->
+        <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Menu items -->
+        <div class="navbar-collapse main-menu-item collapse justify-content-start" id=navbar-content>
+            <ul class="navbar-nav d-md-inline-flex">
+                <li class=nav-item><a class=nav-link href="/posts/"><span>Posts</span></a></li>
+                <li class=nav-item><a class=nav-link href="/courses/"><span>Courses</span></a></li>
+                <li class=nav-item><a class=nav-link href="/notebooks/"><span>Notebooks</span></a></li>
+                <li class=nav-item><a class=nav-link href="/cv/"><span>CurriculumVitae</span></a></li>
+                <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
+            </ul>
+        </div>
+        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div> -->
+        <!-- 基于bing site搜索: -->
+        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+            <form action="https://bing.com/search" id="searchForm">
+                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            </form>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div>
+        <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
+        <div class="nav-icon">
+            <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
+                src="/assets/img/giant.svg"></span></a>
+            <a class=nav-linksmall href="/achievements/" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/achievement.svg"></span></a>
+            <a class=nav-linksmall href="/feed.xml" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/rss.svg"></span></a>
+            <a class=nav-linksmall href="/musics" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/music.svg"></span></a>
+        </div>
+
+    </div>
+</nav> 
+
+    <span class="js-widget-page d-none"></span>
+
+    
+    <article class=article>
+        <div class="article-container pt-3">
+             <h1>Vega-Lite文档: 01_view</h1> 
+        </div>
+        
+        <div class="article-container">
+            <!-- 关闭article-style, 不然跟nutshell不兼容 -->
+            <!-- <div class="gst-style"> -->
+            <div class="layout-main">
+                <!-- <div class="article-style"> -->
+                
+                
+                
+<div class="franklin-content">
+<div class="tags"><a href="/tag/" id="tag-icon"><svg width="20" height="20" viewBox="0 0 512 512"><defs><style>.cls-1{fill:#141f38}</style></defs><path class="cls-1" d="M215.8 512a76.1 76.1 0 0 1-54.17-22.44L22.44 350.37a76.59 76.59 0 0 1 0-108.32L242 22.44A76.11 76.11 0 0 1 296.2 0h139.2A76.69 76.69 0 0 1 512 76.6v139.19A76.08 76.08 0 0 1 489.56 270L270 489.56A76.09 76.09 0 0 1 215.8 512zm80.4-486.4a50.69 50.69 0 0 0-36.06 14.94l-219.6 219.6a51 51 0 0 0 0 72.13l139.19 139.19a51 51 0 0 0 72.13 0l219.6-219.61a50.67 50.67 0 0 0 14.94-36.06V76.6a51.06 51.06 0 0 0-51-51zm126.44 102.08A38.32 38.32 0 1 1 461 89.36a38.37 38.37 0 0 1-38.36 38.32zm0-51a12.72 12.72 0 1 0 12.72 12.72 12.73 12.73 0 0 0-12.72-12.76z"/><path class="cls-1" d="M217.56 422.4a44.61 44.61 0 0 1-31.76-13.16l-83-83a45 45 0 0 1 0-63.52L211.49 154a44.91 44.91 0 0 1 63.51 0l83 83a45 45 0 0 1 0 63.52L249.31 409.24a44.59 44.59 0 0 1-31.75 13.16zm-96.7-141.61a19.34 19.34 0 0 0 0 27.32l83 83a19.77 19.77 0 0 0 27.31 0l108.77-108.7a19.34 19.34 0 0 0 0-27.32l-83-83a19.77 19.77 0 0 0-27.31 0l-108.77 108.7z"/><path class="cls-1" d="M294.4 281.6a12.75 12.75 0 0 1-9-3.75l-51.2-51.2a12.8 12.8 0 0 1 18.1-18.1l51.2 51.2a12.8 12.8 0 0 1-9.05 21.85zM256 320a12.75 12.75 0 0 1-9.05-3.75l-51.2-51.2a12.8 12.8 0 0 1 18.1-18.1l51.2 51.2A12.8 12.8 0 0 1 256 320zM217.6 358.4a12.75 12.75 0 0 1-9-3.75l-51.2-51.2a12.8 12.8 0 1 1 18.1-18.1l51.2 51.2a12.8 12.8 0 0 1-9.05 21.85z"/></svg></a><a href="/tag/coding/">coding</a>, <a href="/tag/doc/">doc</a>, <a href="/tag/javascript/">javascript</a>, <a href="/tag/vegalite/">vegalite</a>&nbsp;&nbsp;&nbsp;&nbsp;<a id="tag-icon"><svg width="20" height="20" class="icon" viewBox="0 0 1024 1024" version="1.1" p-id="3825" width="64" height="64"><path d="M512 416a96 96 0 1 0 0 192 96 96 0 0 0 0-192z m511.952 102.064c-0.016-0.448-0.064-0.864-0.096-1.296a8.16 8.16 0 0 0-0.08-0.656c0-0.32-0.064-0.624-0.128-0.928-0.032-0.368-0.064-0.736-0.128-1.088-0.032-0.048-0.032-0.096-0.032-0.144a39.488 39.488 0 0 0-10.704-21.536c-32.672-39.616-71.536-74.88-111.04-107.072-85.088-69.392-182.432-127.424-289.856-150.8-62.112-13.504-124.576-14.064-187.008-2.64-56.784 10.384-111.504 32-162.72 58.784-80.176 41.92-153.392 99.696-217.184 164.48-11.808 11.984-23.552 24.224-34.288 37.248-14.288 17.328-14.288 37.872 0 55.216 32.672 39.616 71.52 74.848 111.04 107.056 85.12 69.392 182.448 127.408 289.888 150.784 62.096 13.504 124.608 14.096 187.008 2.656 56.768-10.4 111.488-32 162.736-58.768 80.176-41.936 153.376-99.696 217.184-164.48 11.792-12 23.536-24.224 34.288-37.248 5.712-5.872 9.456-13.44 10.704-21.568l0.032-0.128a12.592 12.592 0 0 0 0.128-1.088c0.064-0.304 0.096-0.624 0.128-0.928l0.08-0.656 0.096-1.28c0.032-0.656 0.048-1.296 0.048-1.952l-0.096-1.968zM512 704c-106.032 0-192-85.952-192-192s85.952-192 192-192 192 85.968 192 192c0 106.048-85.968 192-192 192z" p-id="3826"></path></svg></a><span id="busuanzi_value_page_pv"></span></div>
+<div class="franklin-toc"><ol><li><a href="#视图规范view">视图规范<code>View</code></a><ol><li><a href="#属性">属性</a></li><li><a href="#单视图">单视图</a></li><li><a href="#背景">背景</a></li><li><a href="#视图配置项">视图配置项</a></li><li><a href="#标题title">标题<code>title</code></a></li><li><a href="#宽高">宽/高</a><ol><li><a href="#autosize自适应宽高"><code>autosize</code>自适应宽高</a></li></ol></li><li><a href="#多图中的宽高">多图中的宽高</a></li></ol></li></ol></div>
+<blockquote>
+<p><a href="https://vega.github.io/vega/docs/">Offical documentation</a></p>
+</blockquote>
+<h2 id="视图规范view"><a href="#视图规范view" class="header-anchor">视图规范<code>View</code></a></h2>
+<ul>
+<li><p><code>single view</code></p>
+</li>
+<li><p><code>layer</code></p>
+</li>
+<li><p><code>facet</code></p>
+</li>
+<li><p><code>concat</code></p>
+</li>
+<li><p><code>repeat</code></p>
+</li>
+</ul>
+<h3 id="属性"><a href="#属性" class="header-anchor">属性</a></h3>
+<p>所有的<code>ViewSpec</code>都支持以下属性:</p>
+<table><tr><th align="left">属性</th><th align="left">类型</th><th align="left">描述</th></tr><tr><td align="left">name</td><td align="left">String</td><td align="left">图的名字</td></tr><tr><td align="left">description</td><td align="left">String</td><td align="left">描述信息, 注释</td></tr><tr><td align="left">title</td><td align="left"><code>Text|TitleParams</code></td><td align="left">图的标题</td></tr><tr><td align="left">data</td><td align="left"><code>Data|Null</code></td><td align="left"><strong>必需项</strong>, 如果不提供数据, 则从上级表继承</td></tr><tr><td align="left">transform</td><td align="left"><code>Transform&#91;&#93;</code></td><td align="left">数据转换规则列表</td></tr><tr><td align="left">params</td><td align="left"><code>TopLevelParameter&#91;&#93;</code></td><td align="left">映射用户输入和Data的参数列表</td></tr></table>
+<p>此外, <code>layer, facet, concat, repeat</code>等还支持<code>resolve</code>属性:</p>
+<table><tr><th align="right">属性</th><th align="right">类型</th><th align="right">描述</th></tr><tr><td align="right">resolve</td><td align="right">Resolve</td><td align="right">设置Scale, axis, legend分辨率</td></tr></table>
+<p><code>facet, concat, repeat</code>等支持的属性:</p>
+<table><tr><th align="left">属性</th><th align="left">类型</th><th align="left">描述</th></tr><tr><td align="left">align</td><td align="left">String/Object</td><td align="left">按行/列对齐grid, 支持的参数为<code>all, each, none</code>: <br> <code>none</code> &#61;&gt; flow layout; <br> <code>each</code> &#61;&gt; 可自定义每个subview的大小; <br> <code>all</code> &#61;&gt; &#40;默认值&#41; 每个subview大小都一样;<br> 也可以<code>&#125;&#123;&quot;row&quot;: string, &quot;column&quot;: string&#125;</code>的形式自定义行列的对齐规则. <br> &#40;这个属性类似于ggplot中facet里的scale: free free<em>x, free</em>y&#41;</td></tr><tr><td align="left">bounds</td><td align="left">String</td><td align="left">限制子图大小, 可选参数<code>full, flush</code>.</td></tr><tr><td align="left">center</td><td align="left">Boolean/Object</td><td align="left">子图是否居中, 也可以用<code>&#123;&quot;row&quot;: boolean, &quot;column&quot;: boolean&#125;</code>的形式指定行/列是否居中</td></tr><tr><td align="left">spacing</td><td align="left">Number/Object</td><td align="left">子图间距大小&#40;像素&#41;. 也可用<code>&#123;&quot;row&quot;: number, &quot;column&quot;: number&#125;</code>的形形式独立设定行/列, 默认情况下, 直接继承view composition设置中的值&#40;默认是20&#41;</td></tr></table>
+<p>最顶层的视窗&#40;Top-level specifications&#41;还支持以下属性:</p>
+<table><tr><th align="left">属性</th><th align="left">类型</th><th align="left">描述</th></tr><tr><td align="left"><code>&#36;schema</code></td><td align="left">String</td><td align="left">设置Vega-Lite的纲要, 一般不会改这个属性, 直接用<code>https://vega.github.io/schema/vega-lite/v5.json</code></td></tr><tr><td align="left">background</td><td align="left">Color/ExprRef</td><td align="left">CSS颜色属性, 配置背景色, 默认: &quot;white&quot;</td></tr><tr><td align="left">padding</td><td align="left">Number/Object/ExprRef</td><td align="left">默认图的padding&#40;像素&#41;, 类似CSS的规则, 如果是一个数字, 则应用四边, 如果是json对象,则应该遵循以下格式<code>&#123;&quot;left&quot;:5, &quot;top&quot;:5, &quot;right&quot;:5, &quot;bottom&quot;:5&#125;</code>, 默认值5</td></tr><tr><td align="left">autosize</td><td align="left">String/AutoSizeParams</td><td align="left">设置如何决定图的大小, 可选参数<code>pad, fit, none</code>. 默认是<code>pad</code></td></tr><tr><td align="left">config</td><td align="left">Config</td><td align="left">Vega-Lite的配置参数</td></tr><tr><td align="left">unsermeta</td><td align="left">Object</td><td align="left">metadata, 不知道干啥用的</td></tr></table>
+<h3 id="单视图"><a href="#单视图" class="header-anchor">单视图</a></h3>
+<p>一个基本单视图大概包含如下属性: <fieldset class="code code-json"><legend class="code-legend code-legend-json">json</legend></p>
+<pre><code class="language-json">&#123;
+    // Properties for top-level specification
+    &quot;&#36;schema&quot;: &quot;https://vega.github.io/schema/vega-lite/v5.json&quot;,
+    &quot;background&quot;: ...,
+    &quot;padding&quot;: ...,
+    &quot;autosize&quot;: ...,
+    &quot;config&quot;: ...,
+    &quot;usermeta&quot;: ...,
+    // Properties for any specifications
+    &quot;title&quot;: ...,
+    &quot;name&quot;: ...,
+    &quot;description&quot;: ...,
+    &quot;data&quot;: ...,
+    &quot;transform&quot;: ...,
+    // Properties for any single view specifications
+    &quot;width&quot;: ...,
+    &quot;height&quot;: ...,
+    &quot;mark&quot;: ...,
+    &quot;encoding&quot;: &#123;
+        &quot;x&quot;: &#123;
+            &quot;field&quot;: ...,
+            &quot;type&quot;: ...,
+      ...
+        &#125;,
+        &quot;y&quot;: ...,
+        &quot;color&quot;: ...,
+    ...
+    &#125;
+&#125;</code></pre>
+<p><div class="code-lag">json</div></fieldset></p>
+<ul>
+<li><p>除非显式设置, Vega-Lite自动生成<code>axes,legends,scales</code>等信息;</p>
+</li>
+<li><p>支持很多数据转换操作, 后边会细讲;</p>
+</li>
+</ul>
+<p>单视图支持以下属性:</p>
+<table><tr><th align="left">属性</th><th align="left">类型</th><th align="left">描述</th></tr><tr><td align="left">mark</td><td align="left">Mark</td><td align="left"><strong>必需项</strong>. 指定图表类型, 可选<code>bar, circle, square, tick, line, area, point, rule, geoshape, text</code>, 也可以指定一个对象, 详细控制mark的属性细节。</td></tr><tr><td align="left">encoding</td><td align="left">Encoding</td><td align="left">作图元素和属性的键值对映射</td></tr><tr><td align="left">width</td><td align="left">Number/String/Object</td><td align="left">图的宽度:<br>1. 如果x轴是连续值, width应该是一个数值;<br>2. 如果x轴是离散值或没有x轴, width可以是数值, 也可以是一个<code>&#123;step:number&#125;</code>对象, 用以定义每个离散元素的宽度<br>3. 设置成<code>container</code>, 让width可以响应式变动.</td></tr><tr><td align="left">height</td><td align="left">Number/String/Object</td><td align="left">类似于width, 作用于y轴</td></tr><tr><td align="left">view</td><td align="left">ViewBackground</td><td align="left">定义view背景的对象, 默认是none&#40;透明&#41;</td></tr><tr><td align="left">projection</td><td align="left">Projection</td><td align="left">图像的投射, 如果是mark是<code>geoshape</code>, 会应用<code>shape</code>路径, 如果是其他marks, 会投射到<code>latitude</code>和<code>longitude</code></td></tr></table>
+<h3 id="背景"><a href="#背景" class="header-anchor">背景</a></h3>
+<p><code>background</code>属性设置整个图的背景色, <code>view</code>中的一堆属性设置作图区的边框和背景:</p>
+<table><tr><th align="left">属性</th><th align="left">类型</th><th align="left">描述</th></tr><tr><td align="left">style</td><td align="left"><code>String/String&#91;&#93;</code></td><td align="left">应用预设主题</td></tr><tr><td align="left">cornerRadius</td><td align="left">Number/ExprRef</td><td align="left">圆角矩形或弧线的弧度&#40;像素&#41;</td></tr><tr><td align="left">cursor</td><td align="left">String</td><td align="left">鼠标指针属性, 参考<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/cursor#Values">CSS cursor type</a></td></tr><tr><td align="left">fill</td><td align="left">Color/Null/ExprRef</td><td align="left">填充色</td></tr><tr><td align="left">fillOpacity</td><td align="left">Number/ExprRef</td><td align="left">填充透明度&#91;0,1&#93;</td></tr><tr><td align="left">opacity</td><td align="left">Number/ExprRef</td><td align="left">整体透明度&#91;0,1&#93;</td></tr><tr><td align="left">stroke</td><td align="left">Color/Null/ExprRef</td><td align="left">笔画颜色, 默认: &quot;#ddd&quot;</td></tr><tr><td align="left">strokeCap</td><td align="left">String/ExprRef</td><td align="left">画笔末端属性: <code>butt, round, square</code>, 三者差别可参考<a href="https://learn.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/graphics/skiasharp/paths/lines">这里</a></td></tr><tr><td align="left">strokeDash</td><td align="left">Number/ExprRef</td><td align="left">数组, 表示虚线</td></tr><tr><td align="left">strokeDashOffset</td><td align="left">Number/ExprRef</td><td align="left">虚线偏移量&#40;像素&#41;</td></tr><tr><td align="left">strokeJoin</td><td align="left">String/ExprRef</td><td align="left">画笔拼接方法, <code>miter, round, bevel</code>, 三种的差别可参考<a href="https://processing.org/reference/strokeJoin_.html">这里</a></td></tr><tr><td align="left">strokeMiterLimit</td><td align="left">Number/ExprRef</td><td align="left">miter方法中, 配置join的倾斜等级</td></tr><tr><td align="left">StrokeOpacity</td><td align="left">Number/ExprRef</td><td align="left">画笔透明度&#91;0,1&#93;</td></tr><tr><td align="left">strokeWidth</td><td align="left">Number/ExprRef</td><td align="left">画笔宽度,像素</td></tr></table>
+<p>示例图:</p>
+
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:60%">
+</p>
+<pre><code class="language-json">&#123;
+  &quot;background&quot;: &quot;#FFDD&quot;,
+  &quot;view&quot;: &#123;&quot;fill&quot;: &quot;#92388850&quot;, &quot;stroke&quot;:&quot;#923&quot;,&quot;strokeWidth&quot;:4&#125;,
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/cars.json&quot;&#125;,
+  &quot;mark&quot;: &quot;point&quot;,
+  &quot;encoding&quot;: &#123;
+    &quot;x&quot;: &#123;&quot;field&quot;: &quot;Horsepower&quot;, &quot;type&quot;: &quot;quantitative&quot;&#125;,
+    &quot;y&quot;: &#123;&quot;field&quot;: &quot;Miles_per_Gallon&quot;, &quot;type&quot;: &quot;quantitative&quot;&#125;
+  &#125;
+&#125;</code></pre>
+<p>
+</td>
+<td id="lov" width="40%" height=90% align="left">
+ 
+<div id="vis1"></div>
+<script>
+    var opt = {renderer: "svg", actions: true};
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "background": "#FFDD",
+    "view": {"fill": "#92388850", "stroke":"#923","strokeWidth":4},
+    "data": {"url": "/assets/data/cars.json"},
+    "mark": "point",
+    "encoding": {
+        "x": {"field": "Horsepower", "type": "quantitative"},
+        "y": {"field": "Miles_per_Gallon", "type": "quantitative"}
+    }
+    };
+    vegaEmbed('#vis1', vlSpec, opt);
+</script>
+ 
+</td>
+</tr></table>
+
+<h3 id="视图配置项"><a href="#视图配置项" class="header-anchor">视图配置项</a></h3>
+<p>也可以通过在<code>config</code>对象中指定<code>view</code>的属性, 来更改样式. <code>config</code>中<code>view</code>的配置项除了支持所有<a href="#背景">背景</a>中的属性外, 还提供如下属性:</p>
+<table><tr><th align="left">属性</th><th align="left">类型</th><th align="left">描述</th></tr><tr><td align="left">continuousWidth</td><td align="left">Number</td><td align="left">连续变量的X轴的默认宽度</td></tr><tr><td align="left">continuousHeight</td><td align="left">Number</td><td align="left">连续变量的Y轴的默认高度</td></tr><tr><td align="left">discreteWidth</td><td align="left">Number/Object</td><td align="left">离散变量的X轴的默认宽度, 可以是数字, 也可以是<code>&#123;step:number&#125;</code>对象</td></tr><tr><td align="left">discreteHeight</td><td align="left">Number/Object</td><td align="left">离散变量的Y轴的默认宽度, 可以是数字, 也可以是<code>&#123;step:number&#125;</code>对象</td></tr><tr><td align="left">step</td><td align="left">Number</td><td align="left">离散X/Y的默认step size</td></tr></table>
+<p>举个栗子:</p>
+
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:60%">
+</p>
+<pre><code class="language-json">&#123;
+    &quot;data&quot;: &#123; &quot;url&quot;: &quot;/assets/data/population.json&quot;&#125;,
+    &quot;transform&quot;: &#91;&#123;
+        &quot;filter&quot;: &quot;datum.year &#61;&#61; 2000&quot;
+    &#125;&#93;,
+    &quot;mark&quot;: &quot;bar&quot;,
+    &quot;encoding&quot;: &#123;
+        &quot;x&quot;: &#123;
+        &quot;aggregate&quot;: &quot;sum&quot;, &quot;field&quot;: &quot;people&quot;, &quot;title&quot;: &quot;population&quot;
+        &#125;
+    &#125;,
+    &quot;config&quot;: &#123;&quot;view&quot;: &#123;&quot;step&quot;: 15&#125;&#125;
+&#125;</code></pre>
+<p>
+</td>
+<td id="lov" width="40%" height=90% align="left">
+ 
+<div id="vis2"></div>
+<script>
+    var opt = {renderer: "svg", actions: true};
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "data": { "url": "/assets/data/population.json"},
+    "transform": [{
+        "filter": "datum.year == 2000"
+    }],
+    "mark": "bar",
+    "encoding": {
+        "x": {
+        "aggregate": "sum", "field": "people", "title": "population"
+        }
+    },
+    "config": {"view": {"step": 15}}
+    };
+    vegaEmbed('#vis2', vlSpec, opt);
+</script>
+ 
+</td>
+</tr></table>
+
+<h3 id="标题title"><a href="#标题title" class="header-anchor">标题<code>title</code></a></h3>
+<p><code>title</code>给图表添加一个标题, <code>tilte</code>有如下可选属性:</p>
+<table><tr><th align="left">属性</th><th align="left">类型</th><th align="left">描述</th></tr><tr><td align="left">text</td><td align="left">Text/ExprRef</td><td align="left"><strong>必需</strong>, 文本</td></tr><tr><td align="left">align</td><td align="left">String</td><td align="left">对齐, <code>left, center, right</code></td></tr><tr><td align="left">anchor</td><td align="left">Null/String</td><td align="left">标题的锚点, <code>start, middle, end</code>, 默认是<code>middle</code></td></tr><tr><td align="left">angle</td><td align="left">Number/ExprRef</td><td align="left">角度</td></tr><tr><td align="left">baseline</td><td align="left">String</td><td align="left">基准线, <code>alphabetic, top, middle, bottom, line-top, line-botton</code>, 默认是<code>alphabetic</code></td></tr><tr><td align="left">color</td><td align="left">Null/Color/ExprRef</td><td align="left">标题的文字颜色</td></tr><tr><td align="left">dx</td><td align="left">Number/ExprRef</td><td align="left">Delta按列取子集</td></tr><tr><td align="left">dy</td><td align="left">Number/ExprRef</td><td align="left">Delta按行取子集</td></tr><tr><td align="left">font</td><td align="left">String/ExprRef</td><td align="left">字体</td></tr><tr><td align="left">fontSize</td><td align="left">Number/ExprRef</td><td align="left">大小</td></tr><tr><td align="left">fontStyle</td><td align="left">String/ExprRef</td><td align="left">文本类型</td></tr><tr><td align="left">...</td><td align="left">...</td><td align="left">...</td></tr></table>
+<h3 id="宽高"><a href="#宽高" class="header-anchor">宽/高</a></h3>
+<p><code>Single View</code>和<code>layer</code>有<code>width</code>和<code>height</code>属性, 用来设置作图区域的宽高, 如果想设置图的整体大小, 可以用<code>autosize</code>属性。</p>
+<ul>
+<li><p>如果顶层的宽高没设置, <code>Single View</code>的宽高由<code>config</code>决定;</p>
+</li>
+<li><p>默认宽是200&#40;连续&#41;或20&#40;离散&#41;</p>
+</li>
+</ul>
+<p><strong>用数值固定宽高</strong>:</p>
+
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:60%">
+</p>
+<pre><code class="language-json">&#123;
+    &quot;width&quot;: 200,
+    &quot;height&quot;: 200,
+    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/cars.json&quot;&#125;,
+    &quot;mark&quot;: &quot;bar&quot;,
+    &quot;encoding&quot;:&#123;
+        &quot;x&quot;: &#123;&quot;field&quot;: &quot;Origin&quot;&#125;,
+        &quot;y&quot;: &#123;&quot;aggregate&quot;: &quot;count&quot;&#125;
+    &#125;
+&#125;</code></pre>
+<p>
+</td>
+<td id="lov" width="40%" height=90% align="left">
+ 
+<div id="vis3"></div>
+<script>
+    var opt = {renderer: "svg", actions: true};
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "width": 200,
+    "height": 200,
+    "data": {"url": "/assets/data/cars.json"},
+    "mark": "bar",
+    "encoding":{
+        "x": {"field": "Origin"},
+        "y": {"aggregate": "count"}
+    }
+    };
+    vegaEmbed('#vis3', vlSpec, opt);
+</script>
+ 
+</td>
+</tr></table>
+
+<div class="aadmon aadmon-warn"> 固定宽高的坏处就是不能自适应, 可以用<code>container</code>指示宽高由上游容器制定, 如果此时上游的容器&#40;比如一个<code>&lt;div&gt;</code>&#41;没有设置宽高, 则还是用<code>config</code>中的默认值</div>
+<p>对于多分组的离散变量, 宽高的<code>step</code>设置自动应用于最细分的每个分组: 如下例子中, step设置每个bar的宽度是10px: 
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:60%">
+</p>
+<pre><code class="language-json">&#123;
+    &quot;data&quot;: &#123;
+        &quot;values&quot;: &#91;
+        &#123;&quot;category&quot;:&quot;A&quot;, &quot;group&quot;: &quot;x&quot;, &quot;value&quot;:0.1&#125;,
+        &#123;&quot;category&quot;:&quot;A&quot;, &quot;group&quot;: &quot;y&quot;, &quot;value&quot;:0.6&#125;,
+        &#123;&quot;category&quot;:&quot;A&quot;, &quot;group&quot;: &quot;z&quot;, &quot;value&quot;:0.9&#125;,
+        &#123;&quot;category&quot;:&quot;B&quot;, &quot;group&quot;: &quot;x&quot;, &quot;value&quot;:0.7&#125;,
+        &#123;&quot;category&quot;:&quot;B&quot;, &quot;group&quot;: &quot;y&quot;, &quot;value&quot;:0.2&#125;,
+        &#123;&quot;category&quot;:&quot;B&quot;, &quot;group&quot;: &quot;z&quot;, &quot;value&quot;:1.1&#125;,
+        &#123;&quot;category&quot;:&quot;C&quot;, &quot;group&quot;: &quot;x&quot;, &quot;value&quot;:0.6&#125;,
+        &#123;&quot;category&quot;:&quot;C&quot;, &quot;group&quot;: &quot;y&quot;, &quot;value&quot;:0.1&#125;,
+        &#123;&quot;category&quot;:&quot;C&quot;, &quot;group&quot;: &quot;z&quot;, &quot;value&quot;:0.2&#125;
+        &#93;
+    &#125;,
+    &quot;width&quot;: &#123;&quot;step&quot;: 10&#125;,
+    &quot;mark&quot;: &quot;bar&quot;,
+    &quot;encoding&quot;: &#123;
+        &quot;x&quot;: &#123;&quot;field&quot;: &quot;category&quot;&#125;,
+        &quot;y&quot;: &#123;
+        &quot;field&quot;: &quot;value&quot;, &quot;type&quot;: &quot;quantitative&quot;,
+        &quot;axis&quot;: &#123;&quot;title&quot;: &quot;population&quot;, &quot;grid&quot;: false&#125;
+        &#125;,
+        &quot;xOffset&quot;: &#123;&quot;field&quot;: &quot;group&quot;&#125;,
+        &quot;color&quot;: &#123;&quot;field&quot;: &quot;group&quot;&#125;
+&#125;</code></pre>
+<p>
+</td>
+<td id="lov" width="40%" height=90% align="left">
+ 
+<div id="vis4"></div>
+<script>
+    var opt = {renderer: "svg", actions: true};
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "data": {
+        "values": [
+        {"category":"A", "group": "x", "value":0.1},
+        {"category":"A", "group": "y", "value":0.6},
+        {"category":"A", "group": "z", "value":0.9},
+        {"category":"B", "group": "x", "value":0.7},
+        {"category":"B", "group": "y", "value":0.2},
+        {"category":"B", "group": "z", "value":1.1},
+        {"category":"C", "group": "x", "value":0.6},
+        {"category":"C", "group": "y", "value":0.1},
+        {"category":"C", "group": "z", "value":0.2}
+        ]
+    },
+    "width": {"step": 10},
+    "mark": "bar",
+    "encoding": {
+        "x": {"field": "category"},
+        "y": {
+        "field": "value", "type": "quantitative",
+        "axis": {"title": "population", "grid": false}
+        },
+        "xOffset": {"field": "group"},
+        "color": {"field": "group"}
+    }
+    };
+    vegaEmbed('#vis4', vlSpec, opt);
+</script>
+ 
+</td>
+</tr></table>
+</p>
+<p>如果想对每个大分组&#40;上图x轴中<code>A, B, C</code>&#41;设置宽高, 添加<code>&quot;for&quot;: &quot;position&quot;</code>即可, 比如下图中设置三个分组的总宽为40px:</p>
+
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:60%">
+</p>
+<pre><code class="language-json">&#123;
+    &quot;data&quot;: &#123;
+        &quot;values&quot;: &#91;
+        &#123;&quot;category&quot;:&quot;A&quot;, &quot;group&quot;: &quot;x&quot;, &quot;value&quot;:0.1&#125;,
+        &#123;&quot;category&quot;:&quot;A&quot;, &quot;group&quot;: &quot;y&quot;, &quot;value&quot;:0.6&#125;,
+        &#123;&quot;category&quot;:&quot;A&quot;, &quot;group&quot;: &quot;z&quot;, &quot;value&quot;:0.9&#125;,
+        &#123;&quot;category&quot;:&quot;B&quot;, &quot;group&quot;: &quot;x&quot;, &quot;value&quot;:0.7&#125;,
+        &#123;&quot;category&quot;:&quot;B&quot;, &quot;group&quot;: &quot;y&quot;, &quot;value&quot;:0.2&#125;,
+        &#123;&quot;category&quot;:&quot;B&quot;, &quot;group&quot;: &quot;z&quot;, &quot;value&quot;:1.1&#125;,
+        &#123;&quot;category&quot;:&quot;C&quot;, &quot;group&quot;: &quot;x&quot;, &quot;value&quot;:0.6&#125;,
+        &#123;&quot;category&quot;:&quot;C&quot;, &quot;group&quot;: &quot;y&quot;, &quot;value&quot;:0.1&#125;,
+        &#123;&quot;category&quot;:&quot;C&quot;, &quot;group&quot;: &quot;z&quot;, &quot;value&quot;:0.2&#125;
+        &#93;
+    &#125;,
+    &quot;width&quot;: &#123;&quot;step&quot;: 40, &quot;for&quot;:&quot;position&quot;&#125;,
+    &quot;mark&quot;: &quot;bar&quot;,
+    &quot;encoding&quot;: &#123;
+        &quot;x&quot;: &#123;&quot;field&quot;: &quot;category&quot;&#125;,
+        &quot;y&quot;: &#123;
+        &quot;field&quot;: &quot;value&quot;, &quot;type&quot;: &quot;quantitative&quot;,
+        &quot;axis&quot;: &#123;&quot;title&quot;: &quot;population&quot;, &quot;grid&quot;: false&#125;
+        &#125;,
+        &quot;xOffset&quot;: &#123;&quot;field&quot;: &quot;group&quot;&#125;,
+        &quot;color&quot;: &#123;&quot;field&quot;: &quot;group&quot;&#125;
+&#125;</code></pre>
+<p>
+</td>
+<td id="lov" width="40%" height=90% align="left">
+ 
+<div id="vis5"></div>
+<script>
+    var opt = {renderer: "svg", actions: true};
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "data": {
+        "values": [
+        {"category":"A", "group": "x", "value":0.1},
+        {"category":"A", "group": "y", "value":0.6},
+        {"category":"A", "group": "z", "value":0.9},
+        {"category":"B", "group": "x", "value":0.7},
+        {"category":"B", "group": "y", "value":0.2},
+        {"category":"B", "group": "z", "value":1.1},
+        {"category":"C", "group": "x", "value":0.6},
+        {"category":"C", "group": "y", "value":0.1},
+        {"category":"C", "group": "z", "value":0.2}
+        ]
+    },
+    "width": {"step": 40, "for":"position"},
+    "mark": "bar",
+    "encoding": {
+        "x": {"field": "category"},
+        "y": {
+        "field": "value", "type": "quantitative",
+        "axis": {"title": "population", "grid": false}
+        },
+        "xOffset": {"field": "group"},
+        "color": {"field": "group"}
+    }
+    };
+    vegaEmbed('#vis5', vlSpec, opt);
+</script>
+ 
+</td>
+</tr></table>
+
+<h4 id="autosize自适应宽高"><a href="#autosize自适应宽高" class="header-anchor"><code>autosize</code>自适应宽高</a></h4>
+<p><code>autosize</code>支持如下属性:</p>
+<table><tr><th align="left">属性</th><th align="left">类型</th><th align="left">描述</th></tr><tr><td align="left">type</td><td align="left">String</td><td align="left">可选<code>pad, fit, fit-x, fit-y, none</code></td></tr><tr><td align="left">resize</td><td align="left">Boolean</td><td align="left">是否每次更新图形后重新计算autosize, 默认<code>false</code></td></tr><tr><td align="left">contains</td><td align="left">String</td><td align="left">如何计算size,可选<code>content, padding</code>.<br><code>content</code>&#40;默认&#41;&#61;&gt;先计算宽高再加padding信息;<br><code>padding</code> &#61;&gt; 把padding信息也加到宽高设置中</td></tr></table>
+<p>autosize的type参数介绍: </p>
+<ul>
+<li><p><code>none</code>: 不自动设置大小</p>
+</li>
+<li><p><code>pad</code>: <strong>默认值</strong>, 自动设置大小使得所有作图区域可以全部展示, 所以最终成图很可能会超过设置的宽高一些</p>
+</li>
+<li><p><code>fit</code>: 强制要求整个作图区域缩放适配到设置的宽高值, 如果图之外的附属信息, 比如刻度, 坐标, 图注等占幅特别大的话, 设置这个可能会导致真正作图区域变得很小。</p>
+</li>
+<li><p><code>fit-x</code>和<code>fit-y</code>: 对单个维度应用<code>fit</code></p>
+</li>
+</ul>
+
+<fieldset class="admon admon-note">
+<legend class="admon-legend admon-legend-note"> 📘 `fit`的局限</legend>
+</p>
+<ul>
+<li><p><code>fit</code>只适用于<code>Single View</code>和<code>layout</code></p>
+</li>
+<li><p>离散变量的<code>step</code>比<code>fit</code>的优先级高</p>
+</li>
+</ul>
+<p>
+</fieldset>
+
+<p>示例:</p>
+
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:60%">
+</p>
+<pre><code class="language-json">&#123;
+  &quot;width&quot;: 300,
+  &quot;autosize&quot;: &#123;
+    &quot;type&quot;: &quot;fit&quot;,
+    &quot;contains&quot;: &quot;padding&quot;
+  &#125;,
+  &quot;data&quot;: &#123;
+    &quot;values&quot;: &#91;
+      &#123;&quot;a&quot;: &quot;A&quot;, &quot;b&quot;: 28&#125;, &#123;&quot;a&quot;: &quot;B&quot;, &quot;b&quot;: 55&#125;, &#123;&quot;a&quot;: &quot;C&quot;, &quot;b&quot;: 43&#125;,
+      &#123;&quot;a&quot;: &quot;D&quot;, &quot;b&quot;: 91&#125;, &#123;&quot;a&quot;: &quot;E&quot;, &quot;b&quot;: 81&#125;, &#123;&quot;a&quot;: &quot;F&quot;, &quot;b&quot;: 53&#125;,
+      &#123;&quot;a&quot;: &quot;G&quot;, &quot;b&quot;: 19&#125;, &#123;&quot;a&quot;: &quot;H&quot;, &quot;b&quot;: 87&#125;, &#123;&quot;a&quot;: &quot;I&quot;, &quot;b&quot;: 52&#125;
+    &#93;
+  &#125;,
+  &quot;mark&quot;: &quot;bar&quot;,
+  &quot;encoding&quot;: &#123;
+    &quot;x&quot;: &#123;&quot;field&quot;: &quot;a&quot;, &quot;type&quot;: &quot;ordinal&quot;&#125;,
+    &quot;y&quot;: &#123;&quot;field&quot;: &quot;b&quot;, &quot;type&quot;: &quot;quantitative&quot;&#125;
+  &#125;
+&#125;</code></pre>
+<p>
+</td>
+<td id="lov" width="40%" height=90% align="left">
+ 
+<div id="vis6"></div>
+<script>
+    var opt = {renderer: "svg", actions: true};
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "width": 300,
+    "autosize": {
+        "type": "fit",
+        "contains": "padding"
+    },
+    "data": {
+        "values": [
+        {"a": "A", "b": 28}, {"a": "B", "b": 55}, {"a": "C", "b": 43},
+        {"a": "D", "b": 91}, {"a": "E", "b": 81}, {"a": "F", "b": 53},
+        {"a": "G", "b": 19}, {"a": "H", "b": 87}, {"a": "I", "b": 52}
+        ]
+    },
+    "mark": "bar",
+    "encoding": {
+        "x": {"field": "a", "type": "ordinal"},
+        "y": {"field": "b", "type": "quantitative"}
+    }
+    };
+    vegaEmbed('#vis6', vlSpec, opt);
+</script>
+ 
+</td>
+</tr></table>
+
+<h4 id="多图中的宽高"><a href="#多图中的宽高" class="header-anchor">多图中的宽高</a></h4>
+<p>生成分面多图时, 可以设置每个子图的宽高, 从而设置多图宽高: </p>
+<pre><code class="language-json">&#123;
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;data/movies.json&quot;&#125;,
+  &quot;facet&quot;: &#123;&quot;column&quot;: &#123;&quot;field&quot;: &quot;MPAA Rating&quot;&#125;&#125;,
+  &quot;spec&quot;: &#123;
+    &quot;width&quot;: 75,
+    &quot;height&quot;: 75,
+    &quot;mark&quot;: &quot;point&quot;,
+    &quot;encoding&quot;: &#123;
+      &quot;x&quot;: &#123;&quot;field&quot;: &quot;Worldwide Gross&quot;, &quot;type&quot;: &quot;quantitative&quot;&#125;,
+      &quot;y&quot;: &#123;&quot;field&quot;: &quot;US DVD Sales&quot;, &quot;type&quot;: &quot;quantitative&quot;&#125;
+    &#125;
+  &#125;
+&#125;</code></pre>
+
+<div id="vis7"></div>
+<script>
+    var opt = {renderer: "svg", actions: true};
+    var vlSpec = {
+        $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+        "data": {"url": "/assets/data/movies.json"},
+    "facet": {"column": {"field": "MPAA Rating"}},
+    "spec": {
+        "width": 75,
+        "height": 75,
+        "mark": "point",
+        "encoding": {
+        "x": {"field": "Worldwide Gross", "type": "quantitative"},
+        "y": {"field": "US DVD Sales", "type": "quantitative"}
+        }
+    }
+    };
+    vegaEmbed('#vis7', vlSpec, opt);
+</script>
+
+<p><br> 用<code>column</code>和<code>row</code>生成多图, 也是一样的逻辑。以下代码会产生跟上图一样的图:</p>
+<pre><code class="language-json">&#123;
+  &quot;width&quot;: 75,
+  &quot;height&quot;: 75,
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;data/movies.json&quot;&#125;,
+  &quot;mark&quot;: &quot;point&quot;,
+  &quot;encoding&quot;: &#123;
+    &quot;column&quot;: &#123;&quot;field&quot;: &quot;MPAA Rating&quot;&#125;, // &lt;-- 用column分面
+    &quot;x&quot;: &#123;&quot;field&quot;: &quot;Worldwide Gross&quot;, &quot;type&quot;: &quot;quantitative&quot;&#125;,
+    &quot;y&quot;: &#123;&quot;field&quot;: &quot;US DVD Sales&quot;, &quot;type&quot;: &quot;quantitative&quot;&#125;
+  &#125;
+&#125;</code></pre>
+
+
+</div>
+<!-- article style -->
+
+
+ <!-- add comments to page -->
+<hr>
+<script src="https://utteranc.es/client.js"
+    repo="songtaogui/blog_comments"
+    issue-term="pathname"
+    theme="github-light"
+    crossorigin="anonymous"
+    async>
+</script>
+
+<hr> 
+
+<div class="container">
+    
+    <footer class="site-footer">
+        <p class="powered-by">
+          <script type="text/javascript" src="//rf.revolvermaps.com/0/0/4.js?i=5jnkqismgmy&amp;m=5&amp;h=128&amp;c=baff00&amp;r=0" async="async"></script><br>
+            Total visits: <span id="busuanzi_value_site_pv"></span>.<br>
+            Built with <a href="https://franklinjl.org" target="_blank" rel="noopener">Franklin.jl</a> and <a
+                href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
+            Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+            Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
+            <strong>&copy; Songtao Gui</strong>. Last modified: August 16, 2023.
+          </p>
+    </footer>
+    
+</div>
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+
+
+
+</div>
+
+<!--article container -->
+</article>
+
+
+<!-- CONTENT ENDS HERE -->
+
+ <!-- seperate highlight.js so that I can control it with 'hascode=true' in the md file -->
+<script src="/libs/highlight/highlight.min.js"></script>
+<script>hljs.initHighlightingOnLoad();hljs.configure({tabReplace: '    '});</script>
+ 
+
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js
+    integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js
+    integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js
+    integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin=anonymous></script>
+<script src="/libs/academic/academic.min.js"></script>
+<script src="/libs/pure/ui.js"></script>
+
+</body>
+
+ <!-- add back to top button to the end of the page -->
+<a class="js-back-to-top back-to-top-button" href="#">
+    <img src="/assets/img/up.svg" style="width: 100px;">
+</a>
+<!-- <button class="js-back-to-top back-to-top-button" title="BackToTop">︽</button> -->
+<script src="https://cdn.staticfile.org/jquery/2.2.4/jquery.min.js"></script>
+<script>
+    $(function () {
+        var $win = $(window);
+        var $backToTop = $('.js-back-to-top');
+        // show the button when the user scrolls past 100 pixels
+        $win.scroll(function () {
+            if ($win.scrollTop() > 100) {
+                $backToTop.show();
+            } else {
+                $backToTop.hide();
+            }
+        });
+        // when the user clicks on the button, scroll to the top of the document
+        $backToTop.click(function () {
+            $('html, body').animate({
+                scrollTop: 0
+            }, 200);
+        });
+    });
+</script>
+<style>
+    /* back to top button */
+    .back-to-top-button {
+        display: none;
+        position: fixed;
+        width: 50px;
+        bottom: 3%;
+        right: 3%;
+        z-index: 99;
+        font-size: 15px;
+        border: 0px solid #696969;
+        background-color: #fff;
+        color: #222222;
+        outline: none;
+        cursor: pointer;
+        padding: 7px;
+        border-radius: 40px;
+    }
+
+    .back-to-top-button:hover {
+        background-color: #c0dbf5;
+        color: #fff;
+    }
+</style> 
+
+
+</html>
+
+
+

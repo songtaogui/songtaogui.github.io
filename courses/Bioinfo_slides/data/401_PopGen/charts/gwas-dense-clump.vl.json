@@ -1,0 +1,143 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 850,
+  "height": 385,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 18,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "cutoff",
+      "value": 0.3,
+      "bind": {
+        "input": "select",
+        "options": [
+          0.1,
+          0.3,
+          0.6,
+          0.8
+        ],
+        "name": "r²："
+      }
+    },
+    {
+      "name": "windowKb",
+      "value": 60,
+      "bind": {
+        "input": "select",
+        "options": [
+          20,
+          60,
+          150,
+          300
+        ],
+        "name": "半径kb："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-dense-clump.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.cutoff===cutoff && datum.window===windowKb"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 65
+      },
+      "encoding": {
+        "x": {
+          "field": "kb",
+          "type": "quantitative",
+          "title": "基因组位置 / kb"
+        },
+        "y": {
+          "field": "score",
+          "type": "quantitative",
+          "title": "−log₁₀p",
+          "scale": {
+            "domain": [
+              0,
+              12
+            ]
+          }
+        },
+        "color": {
+          "field": "clump",
+          "type": "nominal",
+          "legend": null
+        },
+        "shape": {
+          "field": "role",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "variant"
+          },
+          {
+            "field": "clump"
+          },
+          {
+            "field": "role"
+          },
+          {
+            "field": "score"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "nclumps",
+              "as": "count"
+            }
+          ]
+        },
+        {
+          "calculate": "'独立索引位点数：'+datum.count",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 22
+      },
+      "encoding": {
+        "x": {
+          "value": 10
+        },
+        "y": {
+          "value": 12
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

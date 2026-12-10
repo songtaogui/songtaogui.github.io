@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" role="img" aria-labelledby="title description">
+  <title id="title">BSR-seq：混池转录组测序与遗传定位</title>
+  <desc id="description">同一分离群体中选择两个极端表型，控制组织和取样时期，分别混合RNA测序。转录区变异的两池等位基因比例用于定位，同时保留表达分析作为候选基因线索，最终用DNA标记和重组后代验证。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526d82"/></marker></defs>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#263e50" text-anchor="middle">
+    <text x="500" y="32" font-size="28">分离群体 → 表型分池 → RNA-seq</text>
+    <rect x="25" y="70" width="235" height="175" rx="14" fill="#edf3f7" stroke="#adc4d4"/>
+    <text x="142" y="105" font-size="23">极端表型材料</text>
+    <g fill="#bb4840"><circle cx="70" cy="145" r="14"/><circle cx="120" cy="145" r="14"/><circle cx="170" cy="145" r="14"/><circle cx="220" cy="145" r="14"/></g>
+    <g fill="#4393c3"><circle cx="70" cy="190" r="14"/><circle cx="120" cy="190" r="14"/><circle cx="170" cy="190" r="14"/><circle cx="220" cy="190" r="14"/></g>
+    <text x="142" y="228" font-size="19">同一组织 · 同一发育时期</text>
+    <path d="M270 156H318" stroke="#526d82" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="330" y="70" width="275" height="175" rx="14" fill="#f4f6f8" stroke="#adc4d4"/>
+    <text x="467" y="105" font-size="23">等量RNA混池与测序</text>
+    <path d="M360 142H415M428 142H480M490 142H545M383 157H445M458 157H520M530 157H575" stroke="#bb4840" stroke-width="8"/>
+    <path d="M360 192H415M428 192H480M490 192H545M383 207H445M458 207H520M530 207H575" stroke="#4393c3" stroke-width="8"/>
+    <path d="M617 156H665" stroke="#526d82" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="680" y="70" width="295" height="175" rx="14" fill="#edf3f7" stroke="#adc4d4"/>
+    <text x="827" y="108" font-size="23">比对与转录区SNP检出</text>
+    <text x="827" y="154" font-size="21">剪接比对 · 唯一比对 · 覆盖过滤</text>
+    <text x="827" y="201" font-size="21">两个混池的等位基因计数</text>
+    <path d="M825 253V276H290V300M825 276V300" fill="none" stroke="#526d82" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="25" y="312" width="570" height="150" rx="14" fill="#edf5f0" stroke="#9bbbaf"/>
+    <text x="310" y="346" font-size="24">变异定位：两池等位基因频率差</text>
+    <path d="M65 427H555" stroke="#a5b7ae" stroke-width="2"/>
+    <path d="M65 423L100 416L135 422L170 416L205 419L240 398L275 365L310 372L345 391L380 413L415 421L450 415L485 422L525 419L555 424" fill="none" stroke="#378568" stroke-width="4"/>
+    <rect x="265" y="355" width="85" height="78" fill="#378568" opacity=".10"/>
+    <rect x="625" y="312" width="350" height="150" rx="14" fill="#faf3e6" stroke="#d4c29a"/>
+    <text x="800" y="348" font-size="24">表达信息：候选基因线索</text>
+    <text x="800" y="388" font-size="20">差异表达 · 功能注释</text>
+    <text x="800" y="427" font-size="20">检查等位特异表达与表达量偏倚</text>
+    <text x="500" y="513" font-size="25" fill="#bb4840">候选区间 → DNA标记验证 → 重组后代与功能验证</text>
+  </g>
+</svg>

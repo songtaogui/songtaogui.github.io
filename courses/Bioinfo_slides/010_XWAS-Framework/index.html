@@ -1,0 +1,369 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Songtao Gui">
+
+    
+
+    
+    
+    <meta name="keywords" content="Undef">
+    <title>Undef</title>
+    
+
+    <link rel="icon" href="/assets/favicon.svg">
+
+    <!-- Dark mode -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+    <script>
+        function addDarkmodeWidget()
+        {
+            const options = {
+                top: 'unset',
+                bottom: 'unset', /* default: '32px' */
+                right: 'unset', /* default: '32px' */
+                left: '50px', /* default: 'unset' */
+                time: '.0s', /* default: '0.3s' */
+                mixColor: '#fff', /* default: '#fff' */
+                backgroundColor: '#fff', /* default: '#fff' */
+                buttonColorDark: '#100f2c', /* default: '#100f2c' */
+                buttonColorLight: '#fff', /* default: '#fff' */
+                saveInCookies: true, /* default: true, */
+                label: '🌓', /* default: '' */
+                autoMatchOsTheme: true /* default: true */
+            };
+            new Darkmode(options).showWidget();
+        };
+        window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
+    </script> -->
+    
+<link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
+    crossorigin=anonymous>
+<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.5.1/leaflet.css" crossorigin=anonymous>
+<link rel="stylesheet" href="/libs/fonts/site-fonts.css">
+<!-- locally served -->
+<link rel="stylesheet" href="/css/pure.css">
+<link rel=stylesheet href="/libs/academic/academic.min.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/extra.css">
+<link rel=stylesheet href="/css/codeset.css">
+<link rel=stylesheet href="/css/admonition.css">
+<link rel=stylesheet href="/css/cv.css">
+<link rel=stylesheet href="/css/search-box.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+<link rel=stylesheet href="/css/vega.css">
+
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<!-- nutshell + highlight + katex + plotly -->
+
+
+
+
+
+
+ 
+<!-- end for isnotdef revealslide -->
+
+
+<!-- end for isdef revealslide -->
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"
+        integrity="sha256-Md1qLToewPeKjfAHU1zyPwOutccPAm5tahnaw7Osw0A=" crossorigin=anonymous async></script>
+</head>
+
+<body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
+    <!-- Swiftype -->
+    <script type="text/javascript">
+        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
+        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
+        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
+        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
+        
+        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
+    </script>
+    
+     <!-- control the navbar of my blog -->
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
+    <div class=container>
+        <!-- Main name -->
+        <div class="d-none d-lg-inline-flex">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Button for narrow mode -->
+        <button type=button class=navbar-toggler data-toggle=collapse data-target=#navbar-content aria-controls=navbar
+            aria-expanded=false aria-label="Toggle navigation">
+            <span><i class="fas fa-bars"></i></span>
+        </button>
+        <!-- Main name for mobile mode -->
+        <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+            <a class=navbar-brand href="/"><span class="cv-contact">
+                <img class="cv-img" src="/assets/personal/namesign.svg">
+            </span></a>
+        </div>
+        <!-- Menu items -->
+        <div class="navbar-collapse main-menu-item collapse justify-content-start" id=navbar-content>
+            <ul class="navbar-nav d-md-inline-flex">
+                <li class=nav-item><a class=nav-link href="/posts/"><span>Posts</span></a></li>
+                <li class=nav-item><a class=nav-link href="/courses/"><span>Courses</span></a></li>
+                <li class=nav-item><a class=nav-link href="/notebooks/"><span>Notebooks</span></a></li>
+                <li class=nav-item><a class=nav-link href="/cv/"><span>CurriculumVitae</span></a></li>
+                <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
+            </ul>
+        </div>
+        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div> -->
+        <!-- 基于bing site搜索: -->
+        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
+            <form action="https://bing.com/search" id="searchForm">
+                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
+                <div class="search"></div>
+            </form>
+            <script>
+                var searchForm = document.getElementById('searchForm');
+                searchForm.onsubmit = function () {
+                    var url = this.action;
+                    var q = this.children['q'].value;
+                    var q = 'site:songtaogui.github.io+' + q
+                    // var site = this.children['site'].value;
+                    var url = url + '?q=' + q;
+                    window.open(url,'__blank');
+                    return false;
+                };
+            </script>
+        </div>
+        <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
+        <div class="nav-icon">
+            <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
+                src="/assets/img/giant.svg"></span></a>
+            <a class=nav-linksmall href="/achievements/" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/achievement.svg"></span></a>
+            <a class=nav-linksmall href="/feed.xml" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/rss.svg"></span></a>
+            <a class=nav-linksmall href="/musics" target="_blank"><span><img class="nav-img"
+                        src="/assets/img/music.svg"></span></a>
+        </div>
+
+    </div>
+</nav> 
+
+    <span class="js-widget-page d-none"></span>
+
+    
+    <article class=article>
+        <div class="article-container pt-3">
+             <h1>Undef</h1> 
+        </div>
+        
+        <div class="article-container">
+            <!-- 关闭article-style, 不然跟nutshell不兼容 -->
+            <!-- <div class="gst-style"> -->
+            <div class="layout-main">
+                <!-- <div class="article-style"> -->
+                
+                
+                
+<div class="franklin-content"><h1 id="010_xwas_与扩展关联分析"><a href="#010_xwas_与扩展关联分析" class="header-anchor">010 XWAS 与扩展关联分析</a></h1>
+<h2 id="课程目标"><a href="#课程目标" class="header-anchor">课程目标</a></h2>
+<p>理解关联分析的统计识别逻辑，能解释 QQ/曼哈顿图和效应量，区分 GWAS、TWAS、MR、set analysis、共定位与 fine-mapping 的问题边界。</p>
+<h2 id="课程框架"><a href="#课程框架" class="header-anchor">课程框架</a></h2>
+<ol>
+<li><p>GWAS 问题：基因型—表型关联、因果与相关、单位点检验、多重检验、效应量/置信区间/功效。</p>
+</li>
+<li><p>混杂来源：群体结构、亲缘关系、环境、批次、表型重复；PCA、kinship、协变量和 K&#43;Q 模型。</p>
+</li>
+<li><p>统计模型：GLM、MLM、CMLM、FarmCPU、BLINK、Fast-GWA、IHT；假设、计算规模、近端污染、稀有变异和适用场景比较。</p>
+</li>
+<li><p>结果解读：曼哈顿图、QQ 图、λGC、LD block、lead SNP、窗口与基因；“显著”不等于因果，“峰”不等于单基因。</p>
+</li>
+<li><p>质量控制：样本/标记缺失、MAF、杂合度、亲缘异常、表型离群、重复测量、协变量与多环境 BLUP。</p>
+</li>
+<li><p>post-GWAS：LD clumping、候选基因、功能注释、表达/染色质证据、单倍型、编辑或互补验证。</p>
+</li>
+<li><p>TWAS：表达预测权重、训练集、共定位与组织特异性；作物中组织、发育阶段和环境依赖。</p>
+</li>
+<li><p>MR：工具变量、相关性/独立性/排除限制、水平多效性、双向 MR；植物中慎用表型代理与弱工具。</p>
+</li>
+<li><p>Set analysis、共定位与 fine-mapping：基因集聚合、多个性状共享信号、credible set、先验与 LD 参考。</p>
+</li>
+<li><p>新方向：pangenome GWAS、结构变异、图基因组、multi-omics、深度学习与可解释性；跨环境和育种决策。</p>
+</li>
+</ol>
+<h2 id="实践"><a href="#实践" class="header-anchor">实践</a></h2>
+<p>用模拟水稻性状数据跑 GLM/MLM/FarmCPU 或 Fast-GWA，比较校正前后 QQ 图和候选峰；对一个峰完成 LD、候选基因和验证设计。</p>
+<h2 id="课时分配与数学主线"><a href="#课时分配与数学主线" class="header-anchor">课时分配与数学主线</a></h2>
+<p>建议 <strong>8 学时 / 75–90 页</strong>：统计原理 90 分钟，方法选择 90 分钟，结果解释/QC 60 分钟，扩展分析 75 分钟，作物案例 45 分钟。TWAS/MR/共定位作为研究生扩展，不能挤占基本模型与设计。</p>
+<h3 id="k_q_模型需逐项解释"><a href="#k_q_模型需逐项解释" class="header-anchor">K &#43; Q 模型需逐项解释</a></h3>
+<p><code>y &#61; Xβ &#43; g_j b_j &#43; u &#43; ε</code>，其中 X 包含截距、环境和 Q/PC 等协变量；<code>u ~ N&#40;0, K σg²&#41;</code>，<code>ε ~ N&#40;0, I σe²&#41;</code>。Q 校正较大尺度祖源结构，K 校正连续亲缘相关，不能笼统当“两个独立固定协变量”。展示 GLS/方差组分的直觉，再介绍 REML、score/Wald/LRT，避免只画黑箱软件图。</p>
+<p>统计功效取决于样本量、等位频率、效应、表型可靠性、LD 与显著性阈值。研究生补 proximal contamination 和 LOCO；PC 数量不得靠“把 QQ 图调直”任意选择。</p>
+<h3 id="方法对照表制作时逐项举例"><a href="#方法对照表制作时逐项举例" class="header-anchor">方法对照表（制作时逐项举例）</a></h3>
+<table><tr><th align="right">方法</th><th align="right">基本策略</th><th align="right">优点</th><th align="right">作物应用中的条件与局限</th></tr><tr><td align="right">GLM</td><td align="right">每位点固定效应 &#43; covariates</td><td align="right">快、易解释</td><td align="right">Q 不一定消除家系亲缘，结构混杂明显时假阳性风险</td></tr><tr><td align="right">MLM</td><td align="right">单位点 &#43; polygenic random effect</td><td align="right">处理 K 与相关性</td><td align="right">计算/方差估计与近端污染；大效应结构可能需拓展</td></tr><tr><td align="right">FarmCPU</td><td align="right">固定效应与随机效应迭代、pseudo-QTN</td><td align="right">分离背景与待检位点，提高部分场景功效</td><td align="right">选择过程与实现参数会影响稳定性，需模拟/验证</td></tr><tr><td align="right">BLINK</td><td align="right">固定效应迭代、LD 筛选与 BIC</td><td align="right">避免均匀 QTN 分布等限制、计算快</td><td align="right">并非任意结构/性状都优于 MLM；取决于架构与 LD</td></tr><tr><td align="right">fastGWA</td><td align="right">稀疏 GRM 的高效混合模型</td><td align="right">适合大规模样本与可稀疏亲缘</td><td align="right">原方法面向大规模人群；高度相关作物材料中稀疏假设需验证</td></tr><tr><td align="right">IHT</td><td align="right">迭代梯度更新 &#43; 保留 k 个非零系数</td><td align="right">联合稀疏变量选择，可利用基因结构</td><td align="right">需调 k、标准化和 CV；不自动输出与单位点 GWAS 同义的校准 p 值</td></tr></table>
+<h3 id="结果解释与多重检验"><a href="#结果解释与多重检验" class="header-anchor">结果解释与多重检验</a></h3>
+<ul>
+<li><p>曼哈顿图需注明组装版本、染色体与阈值；QQ 偏离可来自混杂，也可来自真实多基因信号/模型不匹配。</p>
+</li>
+<li><p>Bonferroni 基于检验数，LD 有效检验数与置换须说明估计方法；不能换阈值只为“获得峰”。</p>
+</li>
+<li><p>LD 标记、精细定位候选集、功能验证因果变异是不同层级。效应估计警惕 winner’s curse。</p>
+</li>
+<li><p>多地点多年表型先考虑环境/区组/G×E；两阶段 BLUP 作表型时讨论收缩、不均衡和不确定性传递。</p>
+</li>
+</ul>
+<h3 id="xwas_扩展必须分清的问题"><a href="#xwas_扩展必须分清的问题" class="header-anchor">XWAS 扩展必须分清的问题</a></h3>
+<table><tr><th align="right">分析</th><th align="right">输入 → 输出</th><th align="right">不足以证明什么</th></tr><tr><td align="right">TWAS</td><td align="right">预测/测得表达 &#43; 性状 → 基因层关联</td><td align="right">表达是因果中介；LD 与共调控可混淆</td></tr><tr><td align="right">Set analysis</td><td align="right">SNP/基因集合 → 聚合统计</td><td align="right">集合内每个基因均有作用；需控制长度/LD/选择偏差</td></tr><tr><td align="right">共定位</td><td align="right">同一区域两性状 summary &#43; LD/先验 → 共享信号支持</td><td align="right">直接的因果方向；多因果变异模型要匹配</td></tr><tr><td align="right">Fine-mapping</td><td align="right">关联统计 &#43; 匹配 LD → PIP / credible set</td><td align="right">某变异已实验确证；不匹配 LD 或错误先验会误导</td></tr><tr><td align="right">MR</td><td align="right">工具 SNP 的暴露/结局效应 → 假设下的因果估计</td><td align="right">工具假设天然成立；群体结构和水平多效性尤其需检查</td></tr></table>
+<h3 id="实践及参考计划"><a href="#实践及参考计划" class="header-anchor">实践及参考计划</a></h3>
+<p>制作同一表型的“无结构/有结构/亲缘相关”三套模拟数据，比较 GLM 与 MLM 的类型 I 错误和检出率；真实案例再选稻抽穗期或玉米开花期，不承诺特定显著峰。 方法参考：FarmCPU doi:10.1371/journal.pgen.1005767；BLINK doi:10.1093/gigascience/giy154；fastGWA doi:10.1038/s41588-019-0530-8。IHT 正式制作前确定课程采用的具体实现与论文，不把算法家族和单一软件混同。 验收：设计矩阵/协变量依据、QC、模型参数、QQ/Manhattan、LD 图、效应与区间、候选验证；评分中特别扣除“关联即因果”和数据泄漏。</p>
+
+
+</div>
+<!-- article style -->
+
+
+ <!-- add comments to page -->
+<hr>
+<script src="https://utteranc.es/client.js"
+    repo="songtaogui/blog_comments"
+    issue-term="pathname"
+    theme="github-light"
+    crossorigin="anonymous"
+    async>
+</script>
+
+<hr> 
+
+<div class="container">
+    
+    <footer class="site-footer">
+        <p class="powered-by">
+          <script type="text/javascript" src="//rf.revolvermaps.com/0/0/4.js?i=5jnkqismgmy&amp;m=5&amp;h=128&amp;c=baff00&amp;r=0" async="async"></script><br>
+            Total visits: <span id="busuanzi_value_site_pv"></span>.<br>
+            Built with <a href="https://franklinjl.org" target="_blank" rel="noopener">Franklin.jl</a> and <a
+                href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
+            Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+            Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
+            <strong>&copy; Songtao Gui</strong>. Last modified: December 04, 2026.
+          </p>
+    </footer>
+    
+</div>
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+
+
+
+</div>
+
+<!--article container -->
+</article>
+
+
+<!-- CONTENT ENDS HERE -->
+
+
+
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js
+    integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js
+    integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin=anonymous></script>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js
+    integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin=anonymous></script>
+<script src="/libs/academic/academic.min.js"></script>
+<script src="/libs/pure/ui.js"></script>
+
+</body>
+
+ <!-- add back to top button to the end of the page -->
+<a class="js-back-to-top back-to-top-button" href="#">
+    <img src="/assets/img/up.svg" style="width: 100px;">
+</a>
+<!-- <button class="js-back-to-top back-to-top-button" title="BackToTop">︽</button> -->
+<script src="https://cdn.staticfile.org/jquery/2.2.4/jquery.min.js"></script>
+<script>
+    $(function () {
+        var $win = $(window);
+        var $backToTop = $('.js-back-to-top');
+        // show the button when the user scrolls past 100 pixels
+        $win.scroll(function () {
+            if ($win.scrollTop() > 100) {
+                $backToTop.show();
+            } else {
+                $backToTop.hide();
+            }
+        });
+        // when the user clicks on the button, scroll to the top of the document
+        $backToTop.click(function () {
+            $('html, body').animate({
+                scrollTop: 0
+            }, 200);
+        });
+    });
+</script>
+<style>
+    /* back to top button */
+    .back-to-top-button {
+        display: none;
+        position: fixed;
+        width: 50px;
+        bottom: 3%;
+        right: 3%;
+        z-index: 99;
+        font-size: 15px;
+        border: 0px solid #696969;
+        background-color: #fff;
+        color: #222222;
+        outline: none;
+        cursor: pointer;
+        padding: 7px;
+        border-radius: 40px;
+    }
+
+    .back-to-top-button:hover {
+        background-color: #c0dbf5;
+        color: #fff;
+    }
+</style> 
+
+
+</html>
+
+
+

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 735,
+  "height": 400,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 19,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 16,
+      "titleFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "depth",
+      "value": 20,
+      "bind": {
+        "input": "range",
+        "min": 4,
+        "max": 80,
+        "step": 1,
+        "name": "深度 n："
+      }
+    },
+    {
+      "name": "fraction",
+      "value": 0.5,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "name": "ALT 目标比例："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/legacy-likelihood.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "round(depth*fraction)",
+      "as": "ALT"
+    },
+    {
+      "calculate": "datum.ALT*log(datum.prob)+(depth-datum.ALT)*log(1-datum.prob)",
+      "as": "logL"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "logL",
+          "as": "maxL"
+        }
+      ]
+    },
+    {
+      "calculate": "exp(datum.logL-datum.maxL)",
+      "as": "relative"
+    }
+  ],
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "field": "GT",
+      "type": "nominal",
+      "title": "候选基因型"
+    },
+    "y": {
+      "field": "relative",
+      "type": "quantitative",
+      "title": "相对似然（最大者=1）",
+      "scale": {
+        "domain": [
+          0,
+          1
+        ]
+      }
+    },
+    "color": {
+      "field": "GT",
+      "type": "nominal",
+      "title": "基因型"
+    },
+    "tooltip": [
+      {
+        "field": "GT"
+      },
+      {
+        "field": "ALT"
+      },
+      {
+        "field": "relative",
+        "format": ".4f"
+      }
+    ]
+  }
+}

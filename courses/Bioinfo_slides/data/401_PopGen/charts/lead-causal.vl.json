@@ -1,0 +1,133 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 740,
+  "height": 385,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 16,
+      "titleFontSize": 18
+    },
+    "legend": {
+      "labelFontSize": 15,
+      "orient": "bottom"
+    }
+  },
+  "params": [
+    {
+      "name": "scenario",
+      "value": "完整分型",
+      "bind": {
+        "input": "select",
+        "options": [
+          "完整分型",
+          "因果位点分型误差",
+          "标签位点差异性分型误差",
+          "因果SV未分型"
+        ],
+        "name": "分型情况："
+      }
+    },
+    {
+      "name": "sampleSeed",
+      "value": 12,
+      "bind": {
+        "input": "select",
+        "options": [
+          12,
+          28,
+          71
+        ],
+        "name": "独立抽样："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/lead-causal.data.json"
+  },
+  "transform": [
+    {
+      "filter": "datum.scenario===scenario && datum.seed===sampleSeed && datum.visible"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "score",
+          "as": "maximum"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.score===datum.maximum ? 'Lead variant' : datum.role",
+      "as": "label"
+    }
+  ],
+  "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 65
+  },
+  "encoding": {
+    "x": {
+      "field": "position",
+      "type": "quantitative",
+      "title": "基因组位置 / kb"
+    },
+    "y": {
+      "field": "score",
+      "type": "quantitative",
+      "title": "−log₁₀P",
+      "scale": {
+        "domain": [
+          0,
+          16
+        ]
+      }
+    },
+    "color": {
+      "field": "label",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Causal variant",
+          "Lead variant",
+          "邻近标记",
+          "背景位点"
+        ],
+        "range": [
+          "#c43d40",
+          "#e7a027",
+          "#438bbc",
+          "#abb6bf"
+        ]
+      },
+      "title": "位点类别"
+    },
+    "shape": {
+      "field": "role",
+      "type": "nominal",
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "variant"
+      },
+      {
+        "field": "role"
+      },
+      {
+        "field": "beta"
+      },
+      {
+        "field": "se"
+      },
+      {
+        "field": "p"
+      },
+      {
+        "field": "score"
+      }
+    ]
+  }
+}

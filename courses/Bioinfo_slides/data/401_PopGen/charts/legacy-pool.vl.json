@@ -1,0 +1,94 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 735,
+  "height": 400,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 19,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 16,
+      "titleFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "plants",
+      "value": 10,
+      "bind": {
+        "input": "select",
+        "options": [
+          10,
+          30,
+          100
+        ],
+        "name": "每池个体数："
+      }
+    },
+    {
+      "name": "depth",
+      "value": 100,
+      "bind": {
+        "input": "select",
+        "options": [
+          20,
+          100,
+          500
+        ],
+        "name": "每池位点深度："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/legacy-pool.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.plants===plants && datum.depth===depth"
+    }
+  ],
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "field": "delta",
+      "type": "quantitative",
+      "title": "随机池的 ΔSNP-index",
+      "scale": {
+        "domain": [
+          -1,
+          1
+        ]
+      },
+      "bin": {
+        "step": 0.05,
+        "extent": [
+          -1,
+          1
+        ]
+      }
+    },
+    "y": {
+      "aggregate": "count",
+      "type": "quantitative",
+      "title": "250 次中性模拟的次数",
+      "scale": {
+        "domain": [
+          0,
+          160
+        ]
+      }
+    },
+    "color": {
+      "value": "rgb(67,147,195)"
+    }
+  }
+}

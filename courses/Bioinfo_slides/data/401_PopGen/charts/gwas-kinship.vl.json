@@ -1,0 +1,132 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 740,
+  "height": 385,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 17,
+      "titleFontSize": 18,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 17
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "rho",
+      "value": 0.6,
+      "bind": {
+        "input": "select",
+        "options": [
+          0,
+          0.3,
+          0.6,
+          0.9
+        ],
+        "name": "同家系相关ρ："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-kinship.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.rho===rho"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "model",
+      "type": "nominal",
+      "title": null
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 5
+      },
+      "encoding": {
+        "x": {
+          "field": "lower",
+          "type": "quantitative",
+          "title": "标记效应与95%区间",
+          "scale": {
+            "domain": [
+              -2,
+              2
+            ]
+          }
+        },
+        "x2": {
+          "field": "upper"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 170
+      },
+      "encoding": {
+        "x": {
+          "field": "beta",
+          "type": "quantitative",
+          "title": "标记效应与95%区间"
+        },
+        "color": {
+          "field": "model",
+          "type": "nominal",
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "summary"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          5
+        ],
+        "color": "#aaa"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dy": -28,
+        "fontSize": 20
+      },
+      "encoding": {
+        "x": {
+          "value": 20
+        },
+        "text": {
+          "field": "summary"
+        }
+      }
+    }
+  ]
+}

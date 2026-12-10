@@ -1,0 +1,2342 @@
+
+                 <!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="google-site-verification" content="sKCEBeALSs13uui0cWMviq9hlm0rPByKQKNHnOdq-d0" />
+    <meta name="baidu-site-verification" content="code-MBwKQgVpns" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="keywords" content="群体遗传变异与遗传定位">
+    <title>群体遗传变异与遗传定位</title>
+     
+<!-- end for isnotdef revealslide -->
+
+
+<!-- reveal.js related -->
+<link rel="stylesheet" href="/libs/katex/katex.min.css">
+<link rel=stylesheet href="/css/admonition-reveal.css">
+<link rel="icon" href="/assets/favicon-bright.svg">
+<link rel="stylesheet" href="/libs/reveal/dist/reset.css">
+<link rel="stylesheet" href="/libs/reveal/dist/reveal.css">
+<link rel="stylesheet" href="/libs/reveal/plugin/chalkboard/style.css">
+<link rel="stylesheet" href="/libs/reveal/plugin/customcontrols/style.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+
+
+    <link rel="stylesheet" href="/libs/reveal/dist/theme/SDAU.css"> 
+<!-- Theme used for syntax highlighted code -->
+<link rel="stylesheet" href="/libs/reveal/plugin/highlight/atom-one.css">
+<!-- end reveal.js related -->
+
+<link rel="stylesheet" href="/css/darkmode.css">
+
+
+<!-- end for isdef revealslide -->
+
+
+    <!-- Vega -->
+    <script src="/libs/vega/vega-5.30.0.min.js"></script>
+    <script src="/libs/vega/vega-lite-5.20.1.min.js"></script>
+    <script src="/libs/vega/vega-embed-6.26.0.min.js"></script>
+    <script src="/libs/vega/svg-3.0.16.min.js"></script>
+    <style media="screen">
+        /* Add space between Vega-Embed links  */
+        .vega-actions a {
+            margin-right: 5px;
+        }
+    </style>
+    <!-- end Vega -->
+</head>
+
+<!-- <body oncontextmenu="event.returnValue=false" onselectstart="event.returnValue=false"> -->
+
+<body oncontextmenu="event.returnValue=false">
+    <noscript><iframe src="*.htm"></iframe> </noscript>
+    
+    <div class="reveal">
+ 
+<div class="franklin-content">
+
+<link rel="stylesheet" href="/courses/Bioinfo_slides/data/007_010_Reveal/course.css"><link rel="stylesheet" href="/libs/courses/401-popgen/expert.css"><link rel="stylesheet" href="/libs/courses/401-popgen/doctoral.css"><div class="slides">
+
+<section data-background-color="#ffffff"> <br><br><br> <hr> <br> <span style="font-size:60px; color:#4393C3"> 群体遗传变异与遗传定位 </span> <br><br> <hr> <br><br> <span class="cadmon sadmon-hack"><strong>桂松涛</strong></span> <a href="https://songtaogui.github.io/" target="_blank" rel="noopener noreferrer"> Blog</a><br> <span class="cadmon sadmon-hack">songtaogui@163.com</span><br> <img src="/assets/personal/my-github-QR.png" style="margin: 0 auto;" height=100px /><br> <br> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>遗传定位的研究内容</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/gwas-followup.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2021_Uffelmann_Genome-wide_association_studies.pdf#page=10" target="_blank" rel="noopener noreferrer"> modified from Fig. 3 of Uffelmann et al. (2021), Genome-wide association studies</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>遗传变异的检出与质量控制</p>
+</li>
+<li><p>与性状相关的基因组区域</p>
+</li>
+<li><p>候选基因及其生物学功能</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  遗传定位将群体表型差异与基因组变异联系起来 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>遗传变异</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/genentic_variants.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>单核苷酸变异与短片段插入缺失</p>
+</li>
+<li><p>结构变异、拷贝数变异与转座子插入</p>
+</li>
+<li><p>不同变异类型共同影响基因功能与表达</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  遗传变异为种质多样性、适应性进化和品种改良提供遗传基础 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>SNP &#40;单核苷酸多态性&#41;</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<table><tr><th align="right">特点</th><th align="right">遗传研究中的用途</th></tr><tr><td align="right">高密度、广泛分布</td><td align="right">构建遗传图谱与变异图谱</td></tr><tr><td align="right">检测与分型效率高</td><td align="right">群体重测序和高通量芯片</td></tr><tr><td align="right">连锁不平衡</td><td align="right">追踪邻近的功能变异</td></tr></table>
+<ul>
+<li><p>全基因组广泛分布，可覆盖多数连锁区段</p>
+</li>
+<li><p>易于规模化检测，便于跨样本统一分型</p>
+</li>
+<li><p>既可直接影响性状，也可通过连锁标记功能变异</p>
+</li>
+</ul>
+
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  SNP分布广泛、数量丰富，适合构建高密度遗传标记 
+</fieldset>
+
+<p>
+<fieldset class="hadmon admon-warn"><legend class="hadmon-legend admon-legend-warn"> 为什么通常保留Biallelic SNP?</legend>
+  低突变率下，多数位点在群体中呈两种等位；二等位位点便于统一分型和剂量建模。多等位位点可采用相应模型分析。 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>SNP &amp; INDEL的检出：GATK Pipeline</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<p><div class="doctoral-image-only"> <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/GATK-best-practice-pipeline.png" class="course-visual" /> </div> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>为什么需要Realignment &#40;局部重比对&#41;?</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<p><div class="doctoral-image-only"> <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/VariantCalling_realignment.png" class="course-visual" /> </div> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>为什么需要Base recalibration &#40;碱基质量重校准&#41;?</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<p><div class="doctoral-image-only"> <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/VariantCalling_base_recall.png" class="course-visual" /> </div> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>HaplotypeCaller &#40;单倍型变异检出&#41;</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/haplotypecaller-local-assembly.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>识别活跃区域并组装候选单倍型</p>
+</li>
+<li><p>Pair-HMM计算reads与单倍型的匹配似然</p>
+</li>
+<li><p>根据单倍型支持程度推断基因型</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  局部组装与单倍型比较提高INDEL邻近区域的分型准确性 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Genotype likelihood &#40;基因型似然&#41;</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<div class="expert-equation"> Posterior ∝ Likelihood × Prior </div>
+<ul>
+<li><p>G：候选基因型；D：测序reads</p>
+</li>
+<li><p>P&#40;D|G&#41;：给定基因型时观察到这些reads的概率</p>
+</li>
+<li><p>P&#40;G|D&#41;：根据reads推断该基因型的概率</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  结合测序证据与基因型先验估计基因型后验概率 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>测序深度与基因型判断</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:67%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/legacy-likelihood.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="33%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> 比较测序深度与ALT reads比例 · 基因型0/0、0/1、1/1对应不同预期比例 · 相对似然用于比较三个候选基因型 </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  相同的等位基因比例在不同深度下具有不同的统计支持 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>VCF &#40;变异检出格式&#41;</h1>
+<div class="course-kicker"> 01 / 变异与观测模型 </div>
+<pre><code class="language-text">#CHROM  POS  ID  REF  ALT  QUAL  FILTER  INFO  FORMAT          rice01
+Chr1    100  .   A    G    60    PASS    .     GT:AD:DP:GQ:PL  0/1:12,10:22:70:90,0,70</code></pre>
+<ul>
+<li><p>REF / ALT：参考等位基因与替代等位基因</p>
+</li>
+<li><p>GT：基因型；AD：各等位reads数；DP：深度</p>
+</li>
+<li><p>GQ：基因型质量；PL：Phred尺度的相对基因型似然</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  0/1：未定相杂合；0|1：已定相杂合；./.：缺失 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Variant filtering &#40;变异位点过滤&#41;</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<table><tr><th align="right">指标</th><th align="right">含义</th></tr><tr><td align="right">QD</td><td align="right">按有效深度标准化的变异质量</td></tr><tr><td align="right">MQ</td><td align="right">支持reads的比对质量汇总</td></tr><tr><td align="right">FS / SOR</td><td align="right">正反链支持是否存在偏倚</td></tr><tr><td align="right">MQRankSum / ReadPosRankSum</td><td align="right">REF与ALT reads的比对质量 / read内位置差异</td></tr></table>
+<ul>
+<li><p>Hard filtering：分别设定各质量指标的阈值</p>
+</li>
+<li><p>VQSR：利用训练资源综合多个质量指标</p>
+</li>
+<li><p>SNP与INDEL分别评估；阈值结合物种与测序数据确定</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  根据变异质量、比对质量和链偏倚筛选可靠位点 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>基因型过滤</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:67%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/legacy-filter.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="33%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> DP &#40;Read depth&#41;：样本在该位点的测序深度 · GQ &#40;Genotype quality&#41;：Phred尺度的基因型质量 · 结合DP、GQ及等位平衡筛选基因型 </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  将低可信度基因型设为缺失，再统计位点和样本的缺失率 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>群体水平的质量控制</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<table><tr><th align="right">层级</th><th align="right">常用指标</th><th align="right">检查内容</th></tr><tr><td align="right">位点</td><td align="right">缺失率、MAF、MAC</td><td align="right">可用样本数与等位频率</td></tr><tr><td align="right">样本</td><td align="right">缺失率、杂合率</td><td align="right">覆盖不足、混样及身份错误</td></tr><tr><td align="right">群体</td><td align="right">亚群、批次、亲缘</td><td align="right">分组缺失差异与重复材料</td></tr></table>
+<ul>
+<li><p>位点缺失率：该位点缺失基因型的样本比例</p>
+</li>
+<li><p>样本杂合率：该样本非缺失位点中的杂合比例</p>
+</li>
+<li><p>过滤后重新统计MAF、缺失率与样本量</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  结合繁殖方式和群体组成评价缺失率、杂合率与等位频率 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>MAF: Minor allele frequency</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<div class="expert-equation"> MAF &#61; min&#40;p, 1−p&#41;；MAC &#61; 2Ncalled × MAF </div>
+<ul>
+<li><p>二倍体：pALT &#61; ALT等位份数 / 非缺失等位总份数</p>
+</li>
+<li><p>MAF &#61; min&#40;pALT, 1−pALT&#41;</p>
+</li>
+<li><p>MAC：次要等位基因计数；MAC &#61; AN × MAF</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  MAF是群体中频率较低的等位基因所占比例 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>为什么要过滤MAF?</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:67%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/maf-information.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="33%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> MAF影响基因型方差与检验功效 · 结合样本量考察MAC和各基因型样本数 · 稀有变异研究可采用负担检验等专门方法 </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  低频等位基因的携带者较少，效应估计和统计检验更不稳定 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Phasing &#40;定相&#41;与Imputation &#40;插补&#41;</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/phasing-imputation.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2026_Sun_Advances_in_haplotype_phasing_and_genotype_imputation.pdf#page=3" target="_blank" rel="noopener noreferrer"> modified from Fig. 1 of Sun & Li (2026), Advances in haplotype phasing and genotype imputation</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>定相：确定等位基因所在的同源染色体</p>
+</li>
+<li><p>插补：推断未测得或低置信度的基因型</p>
+</li>
+<li><p>参考面板应覆盖研究群体的遗传多样性</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  利用连锁不平衡和参考单倍型推断相位及缺失基因型 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Li–Stephens model &#40;单倍型复制模型&#41;</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/li-stephens-haplotype-copying.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>隐状态：当前位置对应的参考单倍型</p>
+</li>
+<li><p>转移概率：沿染色体更换参考片段的概率</p>
+</li>
+<li><p>发射概率：观测等位与参考等位的匹配概率</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  待推断单倍型可表示为参考单倍型片段的组合 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Genotype dosage &#40;基因型剂量&#41;</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<table><tr><th align="right">GP&#40;0/0,0/1,1/1&#41;</th><th align="right">DS</th><th align="right">解释</th></tr><tr><td align="right">0.05,0.90,0.05</td><td align="right">1.00</td><td align="right">杂合基因型概率较高</td></tr><tr><td align="right">0.45,0.10,0.45</td><td align="right">1.00</td><td align="right">两种纯合基因型均有较高概率</td></tr><tr><td align="right">0.90,0.09,0.01</td><td align="right">0.11</td><td align="right">参考纯合概率较高</td></tr></table>
+<ul>
+<li><p>GP：三个基因型的后验概率</p>
+</li>
+<li><p>DS &#61; P&#40;0/1&#41; &#43; 2P&#40;1/1&#41;</p>
+</li>
+<li><p>INFO或Rsq用于评价插补质量，定义依软件而异</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  关联分析可使用等位基因剂量保留插补的不确定性 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Phasing &amp; Imputation &#40;定相与插补&#41;的质量评价</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/imputation-quality-detail.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2026_Sun_Advances_in_haplotype_phasing_and_genotype_imputation.pdf#page=6" target="_blank" rel="noopener noreferrer"> modified from Fig. 2 of Sun & Li (2026), Advances in haplotype phasing and genotype imputation</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>定相：统计Switch error与Flip error</p>
+</li>
+<li><p>插补：遮盖已知基因型后比较推断结果</p>
+</li>
+<li><p>按MAF、亚群和测序深度评价准确性</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  以高质量基因型及已知相位为参照评价推断结果 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>遗传分析的数据准备</h1>
+<div class="course-kicker"> 02 / 群体QC、MAF与插补 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:67%">
+ <div class="doctoral-inputs"> 
+<fieldset class="hadmon admon-note"><legend class="hadmon-legend admon-legend-note"> Genotype (基因型)</legend>
+  参考基因组版本、变异坐标、等位基因编码、样本编号 
+</fieldset>
+</p>
+
+<fieldset class="hadmon admon-note"><legend class="hadmon-legend admon-legend-note"> Phenotype (表型)</legend>
+  性状单位、生物学重复、环境信息、缺失值 
+</fieldset>
+
+<p>
+<fieldset class="hadmon admon-note"><legend class="hadmon-legend admon-legend-note"> Sample information (样本信息)</legend>
+  种质名称、亚群归属、试验批次、亲缘关系 
+</fieldset>
+ </div> 
+</td>
+<td id="lov" width="33%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>统一参考基因组版本及变异坐标</p>
+</li>
+<li><p>按样本编号对应基因型、表型和试验信息</p>
+</li>
+<li><p>完成插补后过滤，导出后续分析所需格式</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  保持基因型、表型与样本信息的一致性 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Linkage mapping &#40;连锁作图&#41;</h1>
+<div class="course-kicker"> 章节过渡 </div>
+<p><div class="doctoral-divider"></p>
+<h2 id="变异图谱_作图群体_qtl定位"><a href="#变异图谱_作图群体_qtl定位" class="header-anchor">变异图谱 → 作图群体 → QTL定位</a></h2>
+<p>利用标记分离和重组定位性状相关区段。 </div> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Linkage mapping &#40;连锁作图&#41;与Association mapping &#40;关联作图&#41;</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/linkage-versus-association.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>连锁作图：人工杂交后代，利用有限世代的重组</p>
+</li>
+<li><p>关联作图：自然或育成种质，利用多世代历史重组</p>
+</li>
+<li><p>连锁作图便于控制背景；关联作图可获得较高定位分辨率</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  两类方法均利用标记与性状间的关联，重组来源和材料组成不同 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>连锁作图与关联作图的比较</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<table><tr><th align="right">比较项目</th><th align="right">Linkage mapping</th><th align="right">Association mapping</th></tr><tr><td align="right">材料</td><td align="right">少数亲本的杂交后代</td><td align="right">自然或育成种质群体</td></tr><tr><td align="right">重组</td><td align="right">有限世代的重组</td><td align="right">多世代历史重组</td></tr><tr><td align="right">优势</td><td align="right">遗传背景可控、亲本等位易分离</td><td align="right">等位来源广、潜在分辨率高</td></tr><tr><td align="right">主要限制</td><td align="right">亲本多态有限、定位区间较宽</td><td align="right">群体结构、亲缘及低频等位影响功效</td></tr></table>
+<ul>
+<li><p>连锁作图适合研究亲本间分离的等位变异</p>
+</li>
+<li><p>关联作图可同时考察较广泛的种质多样性</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  根据材料来源、目标等位基因及定位分辨率选择研究策略 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Mapping populations &#40;作图群体&#41;</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<table><tr><th align="right">群体</th><th align="right">特点</th><th align="right">统计注意</th></tr><tr><td align="right">F2</td><td align="right">快速；AA:Aa:aa≈1:2:1</td><td align="right">可估显性；单株表型噪声</td></tr><tr><td align="right">BC</td><td align="right">回交目标背景</td><td align="right">两类主要基因型</td></tr><tr><td align="right">DH / RIL</td><td align="right">稳定、可重复种植</td><td align="right">不同重组函数与残余杂合</td></tr><tr><td align="right">NAM / MAGIC</td><td align="right">多亲本、多代重组</td><td align="right">亲本来源概率与结构建模</td></tr></table>
+<ul>
+<li><p>F2与BC：建群较快，适合初步定位</p>
+</li>
+<li><p>DH与RIL：遗传组成稳定，可开展多环境重复</p>
+</li>
+<li><p>NAM与MAGIC：增加等位基因来源与重组次数</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  根据遗传组成、重组水平和表型重复需求选择作图群体 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Genetic map &#40;遗传连锁图谱&#41;</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:67%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/legacy-map.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="33%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> 重组率r介于0与0.5之间 · Haldane：d&#61;−½ln&#40;1−2r&#41; · Kosambi：d&#61;¼ln&#91;&#40;1&#43;2r&#41;/&#40;1−2r&#41;&#93;；d单位为Morgan </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  遗传距离反映标记间的重组程度 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>遗传连锁图谱的构建</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/genetic-map-construction.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>标记过滤：缺失、分离偏离与冗余标记</p>
+</li>
+<li><p>连锁分组 → 标记排序 → 遗传距离估计</p>
+</li>
+<li><p>检查异常双交换并比较物理位置与遗传顺序</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  标记质量和重组识别共同决定图谱质量 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Interval mapping &#40;区间作图&#41;</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<div class="expert-equation"> L &#61; ∏ᵢ Σq P&#40;q | markersᵢ&#41; · f&#40;yᵢ | q, β, σ²&#41; </div>
+<ul>
+<li><p>i：个体；q：候选QTL基因型；markersᵢ：个体标记信息</p>
+</li>
+<li><p>P&#40;q|markersᵢ&#41;：给定标记后的QTL基因型概率</p>
+</li>
+<li><p>yᵢ：表型；β：均值及遗传效应参数；σ²：残差方差</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  f：给定QTL基因型的表型概率密度；L：所有个体的联合似然 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>LOD与LRT &#40;似然比统计量&#41;</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<div class="expert-equation"> LOD &#61; log₁₀&#40;L₁/L₀&#41;；LRT &#61; 2ln&#40;L₁/L₀&#41; &#61; 4.605 × LOD </div>
+<ul>
+<li><p>L₁：含QTL模型的最大似然；L₀：不含QTL模型的最大似然</p>
+</li>
+<li><p>LOD&#61;3对应L₁/L₀&#61;1000，常作为经验参考</p>
+</li>
+<li><p>LOD&#61;3对应LRT≈13.82；正式阈值需结合群体与扫描设计</p>
+</li>
+</ul>
+
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  QTL扫描通常通过置换检验确定全基因组显著性阈值 
+</fieldset>
+
+<p>
+<fieldset class="hadmon admon-warn"><legend class="hadmon-legend admon-legend-warn"> 阈值如何确定?</legend>
+  常用α&#61;0.05的全基因组置换阈值；固定位置LRT的χ²临界值随自由度变化（df&#61;1：3.84；df&#61;2：5.99）。 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>QTL mapping &#40;QTL定位方法&#41;</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<table><tr><th align="right">方法</th><th align="right">模型</th><th align="right">主要考虑</th></tr><tr><td align="right">IM</td><td align="right">当前位置的QTL效应</td><td align="right">背景QTL的干扰</td></tr><tr><td align="right">CIM</td><td align="right">QTL效应与背景标记</td><td align="right">共因子选择及其与区间的距离</td></tr><tr><td align="right">ICIM</td><td align="right">背景筛选后进行区间扫描</td><td align="right">背景筛选规则及显著性阈值</td></tr></table>
+<ul>
+<li><p>IM：区间作图</p>
+</li>
+<li><p>CIM：复合区间作图，加入背景标记</p>
+</li>
+<li><p>ICIM：完备区间作图，结合背景筛选与区间扫描</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  背景QTL的控制方式影响检验功效与定位结果 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>QTL定位结果的解读</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<table><tr><th align="right">指标</th><th align="right">结果示例</th><th align="right">解读</th></tr><tr><td align="right">位置 / 区间</td><td align="right">Chr3；24–31 Mb</td><td align="right">候选区段，需进一步加密标记</td></tr><tr><td align="right">加性效应 / PVE</td><td align="right">&#43;3.1天；12&#37;</td><td align="right">受等位编码、环境和模型影响</td></tr><tr><td align="right">重复鉴定</td><td align="right">另一地点或群体</td><td align="right">评价效应的稳定性</td></tr></table>
+<ul>
+<li><p>峰值位置及支持区间</p>
+</li>
+<li><p>加性效应a、显性效应d与效应方向</p>
+</li>
+<li><p>PVE：当前群体及模型中的表型变异解释率</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  结合位置区间、遗传效应和表型变异解释率评价QTL 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Fine mapping &#40;QTL精细定位&#41;</h1>
+<div class="course-kicker"> 03 / 连锁、遗传图谱与QTL </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/qtl-recombinant-fine-mapping.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>在候选区间内开发加密标记</p>
+</li>
+<li><p>筛选重组个体及其后代并重复鉴定表型</p>
+</li>
+<li><p>根据基因型与表型共分离确定最小区间</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  增加重组个体并鉴定重组断点，可逐步缩小候选区间 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>BSA &#40;混合分组分析&#41;</h1>
+<div class="course-kicker"> 04 / BSA-seq与BSR-seq </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <div data-popgen-animation data-src="/courses/Bioinfo_slides/data/401_PopGen/figures/bsa-extreme-phenotype-pools.svg"></p>
+<p></div> <div class="fragment" data-fragment-index="0" align="left" style="margin:0px"></p>
+<p></div> <div class="fragment" data-fragment-index="1" align="left" style="margin:0px"></p>
+<p></div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>选取同一分离群体中的表型极端个体</p>
+</li>
+<li><p>分别等量混合DNA，构建高值池与低值池</p>
+</li>
+<li><p>性状连锁区域在两池间呈现等位频率差异</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  在分离群体中分别混合两个极端表型的个体，比较两池等位基因频率 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>BSA-seq &#40;混池测序&#41;的试验设计</h1>
+<div class="course-kicker"> 04 / BSA-seq与BSR-seq </div>
+<table><tr><th align="right">设计变量</th><th align="right">为什么重要</th></tr><tr><td align="right">亲本差异 / 遗传背景</td><td align="right">决定可检出等位和背景噪声</td></tr><tr><td align="right">池大小 / 极端比例</td><td align="right">信号强度与抽样方差权衡</td></tr><tr><td align="right">生物重复池</td><td align="right">评估建池和表型不确定性</td></tr><tr><td align="right">覆盖与等量混样</td><td align="right">reads数不等于独立植株数</td></tr></table>
+<ul>
+<li><p>QTL-seq：对数量性状的两个极端池测序</p>
+</li>
+<li><p>MutMap：突变体杂交后代中追踪突变位点</p>
+</li>
+<li><p>记录亲本来源、混池个体数及每株DNA贡献</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  亲本、群体大小、选池比例和测序深度共同影响定位功效 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>SNP-index &#40;等位基因比例&#41;</h1>
+<div class="course-kicker"> 04 / BSA-seq与BSR-seq </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/snp-index-allele-counts.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>SNP-index &#61; ALT / &#40;REF&#43;ALT&#41;</p>
+</li>
+<li><p>ΔSNP-index &#61; 高值池 − 低值池</p>
+</li>
+<li><p>统一亲本等位编码后比较差异方向</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  两池SNP-index之差反映候选区域的等位频率分化 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>BSA的抽样误差</h1>
+<div class="course-kicker"> 04 / BSA-seq与BSR-seq </div>
+<div class="expert-equation"> Var&#40;p̂reads&#41;&#61;p&#40;1−p&#41;&#91;1/&#40;2B&#41;&#43;&#40;1−1/&#40;2B&#41;&#41;/C&#93; </div>
+<ul>
+<li><p>B：每池二倍体个体数；C：位点测序深度</p>
+</li>
+<li><p>p：源群体等位频率；p̂reads：由reads估计的频率</p>
+</li>
+<li><p>等量混样、独立染色体抽样条件下的方差如下</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  混池个体数与测序深度分别影响两个阶段的抽样误差 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>混池大小与测序深度</h1>
+<div class="course-kicker"> 04 / BSA-seq与BSR-seq </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:67%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/legacy-pool.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="33%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> 比较每池10、30、100个个体 · 比较20、100、500倍测序深度 · 观察两池等位频率差的分布宽度 </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  增加混池个体数可降低个体抽样误差，增加深度可降低测序抽样误差 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Sliding window &#40;滑动窗口分析&#41;</h1>
+<div class="course-kicker"> 04 / BSA-seq与BSR-seq </div>
+<p><div class="doctoral-chart-definitions"> 可按物理长度或标记数量定义窗口 · 窗口越大，曲线越平滑，峰的边界越宽 · 结合标记密度、缺失率和测序深度解读 </div> <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/legacy-bsa.vl.json"></p>
+<p></div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  邻近标记的平滑结果有助于识别连续候选区段 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>BSA-seq的显著性阈值</h1>
+<div class="course-kicker"> 04 / BSA-seq与BSR-seq </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/bsa-null-threshold.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>按群体设计模拟分离和选池过程</p>
+</li>
+<li><p>重复计数、平滑及全基因组扫描</p>
+</li>
+<li><p>区分逐位点置信区间与全基因组显著性</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  根据分离群体、选池方案及测序深度建立无连锁条件下的分布 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>BSR-seq &#40;混池转录组测序&#41;</h1>
+<div class="course-kicker"> 04 / BSA-seq与BSR-seq </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/bsr-seq-mapping-workflow.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>统一取样组织、发育时期与处理条件</p>
+</li>
+<li><p>等位特异表达会影响RNA等位比例</p>
+</li>
+<li><p>通过DNA标记与重组后代验证候选区间</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  利用转录区变异进行定位，并结合表达信息筛选候选基因 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>BSA候选区间的验证</h1>
+<div class="course-kicker"> 04 / BSA-seq与BSR-seq </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/bsa-candidate-validation.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>复核亲本及两池的位点质量</p>
+</li>
+<li><p>对独立个体分型并鉴定重组后代表型</p>
+</li>
+<li><p>结合功能注释、表达与基因编辑验证</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  通过个体分型、重组定位和功能实验筛选目标基因 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>GWAS &#40;全基因组关联分析&#41;</h1>
+<div class="course-kicker"> 章节过渡 </div>
+<p><div class="doctoral-divider"></p>
+<h2 id="前四学时结束_课间休息"><a href="#前四学时结束_课间休息" class="header-anchor">前四学时结束 · 课间休息</a></h2>
+<p>从受控杂交群体转向种质材料，利用历史重组开展关联分析。 </div> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>GWAS &#40;全基因组关联分析&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/gwas-genotype-phenotype.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>全基因组扫描，减少对候选基因的预设</p>
+</li>
+<li><p>利用历史重组提高潜在定位分辨率</p>
+</li>
+<li><p>同一群体可研究多个性状及多个等位变异</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  在群体中逐位点检验遗传变异与性状的关联 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>GWAS分析流程</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/gwas-workflow.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2021_Uffelmann_Genome-wide_association_studies.pdf#page=3" target="_blank" rel="noopener noreferrer"> modified from Fig. 1 of Uffelmann et al. (2021), Genome-wide association studies</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>统一样本编号及基因型、表型和协变量</p>
+</li>
+<li><p>估计群体结构与亲缘关系，选择关联模型</p>
+</li>
+<li><p>多重检验、结果可视化与候选区域鉴定</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  群体与数据准备 → 关联检验 → 结果诊断 → 候选区域 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>GWAS的研究群体</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<table><tr><th align="right">材料特点</th><th align="right">潜在优势</th><th align="right">分析考虑</th></tr><tr><td align="right">广泛种质</td><td align="right">等位来源丰富</td><td align="right">结构与环境差异</td></tr><tr><td align="right">育成品系</td><td align="right">贴近育种目标</td><td align="right">近亲与选择历史</td></tr><tr><td align="right">多个亚群</td><td align="right">覆盖不同等位</td><td align="right">亚群内频率及LD差异</td></tr></table>
+<ul>
+<li><p>自然种质、地方品种与育成品系均可构建关联群体</p>
+</li>
+<li><p>每种基因型需有足够材料支持效应估计</p>
+</li>
+<li><p>同时检查亚群、近亲、重复材料及环境混杂</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  遗传多样性、等位频率和LD共同影响检测能力 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>单标记检验：基因型与表型</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:65%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-single-snp.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="35%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> β：1/1相对0/0的均值差 · SE：β估计的标准误；t&#61;β/SE · p：在零效应假设下观察到当前或更极端统计量的概率 </div></p>
+\[
+y=s_i+e,\qquad y_j=\mu+\beta_i g_{ij}+\varepsilon_j
+\]
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  比较两种纯合基因型的表型均值，并估计差异与不确定性 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Population structure &#40;群体结构&#41;：虚假关联</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:65%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-structure-false.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="35%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> 两个亚群的基因型比例不同 · 亚群内设定SNP效应为0 · 增加亚群均值差，观察合并后的β与p </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  亚群同时影响等位频率和表型均值时，可产生混杂关联 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Population structure &#40;群体结构&#41;：效应掩盖</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:65%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-structure-masked.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="35%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> 组内设定SNP效应为&#43;2 · 携带高值等位的亚群具有较低背景均值 · 比较校正前后的效应与显著性 </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  亚群背景效应与SNP效应方向相反时，可削弱总体关联 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>GLM &#40;一般线性模型&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+\[
+y_j=\mu+\beta_i g_{ij}+\mathbf{Q}_j\boldsymbol{\alpha}+\varepsilon_j
+\]
+<ul>
+<li><p>Q可用PC或祖先成分表示</p>
+</li>
+<li><p>α描述协变量效应；βᵢ描述待检SNP效应</p>
+</li>
+<li><p>最小二乘拟合，检验H₀：βᵢ&#61;0</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  将群体结构作为协变量，估计条件于Q的标记效应 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>GLM：校正前后比较</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:65%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-glm-adjust.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="35%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> 选择虚假关联或效应掩盖情景 · 切换未校正与校正Q · 同时比较β、SE与p </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  校正后的表型图显示移除亚群均值差后的基因型关联 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Kinship &#40;亲缘关系&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/kinship-family-matrix.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>Q描述群体层面的主要差异</p>
+</li>
+<li><p>K描述材料两两之间的遗传相似性</p>
+</li>
+<li><p>近亲材料的残差可能相关</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  同一亚群内部的近亲材料仍共享较多背景遗传效应 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Kinship与效应标准误</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:65%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-kinship.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="35%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> 比较忽略亲缘与考虑亲缘的效应区间 · 提高同家系相关程度，观察SE变化 · 区间是否跨过0影响显著性判断 </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  将相关材料视为完全独立，可能低估标准误 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Fixed effects与Random effects &#40;固定效应与随机效应&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<table><tr><th align="right">对象</th><th align="right">处理方式</th><th align="right">估计内容</th></tr><tr><td align="right">SNP效应、PC、批次</td><td align="right">固定效应</td><td align="right">各变量对应系数</td></tr><tr><td align="right">材料背景遗传效应u</td><td align="right">随机效应</td><td align="right">遗传方差及材料间协方差</td></tr><tr><td align="right">残差ε</td><td align="right">独立残差模型</td><td align="right">未解释变异的方差</td></tr></table>
+<ul>
+<li><p>待检SNP、PC与批次通常作为固定效应</p>
+</li>
+<li><p>个体多基因背景通常作为随机效应</p>
+</li>
+<li><p>随机效应的相关结构由K描述</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  固定效应估计特定变量的系数，随机效应以分布和协方差描述背景差异 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>MLM &#40;混合线性模型&#41;：Q&#43;K</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+\[
+\mathbf{Y}=\mathbf{X}\boldsymbol{\beta}+\mathbf{Z}\mathbf{u}+\boldsymbol{\varepsilon}
+\]
+<ul>
+<li><p>Y：各材料的表型；X：截距、待检SNP和Q</p>
+</li>
+<li><p>u：背景加性遗传效应；Z：观测与材料的对应关系</p>
+</li>
+<li><p>每材料一个观测时Z&#61;I</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  固定效应控制主要结构，随机遗传效应控制个体间相关性 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>MLM：遗传方差与残差方差</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+\[
+\mathbf{u}\sim N(0,\sigma_g^2\mathbf{K}),\quad\boldsymbol{\varepsilon}\sim N(0,\sigma_e^2\mathbf{I})\qquad\mathbf{V}=\sigma_g^2\mathbf{ZKZ}^{T}+\sigma_e^2\mathbf{I}
+\]
+<ul>
+<li><p>σg²：背景加性遗传方差</p>
+</li>
+<li><p>σe²：残差方差；I：单位矩阵</p>
+</li>
+<li><p>V：全部表型观测的协方差矩阵</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  方差组分决定亲缘相关性在统计校正中的权重 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>MLM：矩阵计算的三个步骤</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <div data-popgen-animation data-src="/courses/Bioinfo_slides/data/401_PopGen/figures/mlm-covariance-whitening.svg"></p>
+<p></div> <div class="fragment" data-fragment-index="0" align="left" style="margin:0px"></p>
+<p></div> <div class="fragment" data-fragment-index="1" align="left" style="margin:0px"></p>
+<p></div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>整理Y、X、K并估计方差组分</p>
+</li>
+<li><p>分解V，同时变换表型和设计矩阵</p>
+</li>
+<li><p>回归得到SNP的β、SE与检验统计量</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  利用V将相关观测变换到可进行加权回归的空间 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>LD &#40;连锁不平衡&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/ld-haplotype-recombination.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>相邻变异通常经历较少重组，平均LD较强</p>
+</li>
+<li><p>局部重组热点、选择和群体历史影响LD</p>
+</li>
+<li><p>物理距离只能提供趋势，实际LD需由基因型估计</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  群体中不同位点的等位基因组合频率偏离独立分布 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>LD统计量：D、D′与r²</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p><section > 
+<div style="text-align:left">
+</p>
+
+</div>
+<table id="lov" width="100%" height="650px" border="0">
+<tr>
+<td id="lov" width="50%" height=90%>
+
+<ul>
+<li></li>
+</ul>
+\[D=p_{AB}-p_Ap_B\]
+<ul>
+<li></li>
+</ul>
+\[\qquad r^2=\frac{D^2}{p_A(1-p_A)p_B(1-p_B)}\qquad\]
+<ul>
+<li></li>
+</ul>
+\[ D^{\prime}=\frac{D}{D_{\max}} \]
+<ul>
+<li></li>
+</ul>
+\[D_{\max}=\begin{cases}\min[p_A(1-p_B),(1-p_A)p_B],&D\geq0\\\min[p_Ap_B,(1-p_A)(1-p_B)],&D<0\end{cases}\]
+
+</td>
+<td id="lov" width="50%" height=90%>
+
+<ul>
+<li><p>pA、pB：两位点等位频率；pAB：AB单倍型频率</p>
+</li>
+<li><p>D可正可负；常展示: <code>D′或r²</code></p>
+</li>
+<li><p>二倍体未定相数据常使用基因型剂量相关r²</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+</p>
+<ul>
+<li><p>D衡量频率偏差</p>
+</li>
+<li><p>D′按可行边界标准化</p>
+</li>
+<li><p>r²衡量等位相关强度</p>
+</li>
+</ul>
+<p>
+</fieldset>
+ 
+</td>
+</tr>
+<tr>
+<td id="lov" colspan="1" height=5% >
+<div style="font-size:18px;padding-bottom:-1em">
+</p>
+<p>
+</div>
+</td>
+</tr>
+</table>
+ </section> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>D′与r²的比较</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<table><tr><th align="right">指标</th><th align="right">常见用途</th><th align="right">局限</th></tr><tr><td align="right">D</td><td align="right">原始频率偏离</td><td align="right">受等位频率尺度影响</td></tr><tr><td align="right">| D′ |</td><td align="right">单倍型结构、重组描述</td><td align="right">稀有等位与小样本时易偏高</td></tr><tr><td align="right">r²</td><td align="right">tag SNP、clumping、关联分析</td><td align="right">频率不匹配时难以达到1</td></tr></table>
+<p>例：</p>
+<blockquote>
+<p>pA&#61;.1，pB&#61;.5，pAB&#61;.1, 此时: D′&#61;1 , r²≈0.111 </p>
+</blockquote>
+<ul>
+<li><p>稀有等位可使D′很高而r²仍较低</p>
+</li>
+<li><p>r²高表示两位点具有较强预测关系</p>
+</li>
+<li><p>小样本、低频变异及定相误差影响估计</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+</p>
+<ul>
+<li><p>D′适于描述相对重组历史</p>
+</li>
+<li><p>r²更直接反映标记替代和检验冗余</p>
+</li>
+</ul>
+<p>
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>LD block &#40;连锁不平衡区块&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/ld-blocks.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2008_Slatkin_Linkage_disequilibrium.pdf#page=4" target="_blank" rel="noopener noreferrer"> modified from Fig. 1 of Slatkin (2008), Linkage disequilibrium</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>重组热点与群体历史影响区块边界</p>
+</li>
+<li><p>不同算法可根据D′、r²或单倍型定义区块</p>
+</li>
+<li><p>自交程度及亚群组成影响LD衰减</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  LD区块用于描述局部单倍型结构及候选区域 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>GAPIT中的经典GWAS模型</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/gapit-models.svg" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2023_ZhangLab_GAPIT_v3_User_manual.pdf#page=14" target="_blank" rel="noopener noreferrer"> modified from the GWAS model overview in GAPIT User Manual, §3.1 (PDF p. 14; unnumbered figure)</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>Q通常作为共同的固定协变量</p>
+</li>
+<li><p>S表示动态选择的背景标记</p>
+</li>
+<li><p>重点比较S如何更新、K由哪些标记构建</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  模型差异涉及固定协变量、背景标记选择、K构建和迭代方式 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>MLMM与SUPER</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/gapit-multilocus.svg" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2023_ZhangLab_GAPIT_v3_User_manual.pdf#page=14" target="_blank" rel="noopener noreferrer"> modified from the GWAS model overview in GAPIT User Manual, §3.1 (PDF p. 14; unnumbered figure)</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>MLMM：在混合模型中前向加入、后向移除背景SNP</p>
+</li>
+<li><p>SUPER：由候选标记构建K，排除与待检位点强LD的标记</p>
+</li>
+<li><p>二者都需关注背景校正与局部信号的重叠</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  MLMM调整固定背景标记，SUPER调整用于构建K的标记 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>FarmCPU</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<table><tr><th align="right">步骤</th><th align="right">模型任务</th><th align="right">更新对象</th></tr><tr><td align="right">固定模型</td><td align="right">逐位点计算关联</td><td align="right">显著候选标记</td></tr><tr><td align="right">随机模型</td><td align="right">比较背景解释能力</td><td align="right">候选标记集合与其K</td></tr><tr><td align="right">下一轮</td><td align="right">重新检验各标记</td><td align="right">更新效应与p值</td></tr></table>
+<ul>
+<li><p>固定模型：待检SNP &#43; 背景标记S &#43; 协变量</p>
+</li>
+<li><p>随机模型：由候选背景标记构建K并优化选择</p>
+</li>
+<li><p>迭代到背景标记集合稳定或达到停止条件</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  固定模型进行标记检验，随机模型选择背景标记，两部分交替更新 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>BLINK</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+\[
+\mathrm{BIC}=-2\log\widehat{L}+k\log n
+\]
+<ul>
+<li><p>按显著性排序并剔除高度相关的候选标记</p>
+</li>
+<li><p>用BIC选择背景标记数量</p>
+</li>
+<li><p>重新进行逐SNP固定效应检验</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  以LD筛选和BIC选择背景标记，使用固定模型迭代 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>经典GWAS模型的比较</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<table><tr><th align="right">方法</th><th align="right">背景控制</th><th align="right">主要考虑</th></tr><tr><td align="right">GLM / MLM</td><td align="right">固定Q / 固定Q与亲缘K</td><td align="right">残余混杂 / 近端污染</td></tr><tr><td align="right">MLMM</td><td align="right">混合模型 &#43; 逐步选择S</td><td align="right">选择稳定性与计算成本</td></tr><tr><td align="right">SUPER</td><td align="right">候选标记构建K</td><td align="right">分箱与排除LD阈值</td></tr><tr><td align="right">FarmCPU</td><td align="right">固定检验 &#43; 随机选择</td><td align="right">pseudo-QTN选择与迭代</td></tr><tr><td align="right">BLINK</td><td align="right">LD筛选 &#43; BIC固定模型</td><td align="right">LD阈值、模型选择与架构</td></tr></table>
+<ul>
+<li><p>比较QQ校准、效应稳定性与重复验证</p>
+</li>
+<li><p>更高的峰数应结合错误率评价</p>
+</li>
+<li><p>背景标记选择可能影响高度连锁或小效应位点</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  根据群体结构、性状架构与计算条件选择并诊断模型 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>大规模GWAS的计算成本</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<table><tr><th align="right">策略</th><th align="right">减少的成本</th></tr><tr><td align="right">复用空模型</td><td align="right">避免每SNP重估背景方差</td></tr><tr><td align="right">稀疏亲缘</td><td align="right">降低K的存储及线性求解成本</td></tr><tr><td align="right">稀疏效应模型</td><td align="right">直接选择少量联合效应位点</td></tr></table>
+<ul>
+<li><p>稠密K的元素数量随样本数平方增长</p>
+</li>
+<li><p>每个SNP重复拟合方差组分代价高</p>
+</li>
+<li><p>需要区分降低存储、复用计算与改变统计模型</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  数万至数十万样本使亲缘矩阵存储和模型拟合成为主要成本 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>fastGWA</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<table><tr><th align="right">加速来源</th><th align="right">近似与代价</th></tr><tr><td align="right">稀疏GRM</td><td align="right">远亲相关性被简化，需检查残余混杂</td></tr><tr><td align="right">空模型方差复用</td><td align="right">省去每SNP重新估计方差组分</td></tr><tr><td align="right">GRAMMAR–GAMMA</td><td align="right">β / SE / p来自快速近似计算，需检查校准</td></tr></table>
+<ul>
+<li><p>稀疏GRM保留近亲相关性，PC控制群体结构</p>
+</li>
+<li><p>在空模型中估计方差组分并复用</p>
+</li>
+<li><p>GRAMMAR–GAMMA近似加速效应与检验统计量计算</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  利用稀疏亲缘矩阵及空模型估计开展大规模混合模型关联检验 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>IHT &#40;迭代硬阈值法&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<table><tr><th align="right">计算步骤</th><th align="right">统计含义</th></tr><tr><td align="right">梯度更新</td><td align="right">改善当前联合拟合</td></tr><tr><td align="right">保留最大的k个效应</td><td align="right">施加稀疏约束</td></tr><tr><td align="right">交叉验证</td><td align="right">评估预测与选择k</td></tr><tr><td align="right">稳定性分析</td><td align="right">检查LD替代与选择敏感性</td></tr></table>
+<ul>
+<li><p>一步更新各SNP的效应方向</p>
+</li>
+<li><p>仅保留绝对效应最大的k项，再迭代</p>
+</li>
+<li><p>用交叉验证选择稀疏程度k</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  通过梯度更新与保留k个效应，拟合稀疏多位点模型 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>GWAS的显著性阈值</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+\[
+p_{\mathrm{threshold}}=\frac{0.05}{m}
+\]
+<ul>
+<li><p>Bonferroni：α/m；相关检验下仍控制家族错误率</p>
+</li>
+<li><p>Permutation：重复全扫描，取最大统计量的分位数</p>
+</li>
+<li><p>使用有效检验数Meff时需说明估计与校准方法</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  常用Bonferroni校正或与分析流程匹配的置换阈值 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Manhattan plot &#40;曼哈顿图&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/gwas-plots.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2021_Uffelmann_Genome-wide_association_studies.pdf#page=9" target="_blank" rel="noopener noreferrer"> modified from Fig. 2 of Uffelmann et al. (2021), Genome-wide association studies</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>横轴：基因组位置</p>
+</li>
+<li><p>纵轴：−log₁₀p</p>
+</li>
+<li><p>查看峰内LD、效应方向和功能注释</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  结合关联峰、等位频率和效应大小识别候选区域 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>QQ plot &#40;分位数比较图&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:62%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-qq-four.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="38%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>整体上偏：结构、亲缘、多基因效应等</p>
+</li>
+<li><p>尾部上偏：局部强信号或异常位点</p>
+</li>
+<li><p>整体下偏：统计量偏保守、过度校正等</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  将观察到的p值分布与零假设下的期望分布比较 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>由GWAS关联峰确定候选区间</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<table><tr><th align="right">方法</th><th align="right">优点</th><th align="right">主要限制</th></tr><tr><td align="right">固定 / 经验flank</td><td align="right">直观、可复现</td><td align="right">忽略局部LD异质性</td></tr><tr><td align="right">相邻显著SNP合并</td><td align="right">操作简单</td><td align="right">依赖标记密度和间距规则</td></tr><tr><td align="right">PLINK clump</td><td align="right">使用实际LD</td><td align="right">依赖参考群体与参数</td></tr></table>
+<ul>
+<li><p>固定窗口：lead SNP ± 指定距离</p>
+</li>
+<li><p>经验窗口：参考群体LD decay范围</p>
+</li>
+<li><p>LD clumping：结合显著性、距离与LD归组</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  区间划分用于组织关联结果，需报告规则和敏感性 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>PLINK clumping &#40;LD信号归并&#41;</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <div data-popgen-animation data-src="/courses/Bioinfo_slides/data/401_PopGen/figures/plink-clumping-steps.svg"></p>
+<p></div> <div class="fragment" data-fragment-index="0" align="left" style="margin:0px"></p>
+<p></div> <div class="fragment" data-fragment-index="1" align="left" style="margin:0px"></p>
+<p></div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>先要求index达到p1阈值</p>
+</li>
+<li><p>邻居同时满足p2、窗口和r²条件</p>
+</li>
+<li><p>对剩余显著位点重复以上步骤</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  每轮选出最显著的索引位点，再按距离和LD归并邻居 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Clumping参数与候选区域</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p><div class="doctoral-chart-definitions"> 120个位点与三个主要关联峰 · p1&#61;10⁻⁵；p2&#61;10⁻² · 减小窗口或提高r²阈值通常产生更多组 </div> <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/gwas-dense-clump.vl.json"></p>
+<p></div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  密集位点中，窗口和r²阈值会改变索引位点数及分组边界 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Lead variant与Causal variant</h1>
+<div class="course-kicker"> 05 / GWAS：群体、模型与结果 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:65%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/lead-causal.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="35%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>连锁标记可形成局部关联峰</p>
+</li>
+<li><p>有限样本的随机误差可改变峰顶位点</p>
+</li>
+<li><p>因果位点分型误差可削弱其信号</p>
+</li>
+<li><p>与表型或批次相关的分型误差可抬高标签位点信号</p>
+</li>
+<li><p>未分型SV只能由邻近标记间接捕获</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 解释</legend>
+  随机、非差异性分型误差通常削弱关联；差异性错误可能产生虚假强关联。 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Statistical fine-mapping &#40;统计精细定位&#41;</h1>
+<div class="course-kicker"> 章节过渡 </div>
+<p><div class="doctoral-divider"></p>
+<h2 id="关联区域_候选功能变异"><a href="#关联区域_候选功能变异" class="header-anchor">关联区域 → 候选功能变异</a></h2>
+<p>结合关联强度与LD，评价区域内各变异的因果概率。 </div> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Statistical fine-mapping &#40;统计精细定位&#41;</h1>
+<div class="course-kicker"> 06 / Statistical fine-mapping &#40;统计精细定位&#41; </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/fine-strategies.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2018_Schaid_From_genome-wide_associations_to_candidate_causal_variants_by_statistical_fine-mapping.pdf#page=4" target="_blank" rel="noopener noreferrer"> modified from Fig. 2 of Schaid et al. (2018), From genome-wide associations to candidate causal variants by statistical fine-mapping</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>lead SNP可能通过LD标记功能变异</p>
+</li>
+<li><p>同一区域可能包含多个独立因果变异</p>
+</li>
+<li><p>结合统计证据与功能注释缩小候选范围</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  利用关联统计量与LD估计各候选变异的因果概率 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>PIP &#40;后验纳入概率&#41;与Credible set &#40;可信集合&#41;</h1>
+<div class="course-kicker"> 06 / Statistical fine-mapping &#40;统计精细定位&#41; </div>
+<div class="expert-equation"> PIPⱼ &#61; ΣM: j∈M P&#40;M | 数据、LD、先验&#41; </div>
+<ul>
+<li><p>对包含该变异的候选模型后验概率求和</p>
+</li>
+<li><p>可信集合汇总指定覆盖水平下的候选变异</p>
+</li>
+<li><p>多因果模型需分别解释各信号及集合</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  PIP衡量变异进入因果模型的后验概率 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>LD与精细定位分辨率</h1>
+<div class="course-kicker"> 06 / Statistical fine-mapping &#40;统计精细定位&#41; </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:65%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/fine-mapping.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="35%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>红点：边际关联 −log₁₀P</p>
+</li>
+<li><p>绿柱：后验纳入概率 PIP</p>
+</li>
+<li><p>调整LD，比较关联峰与概率分布</p>
+</li>
+<li><p>Tooltip显示95&#37;可信集合成员</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-note"><legend class="hadmon-legend admon-legend-note"> 计算条件</legend>
+  单因果假设；正态效应先验。PIP由近似Bayes factor与先验归一化得到。 
+</fieldset>
+ 
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  高LD使多个候选变异分摊后验概率。 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Fine-mapping的数据要求</h1>
+<div class="course-kicker"> 06 / Statistical fine-mapping &#40;统计精细定位&#41; </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/fine-challenges.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2025_Li_Towards_improved_fine-mapping_of_candidate_causal_variants.pdf#page=11" target="_blank" rel="noopener noreferrer"> modified from Fig. 4 of Li & Zhou (2025), Towards improved fine-mapping of candidate causal variants</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>优先使用研究群体内或匹配材料的LD</p>
+</li>
+<li><p>核对等位方向、样本量及缺失变异</p>
+</li>
+<li><p>报告因果数设置、先验与可信集合稳定性</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  关联统计量与LD参考的一致性影响后验概率的可靠性 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>POST-GWAS &#40;关联后分析&#41;</h1>
+<div class="course-kicker"> 章节过渡 </div>
+<p><div class="doctoral-divider"></p>
+<h2 id="集合关联_共定位_mr"><a href="#集合关联_共定位_mr" class="header-anchor">集合关联 → 共定位 → MR</a></h2>
+<p>从区域和变异层面扩展到基因、通路及性状间关系。 </div> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Set analysis &#40;集合关联分析&#41;</h1>
+<div class="course-kicker"> 07 / POST-GWAS：集合、共定位与MR </div>
+<table><tr><th align="right">层级</th><th align="right">输入</th><th align="right">典型问题</th></tr><tr><td align="right">区域SNP-set</td><td align="right">z、LD或个体基因型</td><td align="right">这个区域是否有关联？</td></tr><tr><td align="right">gene-set</td><td align="right">基因统计量、集合定义</td><td align="right">集合比背景更相关吗？</td></tr><tr><td align="right">expression-set</td><td align="right">表达矩阵E或表达关联统计&#43;相关</td><td align="right">这些表达特征是否联合关联？</td></tr></table>
+<ul>
+<li><p>SNP-set：基因或区域内的多个变异</p>
+</li>
+<li><p>Gene-set：通路或功能相关基因集合</p>
+</li>
+<li><p>Expression-set：一组表达特征</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  联合评价一组变异、基因或表达特征与性状的关联 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Gene-based与Gene-set analysis &#40;基因与基因集分析&#41;</h1>
+<div class="course-kicker"> 07 / POST-GWAS：集合、共定位与MR </div>
+<table><tr><th align="right">层级</th><th align="right">输入</th><th align="right">输出</th></tr><tr><td align="right">基因 / 区域</td><td align="right">SNP统计与LD</td><td align="right">联合关联p值</td></tr><tr><td align="right">基因集合</td><td align="right">基因统计与集合定义</td><td align="right">通路或功能集合关联</td></tr><tr><td align="right">解释</td><td align="right">结合组织与功能注释</td><td align="right">候选机制与后续验证</td></tr></table>
+<ul>
+<li><p>基因检验：综合基因内多个SNP并处理LD</p>
+</li>
+<li><p>基因集检验：比较集合与背景的关联程度</p>
+</li>
+<li><p>结果依赖SNP映射、基因边界和集合定义</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  从SNP层面汇总到基因和通路，研究联合关联与功能富集 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Colocalization &#40;共定位分析&#41;</h1>
+<div class="course-kicker"> 07 / POST-GWAS：集合、共定位与MR </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/molqtl-sharing.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2023_Aguet_Molecular_quantitative_trait_loci.pdf#page=13" target="_blank" rel="noopener noreferrer"> modified from Fig. 6 of Aguet et al. (2023), Molecular quantitative trait loci</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>H0：均无关联；H1/H2：仅一个性状关联</p>
+</li>
+<li><p>H3：两个性状关联于不同因果变异</p>
+</li>
+<li><p>H4：两个性状共享因果变异</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  比较两个性状在同一区域是否共享因果变异 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Colocalization的后验概率</h1>
+<div class="course-kicker"> 07 / POST-GWAS：集合、共定位与MR </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:65%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/coloc.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="35%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> 比较两个性状的区域关联模式 · 评价共享先验p12对PP4的影响 · 低功效或多重信号会影响共定位判断 </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  结合H0–H4的后验分布评价共享信号的支持程度 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Mendelian randomization &#40;孟德尔随机化&#41;</h1>
+<div class="course-kicker"> 07 / POST-GWAS：集合、共定位与MR </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/mendelian-randomization-assumptions.svg" class="course-visual" /> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>相关性：工具Z与暴露X有关联</p>
+</li>
+<li><p>独立性：工具与暴露—结局的混杂因素独立</p>
+</li>
+<li><p>排除限制：工具通过暴露影响结局</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  以遗传变异为工具变量估计暴露对结局的因果效应 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>MR的效应估计</h1>
+<div class="course-kicker"> 07 / POST-GWAS：集合、共定位与MR </div>
+<div class="expert-equation"> βIVW &#61; &#91;Σⱼ wⱼ βZX,j βZY,j&#93; / &#91;Σⱼ wⱼ βZX,j²&#93; </div>
+<ul>
+<li><p>单工具：Wald ratio &#61; βZY / βZX</p>
+</li>
+<li><p>多工具：IVW逆方差加权估计</p>
+</li>
+<li><p>检查弱工具、异质性、水平多效性及样本重叠</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  依据工具效应和结局效应估计因果效应，并进行敏感性分析 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Horizontal pleiotropy &#40;水平多效性&#41;</h1>
+<div class="course-kicker"> 07 / POST-GWAS：集合、共定位与MR </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:65%">
+ <div class="course-chart" data-vega-src="/courses/Bioinfo_slides/data/401_PopGen/charts/mr-pleiotropy.vl.json"></p>
+<p></div> 
+</td>
+<td id="lov" width="35%" height=90% align="left">
+ <div class="doctoral-side"> <div class="doctoral-chart-definitions"> βZY&#61;βcausal·βZX&#43;α&#43;ε · α表示经其他通路产生的效应 · 比较α变化前后的IVW回归斜率 </div></p>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  工具变异经暴露以外的通路影响结局时，MR估计可能偏倚 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Molecular QTL与TWAS &#40;分子性状关联&#41;</h1>
+<div class="course-kicker"> 章节过渡 </div>
+<p><div class="doctoral-divider"></p>
+<h2 id="农艺性状_分子性状_候选基因"><a href="#农艺性状_分子性状_候选基因" class="header-anchor">农艺性状 → 分子性状 → 候选基因</a></h2>
+<p>利用表达、剪接与其他分子表型研究遗传作用机制。 </div> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Molecular QTL &#40;分子数量性状位点&#41;</h1>
+<div class="course-kicker"> 08 / 分子性状关联与候选基因 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/molqtl-types.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2023_Aguet_Molecular_quantitative_trait_loci.pdf#page=3" target="_blank" rel="noopener noreferrer"> modified from Fig. 1 of Aguet et al. (2023), Molecular quantitative trait loci</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>eQTL：基因表达；sQTL：可变剪接</p>
+</li>
+<li><p>pQTL：蛋白丰度；甲基化QTL与代谢QTL</p>
+</li>
+<li><p>关注组织、发育时期及环境特异性</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  以分子表型开展关联分析，连接遗传变异与农艺性状 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>Molecular QTL的分析流程</h1>
+<div class="course-kicker"> 08 / 分子性状关联与候选基因 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/molqtl-workflow.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2023_Aguet_Molecular_quantitative_trait_loci.pdf#page=5" target="_blank" rel="noopener noreferrer"> modified from Fig. 2 of Aguet et al. (2023), Molecular quantitative trait loci</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>校正技术批次、群体结构及潜在混杂因素</p>
+</li>
+<li><p>区分cis局部作用与trans远端作用</p>
+</li>
+<li><p>同时考虑位点层面与分子性状层面的多重检验</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  在基因型和分子表型质控后进行关联检验 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>eQTL与sQTL的解读</h1>
+<div class="course-kicker"> 08 / 分子性状关联与候选基因 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/molqtl-splicing.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2023_Aguet_Molecular_quantitative_trait_loci.pdf#page=6" target="_blank" rel="noopener noreferrer"> modified from Fig. 3 of Aguet et al. (2023), Molecular quantitative trait loci</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>eGene：存在显著表达关联的基因</p>
+</li>
+<li><p>sQTL：影响剪接事件或转录本比例的位点</p>
+</li>
+<li><p>比较效应等位、方向和组织特异性</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  遗传变异可分别影响基因表达总量与转录本组成 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>TWAS &#40;转录组关联分析&#41;</h1>
+<div class="course-kicker"> 08 / 分子性状关联与候选基因 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/twas-workflow.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2019_Wainberg_Opportunities_and_challenges_for_transcriptome-wide_association_studies.pdf#page=2" target="_blank" rel="noopener noreferrer"> modified from Fig. 1 of Wainberg et al. (2019), Opportunities and challenges for transcriptome-wide association studies</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>在参考样本中训练基因型到表达量的预测模型</p>
+</li>
+<li><p>在GWAS材料中估计遗传预测表达量Ê&#61;Gw</p>
+</li>
+<li><p>检验预测表达量与目标性状的关联</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  利用遗传预测的表达量检验基因与性状的关联 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>TWAS的统计模型</h1>
+<div class="course-kicker"> 08 / 分子性状关联与候选基因 </div>
+<div class="expert-equation"> ZTWAS ≈ &#40;wᵀz&#41; / √&#40;wᵀRw&#41; </div>
+<ul>
+<li><p>w：表达预测权重；z：SNP关联统计量</p>
+</li>
+<li><p>R：参考群体的LD相关矩阵</p>
+</li>
+<li><p>检查预测准确性、等位方向及组织匹配</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  表达预测权重将多个cis变异的关联信息汇总到基因层面 
+</fieldset>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>TWAS的应用与扩展</h1>
+<div class="course-kicker"> 08 / 分子性状关联与候选基因 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/twas-coregulation.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2019_Wainberg_Opportunities_and_challenges_for_transcriptome-wide_association_studies.pdf#page=5" target="_blank" rel="noopener noreferrer"> modified from Fig. 5 of Wainberg et al. (2019), Opportunities and challenges for transcriptome-wide association studies</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>聚合多个弱效应cis变异，减少检验维度</p>
+</li>
+<li><p>可扩展至蛋白、剪接和甲基化等分子性状</p>
+</li>
+<li><p>预测质量与参考组织影响结果解释</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  整合分子表型可辅助筛选功能相关基因 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>TWAS中的共调控</h1>
+<div class="course-kicker"> 08 / 分子性状关联与候选基因 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/twas-null.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2023_deLeeuw_On_the_interpretation_of_transcriptome-wide_association_studies.pdf#page=9" target="_blank" rel="noopener noreferrer"> modified from Fig. 3 of de Leeuw et al. (2023), On the interpretation of transcriptome-wide association studies</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>比较基因间预测表达相关性</p>
+</li>
+<li><p>结合分子QTL、精细定位与功能注释</p>
+</li>
+<li><p>FOCUS等方法评价基因层面的候选概率</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  共享调控变异和LD可使邻近多个基因同时显著 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>课后思考：TWAS与E-MAGMA</h1>
+<div class="course-kicker"> 08 / Molecular QTL与TWAS </div>
+
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:50%">
+</p>
+<h2>TWAS</h2>
+<ul>
+<li><p>用cis变异预测基因表达，检验预测表达与性状的关联</p>
+</li>
+<li><p>表达预测权重如何训练？LD如何进入检验？</p>
+</li>
+</ul>
+
+</td>
+<td id="lov" width="50%" height=90% align="left">
+
+<h2>E-MAGMA</h2>
+<ul>
+<li><p>利用组织特异性eQTL将SNP关联信号映射至基因</p>
+</li>
+<li><p>eQTL映射与表达预测权重有什么区别？</p>
+</li>
+</ul>
+<p>
+</td>
+</tr></table>
+
+
+<fieldset class="hadmon admon-note"><legend class="hadmon-legend admon-legend-note"> 开放问题</legend>
+  两种方法的输入、零假设、组织特异性及LD处理有何异同？同一基因只在一种方法中显著，可能有哪些原因？怎样进一步验证？ 
+</fieldset>
+
+<p><a href="https://academic.oup.com/bioinformatics/article/37/16/2245/6149080" target="_blank" rel="noopener noreferrer"> E-MAGMA: an eQTL-informed method to identify risk genes using genome-wide association study summary statistics (Bioinformatics, 2021)</a> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>候选基因的综合评价</h1>
+<div class="course-kicker"> 08 / 分子性状关联与候选基因 </div>
+<p>
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:73%">
+ <img src="/courses/Bioinfo_slides/data/401_PopGen/figures/gene-prioritization.png" class="course-visual" /> <div class="figure-source"> <a href="/courses/Bioinfo_slides/data/401_PopGen/references/2024_Qi_From_genetic_associations_to_genes.pdf#page=3" target="_blank" rel="noopener noreferrer"> modified from Fig. 2 of Qi et al. (2024), From genetic associations to genes: methods, applications, and challenges</a> </div> 
+</td>
+<td id="lov" width="27%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<ul>
+<li><p>GWAS与fine-mapping：定位候选变异</p>
+</li>
+<li><p>分子QTL、TWAS与coloc：筛选相关基因</p>
+</li>
+<li><p>MR与功能实验：研究作用方向和生物学机制</p>
+</li>
+</ul>
+<p>
+<fieldset class="hadmon admon-error"><legend class="hadmon-legend admon-legend-error"> 要点</legend>
+  整合遗传定位、分子性状和功能实验研究性状形成机制 
+</fieldset>
+ </div> 
+</td>
+</tr></table>
+ </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>GWAS与遗传定位：教程和经典方法</h1>
+<div class="course-kicker"> 自学参考 </div>
+<p><div class="doctoral-reading"> 
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:48%">
+</p>
+<h3>教程 / 综述</h3>
+<ul>
+<li><p><a href="/courses/Bioinfo_slides/data/401_PopGen/references/2023_ZhangLab_GAPIT_v3_User_manual.pdf" target="_blank" rel="noopener noreferrer"> GAPIT User Manual · §3.1、§3.6–3.13</a></p>
+</li>
+<li><p><a href="https://cloufield.github.io/GWASTutorial/" target="_blank" rel="noopener noreferrer"> HE Yunye et al. · GWASTutorial</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1038/s43586-021-00056-9" target="_blank" rel="noopener noreferrer"> Uffelmann et al. · GWAS Primer</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1146/annurev-arplant-050213-035715" target="_blank" rel="noopener noreferrer"> Huang & Han · 作物自然变异与 GWAS（Annual Review）</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1038/nrg3908" target="_blank" rel="noopener noreferrer"> Ott et al. · Genetic linkage analysis</a></p>
+</li>
+</ul>
+<p>
+</td>
+<td id="lov" width="52%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<h3 id="经典模型"><a href="#经典模型" class="header-anchor">经典模型</a></h3>
+<ul>
+<li><p><a href="https://doi.org/10.1038/ng1702" target="_blank" rel="noopener noreferrer"> Yu et al. · Unified mixed model</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1371/journal.pgen.1005767" target="_blank" rel="noopener noreferrer"> Liu et al. · FarmCPU</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1093/gigascience/giy154" target="_blank" rel="noopener noreferrer"> Huang et al. · BLINK</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1038/s41588-019-0530-8" target="_blank" rel="noopener noreferrer"> Jiang et al. · A resource-efficient tool for mixed model association analysis of large-scale data</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1093/gigascience/giaa044" target="_blank" rel="noopener noreferrer"> Chu et al. · Iterative hard thresholding in GWAS: generalized linear models, prior weights, and double sparsity</a></p>
+</li>
+</ul>
+<h3 id="遗传与ld"><a href="#遗传与ld" class="header-anchor">遗传与LD</a></h3>
+<ul>
+<li><p><a href="https://doi.org/10.1038/nrg2361" target="_blank" rel="noopener noreferrer"> Slatkin · Linkage disequilibrium</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1111/tpj.12105" target="_blank" rel="noopener noreferrer"> Takagi et al. · 水稻 QTL-seq</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1371/journal.pcbi.1002255" target="_blank" rel="noopener noreferrer"> Magwene et al. · BSA-seq statistics</a></p>
+</li>
+</ul>
+<p></div> 
+</td>
+</tr></table>
+ </div> </section>
+<section class="bioinfo-course expert-course doctoral-course" data-transition="none"><img src="/assets/slides/SDAU/SDAU-logo-black.svg" height=35px style="margin: 0 auto;position: absolute;top:-1em;right:0"><hr id="sdauh1"></p>
+<h1>POST-GWAS与分子性状：综述和工具</h1>
+<div class="course-kicker"> 自学参考 </div>
+<p><div class="doctoral-reading"> 
+<table id="lov"><tr>
+<td id="lov" height=90% style="width:48%">
+</p>
+<h3>综述</h3>
+<ul>
+<li><p><a href="https://doi.org/10.1038/s41576-018-0016-z" target="_blank" rel="noopener noreferrer"> Schaid et al. · Statistical fine-mapping</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1038/s41576-025-00869-4" target="_blank" rel="noopener noreferrer"> Li & Zhou · Improved fine-mapping</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1038/s43586-022-00188-6" target="_blank" rel="noopener noreferrer"> Aguet et al. · Molecular quantitative trait loci</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1038/s41588-019-0385-z" target="_blank" rel="noopener noreferrer"> Wainberg et al. · Opportunities and challenges for TWAS</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1038/s43586-021-00092-5" target="_blank" rel="noopener noreferrer"> Sanderson et al. · Mendelian randomization Primer</a></p>
+</li>
+</ul>
+<p>
+</td>
+<td id="lov" width="52%" height=90% align="left">
+ <div class="doctoral-side"></p>
+<h3 id="方法"><a href="#方法" class="header-anchor">方法</a></h3>
+<ul>
+<li><p><a href="https://doi.org/10.1371/journal.pcbi.1004219" target="_blank" rel="noopener noreferrer"> de Leeuw et al. · MAGMA</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1111/rssb.12388" target="_blank" rel="noopener noreferrer"> Wang et al. · SuSiE</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1371/journal.pgen.1004383" target="_blank" rel="noopener noreferrer"> Giambartolomei et al. · coloc</a></p>
+</li>
+<li><p><a href="https://doi.org/10.1371/journal.pgen.1010921" target="_blank" rel="noopener noreferrer"> de Leeuw et al. · Interpretation of TWAS</a></p>
+</li>
+</ul>
+<h3 id="工具"><a href="#工具" class="header-anchor">工具</a></h3>
+<ul>
+<li><p><a href="https://www.cog-genomics.org/plink/1.9/postproc#clump" target="_blank" rel="noopener noreferrer"> PLINK 1.9 · --clump 官方文档</a></p>
+</li>
+<li><p><a href="https://stephenslab.github.io/susieR/articles/finemapping_summary_statistics.html" target="_blank" rel="noopener noreferrer"> susieR · Summary statistics fine-mapping</a></p>
+</li>
+<li><p><a href="https://chr1swallace.github.io/coloc/articles/a01_intro.html" target="_blank" rel="noopener noreferrer"> coloc · Assumptions and SuSiE extension</a></p>
+</li>
+<li><p><a href="https://gusevlab.org/projects/fusion/" target="_blank" rel="noopener noreferrer"> FUSION · TWAS</a></p>
+</li>
+<li><p><a href="https://mrcieu.github.io/TwoSampleMR/" target="_blank" rel="noopener noreferrer"> TwoSampleMR</a></p>
+</li>
+<li><p><a href="https://openmendel.github.io/MendelIHT.jl/stable/" target="_blank" rel="noopener noreferrer"> OpenMendel · MendelIHT documentation</a></p>
+</li>
+</ul>
+<p></div> 
+</td>
+</tr></table>
+ </div> </section>
+
+</div><script src="/libs/courses/401-popgen/runtime.js"></script><script src="/courses/Bioinfo_slides/data/007_010_Reveal/course.js"></script>
+
+</div><!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
+
+
+ <!-- seperate reveal.js scripts so that I can control it with 'revealslide=true' in the md file -->
+
+</div>
+
+<script src="/libs/reveal/dist/reveal.js"></script>
+<script src="/libs/reveal/plugin/notes/notes.js"></script>
+<script src="/libs/reveal/plugin/markdown/markdown.js"></script>
+<script src="/libs/reveal/plugin/highlight/highlight.js"></script>
+<script src="/libs/reveal/plugin/search/search.js"></script>
+<script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script src="/libs/katex/reveal-local.js"></script>
+<script src="/libs/reveal/plugin/animate/plugin.js"></script>
+<script src="/libs/reveal/plugin/animate/svg.min.js"></script>
+<script src="/libs/reveal/plugin/chalkboard/plugin.js"></script>
+<script src="/libs/reveal/plugin/customcontrols/plugin.js"></script>
+<script src="/libs/reveal/plugin/chart/chart.min.js"></script>
+<script src="/libs/reveal/plugin/chart/plugin.js"></script>
+<!-- <script src="/libs/reveal/plugin/reveald3/plugin.js"></script> -->
+<script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+        hash: true,
+        width: 1400,
+        height: 700,
+        margin: 0.04,
+        center: false,
+        controls: true,
+        // controlsTutorial: true,
+        disableLayout: false,
+        slideNumber: 'c/t',
+        showSlideNumber: 'all', // all | print | speaker
+        touch: true,
+        // Learn about plugins: https://revealjs.com/plugins/
+        plugins: [ 
+            RevealMarkdown,
+            RevealHighlight,
+            RevealNotes,
+            RevealLocalMath,
+            RevealSearch,
+            RevealAnimate,
+            RevealCustomControls,
+            RevealChalkboard,
+            RevealChart,
+            // Reveald3
+        ],
+        animate: {
+            autoplay: true
+        },
+        chalkboard: {
+            boardmarkerWidth: 3,
+            chalkWidth: 7,
+            chalkEffect: 1.0,
+            storage: null,
+            src: null,
+            readOnly: undefined,
+            transition: 800,
+            theme: "whiteboard", // whiteboard, chalkboard
+            // background: ['rgba(127,127,127,.1)', path + 'img/blackboard.png'],
+            // background: ['rgba(127,127,127,.1)', path + 'img/whiteboard.png'],
+            grid: { color: '#F0F0F0', distance: 80, width: 1 },
+            eraser: { src: path + 'img/sponge.png', radius: 20 },
+            boardmarkers : [
+                { color: 'rgba(50,50,50,1)', cursor: 'url(' + path + 'img/boardmarker-black.png), auto'},
+                { color: 'rgba(30,144,255, 1)', cursor: 'url(' + path + 'img/boardmarker-blue.png), auto'},
+                { color: 'rgba(220,20,60,1)',   cursor: 'url(' + path + 'img/boardmarker-red.png), auto'},
+                { color: 'rgba(50,205,50,1)',   cursor: 'url(' + path + 'img/boardmarker-green.png), auto'},
+                { color: 'rgba(255,140,0,1)',   cursor: 'url(' + path + 'img/boardmarker-orange.png), auto'},
+                { color: 'rgba(150,0,20150,1)', cursor: 'url(' + path + 'img/boardmarker-purple.png), auto'},
+                { color: 'rgba(255,220,0,1)',   cursor: 'url(' + path + 'img/boardmarker-yellow.png), auto'}
+            ],
+            chalks: [
+                { color: 'rgba(50,50,50,1)', cursor: 'url(' + path + 'img/chalk-white.png), auto'},
+                { color: 'rgba(30,144,255, 1)', cursor: 'url(' + path + 'img/chalk-blue.png), auto'},
+                { color: 'rgba(220,20,60,1)',   cursor: 'url(' + path + 'img/chalk-red.png), auto'},
+                { color: 'rgba(50,205,50,1)',   cursor: 'url(' + path + 'img/chalk-green.png), auto'},
+                { color: 'rgba(255,140,0,1)',   cursor: 'url(' + path + 'img/chalk-orange.png), auto'},
+                { color: 'rgba(150,0,20150,1)', cursor: 'url(' + path + 'img/chalk-purple.png), auto'},
+                { color: 'rgba(255,220,0,1)',   cursor: 'url(' + path + 'img/chalk-yellow.png), auto'}
+            ]
+        },
+        customcontrols: {
+            controls: [
+                {
+                    icon: '<i class="fa fa-file"></i>',
+                    title: 'Blackboard (B)',
+                    action: 'RevealChalkboard.toggleChalkboard();'
+                },
+                {
+                    icon: '<i class="fa fa-pencil"></i>',
+                    title: 'Canvas (C)',
+                    action: 'RevealChalkboard.toggleNotesCanvas();'
+                }
+            ]
+        },
+        chart: {
+            defaults: {
+                color: '#090909', // color of labels
+                scale: {
+                    // beginAtZero: true,
+                    // ticks: { stepSize: 5 },
+                    grid: { color: "#dfdfdf" }, // color of grid lines
+                },
+            },
+            line: {
+                borderColor: ["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"],
+            },
+            bar: { backgroundColor: ["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"] },
+            pie: { backgroundColor: [["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"]] },
+        },
+    });
+</script>
+</body>
+</html>
+ 

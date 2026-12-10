@@ -1,0 +1,82 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 735,
+  "height": 400,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 16,
+      "titleFontSize": 18,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 15
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "sampleSize",
+      "value": 300,
+      "bind": {
+        "input": "range",
+        "min": 100,
+        "max": 2000,
+        "step": 100,
+        "name": "二倍体样本 N："
+      }
+    },
+    {
+      "name": "maf",
+      "value": 0.05,
+      "bind": {
+        "input": "range",
+        "min": 0.005,
+        "max": 0.5,
+        "step": 0.005,
+        "name": "MAF："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/maf-information.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.quantity==='次要等位份数 MAC' ? 2*sampleSize*maf : datum.quantity==='次要纯合期望数' ? sampleSize*maf*maf : sampleSize*2*maf*(1-maf)",
+      "as": "value"
+    }
+  ],
+  "mark": "bar",
+  "encoding": {
+    "y": {
+      "field": "quantity",
+      "type": "nominal",
+      "title": null
+    },
+    "x": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "计数 / 信息量（单位不同，比较变化趋势）"
+    },
+    "color": {
+      "field": "quantity",
+      "type": "nominal",
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "quantity"
+      },
+      {
+        "field": "value",
+        "format": ".2f"
+      }
+    ]
+  }
+}

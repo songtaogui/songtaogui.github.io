@@ -1,0 +1,163 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 740,
+  "height": 385,
+  "config": {
+    "font": "Microsoft YaHei",
+    "axis": {
+      "labelFontSize": 16,
+      "titleFontSize": 18,
+      "labelAngle": 0
+    },
+    "legend": {
+      "labelFontSize": 15
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "shift",
+      "value": 0,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "name": "第二性状峰位移："
+      }
+    },
+    {
+      "name": "priorShared",
+      "value": 1e-05,
+      "bind": {
+        "input": "range",
+        "min": 1e-06,
+        "max": 0.0001,
+        "step": 1e-06,
+        "name": "共享先验 p12："
+      }
+    }
+  ],
+  "data": {
+    "url": "/courses/Bioinfo_slides/data/401_PopGen/charts/coloc.data.json",
+    "format": {
+      "type": "json"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "exp(10-1.8*pow(datum.variant-2,2))",
+      "as": "BF1"
+    },
+    {
+      "calculate": "exp(10-1.8*pow(datum.variant-2-shift,2))",
+      "as": "BF2"
+    },
+    {
+      "calculate": "datum.BF1*datum.BF2",
+      "as": "product"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "BF1",
+          "as": "sum1"
+        },
+        {
+          "op": "sum",
+          "field": "BF2",
+          "as": "sum2"
+        },
+        {
+          "op": "sum",
+          "field": "product",
+          "as": "same"
+        }
+      ]
+    },
+    {
+      "calculate": "1",
+      "as": "H0"
+    },
+    {
+      "calculate": "0.0001*datum.sum1",
+      "as": "H1"
+    },
+    {
+      "calculate": "0.0001*datum.sum2",
+      "as": "H2"
+    },
+    {
+      "calculate": "0.00000001*(datum.sum1*datum.sum2-datum.same)",
+      "as": "H3"
+    },
+    {
+      "calculate": "priorShared*datum.same",
+      "as": "H4"
+    },
+    {
+      "fold": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ],
+      "as": [
+        "hypothesis",
+        "weight"
+      ]
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "weight",
+          "as": "total"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.weight/datum.total",
+      "as": "posterior"
+    }
+  ],
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "field": "hypothesis",
+      "type": "nominal",
+      "axis": {
+        "labelAngle": 0
+      },
+      "title": "H3：不同变异；H4：共享变异"
+    },
+    "y": {
+      "field": "posterior",
+      "type": "quantitative",
+      "title": "假设后验概率",
+      "scale": {
+        "domain": [
+          0,
+          1
+        ]
+      }
+    },
+    "color": {
+      "field": "hypothesis",
+      "type": "nominal",
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "hypothesis"
+      },
+      {
+        "field": "posterior"
+      }
+    ]
+  }
+}
