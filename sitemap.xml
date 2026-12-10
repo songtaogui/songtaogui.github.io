@@ -272,8 +272,8 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/index.html</loc>
-    <lastmod>2024-08-06</lastmod>
+    <loc>https://songtaogui.github.io/posts/2016/12/Office_word_High_CPU_using/index.html</loc>
+    <lastmod>2023-08-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -286,6 +286,12 @@
 <url>
     <loc>https://songtaogui.github.io/posts/2016/12/misa_primer3_pipeline/index.html</loc>
     <lastmod>2024-08-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://songtaogui.github.io/notebooks/work/ZZestDepth/index.html</loc>
+    <lastmod>2023-08-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -314,7 +320,7 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/notebooks/VegaLite/index.html</loc>
+    <loc>https://songtaogui.github.io/notebooks/VegaLite/01_view/index.html</loc>
     <lastmod>2023-08-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -344,8 +350,8 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/notebooks/JuliaDataScience/index.html</loc>
-    <lastmod>2023-08-16</lastmod>
+    <loc>https://songtaogui.github.io/notebooks/JuliaDataScience/Bootstrap/index.html</loc>
+    <lastmod>2024-07-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -482,12 +488,6 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/notebooks/work/ZZestDepth/index.html</loc>
-    <lastmod>2023-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://songtaogui.github.io/notebooks/private/whippet/index.html</loc>
     <lastmod>2023-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -596,7 +596,7 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/notebooks/OpenMendelPkgs/index.html</loc>
+    <loc>https://songtaogui.github.io/notebooks/OpenMendelPkgs/ADMIXTURE/index.html</loc>
     <lastmod>2023-08-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -854,8 +854,8 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/notebooks/BioJuliaPkgs/index.html</loc>
-    <lastmod>2023-08-16</lastmod>
+    <loc>https://songtaogui.github.io/notebooks/BioJuliaPkgs/Automa/index.html</loc>
+    <lastmod>2023-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -992,14 +992,14 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/posts/index.html</loc>
-    <lastmod>2024-08-05</lastmod>
+    <loc>https://songtaogui.github.io/posts/2017/03/sicer-usage/index.html</loc>
+    <lastmod>2023-08-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/notebooks/JuliaProgramingSkills/index.html</loc>
-    <lastmod>2024-08-05</lastmod>
+    <loc>https://songtaogui.github.io/notebooks/JuliaProgramingSkills/BitOperation/index.html</loc>
+    <lastmod>2023-08-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -1017,18 +1017,6 @@
 </url>
 <url>
     <loc>https://songtaogui.github.io/notebooks/BioJuliaPkgs/FASTX/index.html</loc>
-    <lastmod>2023-08-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://songtaogui.github.io/notebooks/JuliaDataScience/Bootstrap/index.html</loc>
-    <lastmod>2024-07-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://songtaogui.github.io/notebooks/JuliaProgramingSkills/BitOperation/index.html</loc>
     <lastmod>2023-08-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1142,18 +1130,6 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/posts/2017/03/sicer-usage/index.html</loc>
-    <lastmod>2023-08-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://songtaogui.github.io/notebooks/VegaLite/01_view/index.html</loc>
-    <lastmod>2023-08-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://songtaogui.github.io/notebooks/BioJuliaPkgs/BioAlignments/index.html</loc>
     <lastmod>2023-08-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -1173,12 +1149,6 @@
 </url>
 <url>
     <loc>https://songtaogui.github.io/posts/2018/07/snp_slidewin_to_bin/index.html</loc>
-    <lastmod>2023-08-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://songtaogui.github.io/notebooks/OpenMendelPkgs/ADMIXTURE/index.html</loc>
     <lastmod>2023-08-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1226,12 +1196,6 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://songtaogui.github.io/posts/2016/12/Office_word_High_CPU_using/index.html</loc>
-    <lastmod>2023-08-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://songtaogui.github.io/courses/Bioinfo_slides/203_Stats-regression/index.html</loc>
     <lastmod>2026-10-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -1258,12 +1222,6 @@
 <url>
     <loc>https://songtaogui.github.io/notebooks/BioJuliaPkgs/Kmers/index.html</loc>
     <lastmod>2023-08-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://songtaogui.github.io/notebooks/BioJuliaPkgs/Automa/index.html</loc>
-    <lastmod>2023-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
 </url>

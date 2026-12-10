@@ -1,0 +1,78 @@
+
+[pages."notebooks/private/random_ideas.md"]
+output = "__site/notebooks/private/random_ideas/index.html"
+source_sha256 = "54a0103a19f0e2eba9864e82be6a052b81bfcd37191c87e1901c0b772b01f853"
+output_sha256 = "5f96121f7665e5eba4b9522b61e84c7daa184ac152f2e6cb7d2590c0c9f91b66"
+level = 1
+
+[pages."notebooks/work/MaizeMethylML_note.md"]
+output = "__site/notebooks/work/MaizeMethylML_note/index.html"
+source_sha256 = "dd8c403ab273bebd4f5a6a1de81cde3ec28cbea97be434d61e652cf937e81391"
+output_sha256 = "7a58cc58cbd369849b3c0ffd999a441eb8eae3be00c48ad3928e83e308e8a098"
+level = 2
+
+[pages."notebooks/private/MyWheatNote.md"]
+output = "__site/notebooks/private/MyWheatNote/index.html"
+source_sha256 = "81d28cd973046ca6ab16d40ed86b5853efbdddbab144205871c8935fc961d6af"
+output_sha256 = "cd14aba73a4823f5520ab4ac785354f08842d14d119369ddb4da1c9863b6399b"
+level = 1
+
+[pages."notebooks/Bioinformatics/found_comp_bio.md"]
+output = "__site/notebooks/Bioinformatics/found_comp_bio/index.html"
+source_sha256 = "29f280e79ce6078257f40a45318583f877d0afcccd23cf8af43a03246760541d"
+output_sha256 = "51971113a91493793eca9b0a35edff064a8e38fdcc173081994079d1d701659d"
+level = 1
+
+[pages."notebooks/private/TODO.md"]
+output = "__site/notebooks/private/TODO/index.html"
+source_sha256 = "63a783ede5296363626871cfc0106b692c76ff1f582c9ed344fb3e0fa3144677"
+output_sha256 = "e12e6e02e485408851a33cdd032ac7a19dfefe98755c484effd5acd6396f9aa3"
+level = 1
+
+[pages."notebooks/private/whippet.md"]
+output = "__site/notebooks/private/whippet/index.html"
+source_sha256 = "688de6b874e5b378eb3c95e1d3065813dacf010681112e04eddcf654006d28f6"
+output_sha256 = "b36c7f67d7a2a5662659df730c68dc3492fcf29df9eb5683903833a044e310f1"
+level = 1
+
+[pages."notebooks/work/ZZestDepth.md"]
+output = "__site/notebooks/work/ZZestDepth/index.html"
+source_sha256 = "0db5ef59b3acf9e50f8de748d83904f77a00b20501100bb1689c941607c10c44"
+output_sha256 = "a516ba818554f0861b4fe99e8c053d2ba06f5656adbb5fa30b5a615a85ac8359"
+level = 2
+
+[pages."notebooks/Bioinformatics/Graph_Genome.md"]
+output = "__site/notebooks/Bioinformatics/Graph_Genome/index.html"
+source_sha256 = "ca9536c4d57783a1a5622b17fa133bf52858bb3e6253aed349f64acfc93e8aa4"
+output_sha256 = "51111fc54e1f9fa7ffb44fbb8f612d81a5d31c6d8a7b1c92576cbdc951111057"
+level = 1
+
+[pages."notebooks/work/zeamap-req-1027.md"]
+output = "__site/notebooks/work/zeamap-req-1027/index.html"
+source_sha256 = "c0c735a7d346311e6266b53e992da425bcab79d023361e5716bb14093eccc1e9"
+output_sha256 = "6fdb6da00e10c57f4558c1d31e7e63bd34d90e23deea7e81270091780d7d5307"
+level = 2
+
+[pages."notebooks/private/Wlab_Bioinfo.md"]
+output = "__site/notebooks/private/Wlab_Bioinfo/index.html"
+source_sha256 = "7a66a8b29e6653024a59f301afe0a4c236b87fde9de2b4c41ed323d21aa6cbc1"
+output_sha256 = "c584902724bd4a802c5d3b58ed52d43d078b67d2efb3c3b34dd76f7cb15921b2"
+level = 2
+
+[pages."notebooks/work/zeamap-pheno-meta.md"]
+output = "__site/notebooks/work/zeamap-pheno-meta/index.html"
+source_sha256 = "23e1992f44b6eb721bfe492dca4d45ac60f6339249ee04fe6a3106544f1a8094"
+output_sha256 = "8a856139664e2aac21ef33c0fb88b69ab6e8b6d002f169d2fc0076a7bcda60a2"
+level = 2
+
+[pages."notebooks/private/zyx.md"]
+output = "__site/notebooks/private/zyx/index.html"
+source_sha256 = "0fb8204aef5ea2b0819b31b3c59bf0e5187be52ab0cfe38aa3c324b9155b3ca7"
+output_sha256 = "5451147ea3290cf7d84455167388f3bed308e19b8228b50a9e7e22acab4f6c9d"
+level = 3
+
+[pages."notebooks/work/wlab_wpy.md"]
+output = "__site/notebooks/work/wlab_wpy/index.html"
+source_sha256 = "9219ee2cbfd81e4dc29114f8ba4a039c6fe1ca0d9177d190aefcd8b14dd68dad"
+output_sha256 = "daab8895c81c63dd5d8f8ee032ed0a89a52dbbd77bd8fe5dfbb632e2df00a8f2"
+level = 2
