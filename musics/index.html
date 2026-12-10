@@ -42,7 +42,8 @@
         };
         window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
     </script> -->
-    
+    <link rel=stylesheet href="/css/site-search.css">
+
 <link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
     crossorigin=anonymous>
 <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
@@ -57,7 +58,6 @@
 <link rel=stylesheet href="/css/codeset.css">
 <link rel=stylesheet href="/css/admonition.css">
 <link rel=stylesheet href="/css/cv.css">
-<link rel=stylesheet href="/css/search-box.css">
 <link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
 <link rel=stylesheet href="/css/vega.css">
 
@@ -93,16 +93,6 @@
 </head>
 
 <body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
-    <!-- Swiftype -->
-    <script type="text/javascript">
-        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
-        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
-        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
-        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
-        
-        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
-    </script>
-    
      <!-- control the navbar of my blog -->
 <nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
     <div class=container>
@@ -133,41 +123,19 @@
                 <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
             </ul>
         </div>
-        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
-        </div> -->
-        <!-- 基于bing site搜索: -->
-        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-            <form action="https://bing.com/search" id="searchForm">
-                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
+        <div class="navbar-search" data-pagefind-ignore>
+            <form class="navbar-search-form" role="search" autocomplete="off">
+                <input id="navbar-search-input" type="search" name="q" placeholder="Search this site, press Enter" aria-label="Search this site" aria-controls="navbar-search-results" disabled>
+                <button class="navbar-search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="navbar-search-input">
+                    <span aria-hidden="true"></span>
+                </button>
             </form>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
+            <div id="navbar-search-results" class="navbar-search-results" hidden>
+                <p class="navbar-search-status" role="status"></p>
+                <ul class="navbar-search-list"></ul>
+            </div>
         </div>
+        <script src="/libs/search/navbar-search.js" defer></script>
         <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
         <div class="nav-icon">
             <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
@@ -181,7 +149,8 @@
         </div>
 
     </div>
-</nav> 
+</nav>
+ 
 
     <span class="js-widget-page d-none"></span>
 
@@ -319,38 +288,6 @@ left: 0 !important;
  
 
 
-<!--看板 白猫-->
-    <script src="https://eqcn.ajz.miesnfu.com/wp-content/plugins/wp-3d-pony/live2dw/lib/L2Dwidget.min.js"></script>
-    <script>
-      L2Dwidget.init({
-        "model": {
-          jsonPath: "https://unpkg.com/live2d-widget-model-tororo@1.0.5/assets/tororo.model.json", <!--这里改模型，前面后面都要改-->
-          "scale": 1
-        },
-        "display": {
-          "position": "left", <!--设置看板娘的上下左右位置-->
-          "width": 100,
-          "height": 200,
-          "hOffset": 0,
-          "vOffset": 0
-        },
-        "mobile": {
-          "show": true,
-          "scale": 0.5
-        },
-        "react": {
-          "opacityDefault": 0.9, <!--设置透明度-->
-          "opacityOnHover": 0.5
-        }
-      });
-      window.onload = function() {
-        $("#live2dcanvas").attr("style", "position: fixed; opacity: 0.9;right: 0%;bottom:1%;z-index: 1;pointer-events: none;margin-top:0%;")
-      }
-    </script>
-
-
-
-
 </div>
 <!-- article style -->
 
@@ -377,7 +314,7 @@ left: 0 !important;
                 href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
             Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
             Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
-            <strong>&copy; Songtao Gui</strong>. Last modified: August 04, 2023.
+            <strong>&copy; Songtao Gui</strong>. Last modified: December 10, 2026.
           </p>
     </footer>
     

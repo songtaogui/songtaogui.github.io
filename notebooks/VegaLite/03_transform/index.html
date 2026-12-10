@@ -45,7 +45,8 @@
         };
         window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
     </script> -->
-    
+    <link rel=stylesheet href="/css/site-search.css">
+
 <link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
     crossorigin=anonymous>
 <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
@@ -60,7 +61,6 @@
 <link rel=stylesheet href="/css/codeset.css">
 <link rel=stylesheet href="/css/admonition.css">
 <link rel=stylesheet href="/css/cv.css">
-<link rel=stylesheet href="/css/search-box.css">
 <link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
 <link rel=stylesheet href="/css/vega.css">
 
@@ -99,16 +99,6 @@
 </head>
 
 <body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
-    <!-- Swiftype -->
-    <script type="text/javascript">
-        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
-        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
-        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
-        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
-        
-        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
-    </script>
-    
      <!-- control the navbar of my blog -->
 <nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
     <div class=container>
@@ -139,41 +129,19 @@
                 <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
             </ul>
         </div>
-        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
-        </div> -->
-        <!-- 基于bing site搜索: -->
-        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-            <form action="https://bing.com/search" id="searchForm">
-                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
+        <div class="navbar-search" data-pagefind-ignore>
+            <form class="navbar-search-form" role="search" autocomplete="off">
+                <input id="navbar-search-input" type="search" name="q" placeholder="Search this site, press Enter" aria-label="Search this site" aria-controls="navbar-search-results" disabled>
+                <button class="navbar-search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="navbar-search-input">
+                    <span aria-hidden="true"></span>
+                </button>
             </form>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
+            <div id="navbar-search-results" class="navbar-search-results" hidden>
+                <p class="navbar-search-status" role="status"></p>
+                <ul class="navbar-search-list"></ul>
+            </div>
         </div>
+        <script src="/libs/search/navbar-search.js" defer></script>
         <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
         <div class="nav-icon">
             <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
@@ -187,7 +155,8 @@
         </div>
 
     </div>
-</nav> 
+</nav>
+ 
 
     <span class="js-widget-page d-none"></span>
 
@@ -243,7 +212,7 @@
 <td id="lov" height=90% style="width:50%">
 </p>
 <pre><code class="language-json">&#123;
-    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/movies.json&quot;&#125;,
+    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;&#125;,
     &quot;mark&quot;: &quot;bar&quot;,
     &quot;encoding&quot;: &#123;
         &quot;x&quot;: &#123;
@@ -264,7 +233,7 @@
     var opt = {renderer: "canvas",actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/movies.json"},
+        "data": {"url": "/notebooks/VegaLite/data/movies.json"},
     "mark": "bar",
     "encoding": {
         "x": {
@@ -288,7 +257,7 @@
 <td id="lov" height=90% style="width:60%">
 </p>
 <pre><code class="language-json">&#123;
-    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/movies.json&quot;&#125;,
+    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;&#125;,
     &quot;transform&quot;: &#91;&#123;
         &quot;aggregate&quot;: &#91;&#123;
             &quot;op&quot;: &quot;argmax&quot;,
@@ -315,7 +284,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/movies.json"},
+        "data": {"url": "/notebooks/VegaLite/data/movies.json"},
     "transform": [{
         "aggregate": [{
             "op": "argmax",
@@ -351,7 +320,7 @@
 <td id="lov" height=90% style="width:60%">
 </p>
 <pre><code class="language-json">&#123;
-    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/stocks.csv&quot;&#125;,
+    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/stocks.csv&quot;&#125;,
     &quot;transform&quot;: &#91;&#123;&quot;filter&quot;: &quot;datum.symbol &#33;&#61;&#61; &#39;IBM&quot;&#125;&#93;,
     &quot;encoding&quot;: &#123;
         &quot;color&quot;: &#123;
@@ -389,7 +358,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/stocks.csv"},
+        "data": {"url": "/notebooks/VegaLite/data/stocks.csv"},
     "transform": [{"filter": "datum.symbol != 'IBM'"}],
     "encoding": {
         "color": {
@@ -460,7 +429,7 @@
 <td id="lov" height=90% style="width:50%">
 </p>
 <pre><code class="language-json">&#123;
-    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/movies.json&quot;&#125;,
+    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;&#125;,
     &quot;mark&quot;: &quot;bar&quot;,
     &quot;encoding&quot;: &#123;
         &quot;x&quot;: &#123;
@@ -479,7 +448,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/movies.json"},
+        "data": {"url": "/notebooks/VegaLite/data/movies.json"},
     "mark": "bar",
     "encoding": {
         "x": {
@@ -501,7 +470,7 @@
 <td id="lov" height=90% style="width:50%">
 </p>
 <pre><code class="language-json">&#123;
-    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/movies.json&quot;&#125;,
+    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;&#125;,
     &quot;mark&quot;: &quot;bar&quot;,
     &quot;encoding&quot;: &#123;
         &quot;x&quot;: &#123;
@@ -521,7 +490,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/movies.json"},
+        "data": {"url": "/notebooks/VegaLite/data/movies.json"},
     "mark": "bar",
     "encoding": {
         "x": {
@@ -544,7 +513,7 @@
 <td id="lov" height=90% style="width:50%">
 </p>
 <pre><code class="language-json">&#123;
-    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/cars.json&quot;&#125;,
+    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/cars.json&quot;&#125;,
     &quot;mark&quot;: &quot;point&quot;,
     &quot;encoding&quot;: &#123;
         &quot;x&quot;: &#123;&quot;field&quot;: &quot;Horsepower&quot;, &quot;type&quot;: &quot;quantitative&quot;&#125;,
@@ -561,7 +530,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/cars.json"},
+        "data": {"url": "/notebooks/VegaLite/data/cars.json"},
     "mark": "point",
     "encoding": {
         "x": {"field": "Horsepower", "type": "quantitative"},
@@ -664,7 +633,7 @@
 <td id="lov" height=90% style="width:50%">
 </p>
 <pre><code class="language-json">&#123;
-  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/movies.json&quot;&#125;,
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;&#125;,
   &quot;transform&quot;: &#91;
     &#123;
       &quot;bin&quot;: true,
@@ -695,7 +664,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/movies.json"},
+        "data": {"url": "/notebooks/VegaLite/data/movies.json"},
   "transform": [
     {
       "bin": true,
@@ -731,7 +700,7 @@
 <td id="lov" height=90% style="width:50%">
 </p>
 <pre><code class="language-json">&#123;
-  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/movies.json&quot;&#125;,
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;&#125;,
   &quot;mark&quot;: &quot;bar&quot;,
   &quot;encoding&quot;: &#123;
     &quot;x&quot;: &#123;
@@ -750,7 +719,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/movies.json"},
+        "data": {"url": "/notebooks/VegaLite/data/movies.json"},
   "mark": "bar",
   "encoding": {
     "x": {
@@ -773,7 +742,7 @@
 <td id="lov" height=90% style="width:50%">
 </p>
 <pre><code class="language-json">&#123;
-  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/movies.json&quot;&#125;,
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;&#125;,
   &quot;mark&quot;: &quot;bar&quot;,
   &quot;encoding&quot;: &#123;
     &quot;x&quot;: &#123;
@@ -797,7 +766,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/movies.json"},
+        "data": {"url": "/notebooks/VegaLite/data/movies.json"},
   "mark": "bar",
   "encoding": {
     "x": {
@@ -916,7 +885,7 @@
 </p>
 <pre><code class="language-json">&#123;
   &quot;data&quot;: &#123;
-    &quot;url&quot;: &quot;/assets/data/movies.json&quot;
+    &quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;
   &#125;,
   &quot;width&quot;: 400,
   &quot;height&quot;: 400,
@@ -947,7 +916,7 @@
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         "data": {
-    "url": "/assets/data/movies.json"
+    "url": "/notebooks/VegaLite/data/movies.json"
   },
   "width": 400,
   "height": 400,
@@ -984,7 +953,7 @@
   &quot;width&quot;: 400,
   &quot;height&quot;: 300,
   &quot;data&quot;: &#123;
-    &quot;url&quot;: &quot;/assets/data/penguins.json&quot;
+    &quot;url&quot;: &quot;/notebooks/VegaLite/data/penguins.json&quot;
   &#125;,
   &quot;mark&quot;: &quot;area&quot;,
   &quot;transform&quot;: &#91;
@@ -1013,7 +982,7 @@
   "width": 400,
   "height": 300,
   "data": {
-    "url": "/assets/data/penguins.json"
+    "url": "/notebooks/VegaLite/data/penguins.json"
   },
   "mark": "area",
   "transform": [
@@ -1045,7 +1014,7 @@
   &quot;width&quot;: 400,
   &quot;height&quot;: 80,
   &quot;data&quot;: &#123;
-    &quot;url&quot;: &quot;/assets/data/penguins.json&quot;
+    &quot;url&quot;: &quot;/notebooks/VegaLite/data/penguins.json&quot;
   &#125;,
   &quot;mark&quot;: &quot;area&quot;,
   &quot;transform&quot;: &#91;
@@ -1074,7 +1043,7 @@
   "width": 400,
   "height": 80,
   "data": {
-    "url": "/assets/data/penguins.json"
+    "url": "/notebooks/VegaLite/data/penguins.json"
   },
   "mark": "area",
   "transform": [
@@ -1323,7 +1292,7 @@
 <td id="lov" height=90% style="width:50%">
 </p>
 <pre><code class="language-json">&#123;
-  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/movies.json&quot;&#125;,
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;&#125;,
   &quot;transform&quot;: &#91;
     &#123;&quot;filter&quot;: &quot;datum&#91;&#39;IMDB Rating&#39;&#93; &#33;&#61; null&quot;&#125;,
     &#123;
@@ -1367,7 +1336,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/movies.json"},
+        "data": {"url": "/notebooks/VegaLite/data/movies.json"},
   "transform": [
     {"filter": "datum['IMDB Rating'] != null"},
     {
@@ -1415,7 +1384,7 @@
 </p>
 <pre><code class="language-json">&#123;
   &quot;data&quot;: &#123;
-    &quot;url&quot;: &quot;/assets/data/movies.json&quot;
+    &quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;
   &#125;,
   &quot;transform&quot;: &#91;
     &#123;&quot;filter&quot;: &quot;datum&#91;&#39;IMDB Rating&#39;&#93; &#33;&#61; null&quot;&#125;,
@@ -1462,7 +1431,7 @@
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         "data": {
-    "url": "/assets/data/movies.json"
+    "url": "/notebooks/VegaLite/data/movies.json"
   },
   "transform": [
     {"filter": "datum['IMDB Rating'] != null"},
@@ -1513,7 +1482,7 @@
 </p>
 <pre><code class="language-json">&#123;
   &quot;data&quot;: &#123;
-    &quot;url&quot;: &quot;/assets/data/movies.json&quot;
+    &quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;
   &#125;,
   &quot;layer&quot;: &#91;
     &#123;
@@ -1566,7 +1535,7 @@
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         "data": {
-    "url": "/assets/data/movies.json"
+    "url": "/notebooks/VegaLite/data/movies.json"
   },
   "layer": [
     {
@@ -1640,11 +1609,11 @@
 <td id="lov" height=90% style="width:50%">
 </p>
 <pre><code class="language-json">&#123;
-  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/lookup_groups.csv&quot;&#125;,
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/lookup_groups.csv&quot;&#125;,
   &quot;transform&quot;: &#91;&#123;
     &quot;lookup&quot;: &quot;person&quot;,
     &quot;from&quot;: &#123;
-      &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/lookup_people.csv&quot;&#125;,
+      &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/lookup_people.csv&quot;&#125;,
       &quot;key&quot;: &quot;name&quot;,
       &quot;fields&quot;: &#91;&quot;age&quot;, &quot;height&quot;&#93;
     &#125;
@@ -1664,11 +1633,11 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/lookup_groups.csv"},
+        "data": {"url": "/notebooks/VegaLite/data/lookup_groups.csv"},
   "transform": [{
     "lookup": "person",
     "from": {
-      "data": {"url": "/assets/data/lookup_people.csv"},
+      "data": {"url": "/notebooks/VegaLite/data/lookup_people.csv"},
       "key": "name",
       "fields": ["age", "height"]
     }
@@ -1694,7 +1663,7 @@
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         "data": {
-    "url": "/assets/data/stocks.csv",
+    "url": "/notebooks/VegaLite/data/stocks.csv",
     "format": {"parse": {"date": "date"}}
   },
   "width": 650,
@@ -1762,7 +1731,7 @@
 
 <pre><code class="language-json">&#123;
   &quot;data&quot;: &#123;
-    &quot;url&quot;: &quot;/assets/data/stocks.csv&quot;,
+    &quot;url&quot;: &quot;/notebooks/VegaLite/data/stocks.csv&quot;,
     &quot;format&quot;: &#123;&quot;parse&quot;: &#123;&quot;date&quot;: &quot;date&quot;&#125;&#125;
   &#125;,
   &quot;width&quot;: 650,
@@ -1878,7 +1847,7 @@
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         "data": {
-    "url": "/assets/data/normal-2d.json"
+    "url": "/notebooks/VegaLite/data/normal-2d.json"
   },
   "transform": [
     {
@@ -1932,7 +1901,7 @@
 
 <pre><code class="language-json">&#123;
   &quot;data&quot;: &#123;
-    &quot;url&quot;: &quot;/assets/data/normal-2d.json&quot;
+    &quot;url&quot;: &quot;/notebooks/VegaLite/data/normal-2d.json&quot;
   &#125;,
   &quot;transform&quot;: &#91;
     &#123;
@@ -2006,7 +1975,7 @@
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         "data": {
-    "url": "/assets/data/movies.json"
+    "url": "/notebooks/VegaLite/data/movies.json"
   },
   "layer": [
     {
@@ -2074,7 +2043,7 @@
 
 <pre><code class="language-json">&#123;
   &quot;data&quot;: &#123;
-    &quot;url&quot;: &quot;/assets/data/movies.json&quot;
+    &quot;url&quot;: &quot;/notebooks/VegaLite/data/movies.json&quot;
   &#125;,
   &quot;layer&quot;: &#91;
     &#123;
@@ -2165,7 +2134,7 @@
 <p>示例很多, 不放了, 参考<a href="https://vega.github.io/vega-lite/docs/stack.html#layered-bar-chart">这里</a></p>
 <p>一个进阶用法例子: 不用stack, 通过计算更改数值, 实现双向堆叠:</p>
 <pre><code class="language-json">&#123;
-  &quot;data&quot;: &#123; &quot;url&quot;: &quot;/assets/data/population.json&quot;&#125;,
+  &quot;data&quot;: &#123; &quot;url&quot;: &quot;/notebooks/VegaLite/data/population.json&quot;&#125;,
   &quot;transform&quot;: &#91;
     &#123;&quot;filter&quot;: &quot;datum.year &#61;&#61; 2000&quot;&#125;,
     &#123;&quot;calculate&quot;: &quot;datum.sex &#61;&#61; 2 ? &#39;Female&#39; : &#39;Male&#39;&quot;, &quot;as&quot;: &quot;gender&quot;&#125;,
@@ -2201,7 +2170,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": { "url": "/assets/data/population.json"},
+        "data": { "url": "/notebooks/VegaLite/data/population.json"},
   "transform": [
     {"filter": "datum.year == 2000"},
     {"calculate": "datum.sex == 2 ? 'Female' : 'Male'", "as": "gender"},
@@ -2241,7 +2210,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/population.json"},
+        "data": {"url": "/notebooks/VegaLite/data/population.json"},
   "transform": [
     {"filter": "datum.year == 2000"},
     {"calculate": "datum.sex == 2 ? 'Female' : 'Male'", "as": "gender"}
@@ -2284,7 +2253,7 @@
 </script>
 
 <pre><code class="language-json">&#123;
-  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/population.json&quot;&#125;,
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/population.json&quot;&#125;,
   &quot;transform&quot;: &#91;
     &#123;&quot;filter&quot;: &quot;datum.year &#61;&#61; 2000&quot;&#125;,
     &#123;&quot;calculate&quot;: &quot;datum.sex &#61;&#61; 2 ? &#39;Female&#39; : &#39;Male&#39;&quot;, &quot;as&quot;: &quot;gender&quot;&#125;
@@ -2440,7 +2409,7 @@
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         "data": {
-    "url": "/assets/data/cars.json"
+    "url": "/notebooks/VegaLite/data/cars.json"
   },
   "transform": [
     {
@@ -2815,7 +2784,7 @@
                 href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
             Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
             Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
-            <strong>&copy; Songtao Gui</strong>. Last modified: August 16, 2023.
+            <strong>&copy; Songtao Gui</strong>. Last modified: December 10, 2026.
           </p>
     </footer>
     

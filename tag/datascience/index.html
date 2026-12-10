@@ -9,7 +9,8 @@
 
     <link rel="icon" href="/assets/favicon.png">
 
-    
+    <link rel=stylesheet href="/css/site-search.css">
+
 <link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
     crossorigin=anonymous>
 <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
@@ -24,7 +25,6 @@
 <link rel=stylesheet href="/css/codeset.css">
 <link rel=stylesheet href="/css/admonition.css">
 <link rel=stylesheet href="/css/cv.css">
-<link rel=stylesheet href="/css/search-box.css">
 <link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
 <link rel=stylesheet href="/css/vega.css">
 
@@ -84,41 +84,19 @@
                 <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
             </ul>
         </div>
-        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
-        </div> -->
-        <!-- 基于bing site搜索: -->
-        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-            <form action="https://bing.com/search" id="searchForm">
-                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
+        <div class="navbar-search" data-pagefind-ignore>
+            <form class="navbar-search-form" role="search" autocomplete="off">
+                <input id="navbar-search-input" type="search" name="q" placeholder="Search this site, press Enter" aria-label="Search this site" aria-controls="navbar-search-results" disabled>
+                <button class="navbar-search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="navbar-search-input">
+                    <span aria-hidden="true"></span>
+                </button>
             </form>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
+            <div id="navbar-search-results" class="navbar-search-results" hidden>
+                <p class="navbar-search-status" role="status"></p>
+                <ul class="navbar-search-list"></ul>
+            </div>
         </div>
+        <script src="/libs/search/navbar-search.js" defer></script>
         <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
         <div class="nav-icon">
             <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
@@ -134,6 +112,7 @@
     </div>
 </nav>
 
+
     <span class="js-widget-page d-none"></span>
 
     
@@ -147,7 +126,7 @@
             <div class="article-style">
                 
 
-                <ul><li><a href="/notebooks/JuliaDataScience/MixedModels/">Julia数据科学系列-MixedModels包</a></li><li><a href="/notebooks/JuliaDataScience/DataFrames/">Julia数据科学系列-DataFrames包</a></li><li><a href="/notebooks/JuliaDataScience/PermutationTests/">Julia数据科学系列-PermuationTests包</a></li><li><a href="/notebooks/JuliaDataScience/HypothesisTests/">Julia数据科学系列-HypothesisTests包</a></li><li><a href="/notebooks/JuliaDataScience/">Julia 数据科学相关软件包用法</a></li><li><a href="/notebooks/JuliaDataScience/Bootstrap/">Julia数据科学系列-Bootstrap包</a></li><li><a href="/notebooks/JuliaDataScience/Clustering/">Julia数据科学系列-Clustering包</a></li><li><a href="/notebooks/JuliaDataScience/Distances/">Julia数据科学系列-Distances包</a></li><li><a href="/notebooks/JuliaDataScience/Distributions/">Julia数据科学系列-Distributions包</a></li><li><a href="/notebooks/JuliaDataScience/GLM/">Julia数据科学系列-GLM包</a></li><li><a href="/notebooks/JuliaDataScience/StatsBase/">Julia数据科学系列-StatsBase包</a></li><li><a href="/notebooks/JuliaDataScience/Statistics/">Julia数据科学系列-Statistics-julia统计标准库</a></li><li><a href="/notebooks/JuliaDataScience/Tidier/">Julia数据科学系列-TidierOrg</a></li><li><a href="/notebooks/JuliaDataScience/Queryverse/">Julia数据科学系列-Queryverse系列包</a></li></ul>
+                <ul><li><a href="/notebooks/JuliaDataScience/MixedModels/">Julia数据科学系列-MixedModels包</a></li><li><a href="/notebooks/JuliaDataScience/DataFrames/">Julia数据科学系列-DataFrames包</a></li><li><a href="/notebooks/JuliaDataScience/PermutationTests/">Julia数据科学系列-PermuationTests包</a></li><li><a href="/notebooks/JuliaDataScience/HypothesisTests/">Julia数据科学系列-HypothesisTests包</a></li><li><a href="/notebooks/JuliaDataScience/">Julia 数据科学相关软件包用法</a></li><li><a href="/notebooks/JuliaDataScience/StatsBase/">Julia数据科学系列-StatsBase包</a></li><li><a href="/notebooks/JuliaDataScience/Statistics/">Julia数据科学系列-Statistics-julia统计标准库</a></li><li><a href="/notebooks/JuliaDataScience/Tidier/">Julia数据科学系列-TidierOrg</a></li><li><a href="/notebooks/JuliaDataScience/Queryverse/">Julia数据科学系列-Queryverse系列包</a></li><li><a href="/notebooks/JuliaDataScience/Distributions/">Julia数据科学系列-Distributions包</a></li><li><a href="/notebooks/JuliaDataScience/Clustering/">Julia数据科学系列-Clustering包</a></li><li><a href="/notebooks/JuliaDataScience/GLM/">Julia数据科学系列-GLM包</a></li><li><a href="/notebooks/JuliaDataScience/Bootstrap/">Julia数据科学系列-Bootstrap包</a></li><li><a href="/notebooks/JuliaDataScience/Distances/">Julia数据科学系列-Distances包</a></li></ul>
 
                 <!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
 

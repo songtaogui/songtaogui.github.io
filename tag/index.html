@@ -42,7 +42,8 @@
         };
         window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
     </script> -->
-    
+    <link rel=stylesheet href="/css/site-search.css">
+
 <link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
     crossorigin=anonymous>
 <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
@@ -57,7 +58,6 @@
 <link rel=stylesheet href="/css/codeset.css">
 <link rel=stylesheet href="/css/admonition.css">
 <link rel=stylesheet href="/css/cv.css">
-<link rel=stylesheet href="/css/search-box.css">
 <link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
 <link rel=stylesheet href="/css/vega.css">
 
@@ -93,16 +93,6 @@
 </head>
 
 <body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
-    <!-- Swiftype -->
-    <script type="text/javascript">
-        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
-        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
-        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
-        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
-        
-        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
-    </script>
-    
      <!-- control the navbar of my blog -->
 <nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
     <div class=container>
@@ -133,41 +123,19 @@
                 <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
             </ul>
         </div>
-        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
-        </div> -->
-        <!-- 基于bing site搜索: -->
-        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-            <form action="https://bing.com/search" id="searchForm">
-                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
+        <div class="navbar-search" data-pagefind-ignore>
+            <form class="navbar-search-form" role="search" autocomplete="off">
+                <input id="navbar-search-input" type="search" name="q" placeholder="Search this site, press Enter" aria-label="Search this site" aria-controls="navbar-search-results" disabled>
+                <button class="navbar-search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="navbar-search-input">
+                    <span aria-hidden="true"></span>
+                </button>
             </form>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
+            <div id="navbar-search-results" class="navbar-search-results" hidden>
+                <p class="navbar-search-status" role="status"></p>
+                <ul class="navbar-search-list"></ul>
+            </div>
         </div>
+        <script src="/libs/search/navbar-search.js" defer></script>
         <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
         <div class="nav-icon">
             <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
@@ -181,7 +149,8 @@
         </div>
 
     </div>
-</nav> 
+</nav>
+ 
 
     <span class="js-widget-page d-none"></span>
 
@@ -203,13 +172,13 @@
 <hr />
 <div class="tagslist"><nobrs>
     <a href="/tag/antipatterns/" class="tag-link">
-        <img src="https://img.shields.io/badge/antipatterns-1-016C59.svg?style=for-the-badge&labelColor=8BCFC3" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/antipatterns-1-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/bash/" class="tag-link">
-        <img src="https://img.shields.io/badge/bash-2-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/bash-2-016C59.svg?style=for-the-badge&labelColor=8BCFC3" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
@@ -221,139 +190,139 @@
 &nbsp;
 <nobrs>
     <a href="/tag/biojulia/" class="tag-link">
-        <img src="https://img.shields.io/badge/biojulia-25-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/biojulia-25-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/bionano/" class="tag-link">
-        <img src="https://img.shields.io/badge/bionano-1-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/bionano-1-053061.svg?style=for-the-badge&labelColor=8B9ECF" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/blog/" class="tag-link">
-        <img src="https://img.shields.io/badge/blog-6-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/blog-6-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/clang/" class="tag-link">
-        <img src="https://img.shields.io/badge/clang-1-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/clang-1-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/codeskills/" class="tag-link">
-        <img src="https://img.shields.io/badge/codeskills-10-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/codeskills-10-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/codestyle/" class="tag-link">
-        <img src="https://img.shields.io/badge/codestyle-1-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/codestyle-1-053061.svg?style=for-the-badge&labelColor=8B9ECF" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/coding/" class="tag-link">
-        <img src="https://img.shields.io/badge/coding-26-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/coding-26-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/courses/" class="tag-link">
-        <img src="https://img.shields.io/badge/courses-8-542788.svg?style=for-the-badge&labelColor=f6ebfb" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/courses-11-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/cv/" class="tag-link">
-        <img src="https://img.shields.io/badge/cv-2-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/cv-2-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/datascience/" class="tag-link">
-        <img src="https://img.shields.io/badge/datascience-14-542788.svg?style=for-the-badge&labelColor=f6ebfb" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/datascience-14-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/doc/" class="tag-link">
-        <img src="https://img.shields.io/badge/doc-94-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/doc-93-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/docker/" class="tag-link">
-        <img src="https://img.shields.io/badge/docker-1-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/docker-1-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/evolution/" class="tag-link">
-        <img src="https://img.shields.io/badge/evolution-1-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/evolution-1-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/franklin/" class="tag-link">
-        <img src="https://img.shields.io/badge/franklin-6-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/franklin-6-542788.svg?style=for-the-badge&labelColor=f6ebfb" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/fzf/" class="tag-link">
-        <img src="https://img.shields.io/badge/fzf-1-542788.svg?style=for-the-badge&labelColor=f6ebfb" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/fzf-1-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/genetics/" class="tag-link">
-        <img src="https://img.shields.io/badge/genetics-30-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/genetics-30-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/genomics/" class="tag-link">
-        <img src="https://img.shields.io/badge/genomics-6-053061.svg?style=for-the-badge&labelColor=8B9ECF" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/genomics-6-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/idea/" class="tag-link">
-        <img src="https://img.shields.io/badge/idea-1-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/idea-1-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/info/" class="tag-link">
-        <img src="https://img.shields.io/badge/info-2-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/info-2-016C59.svg?style=for-the-badge&labelColor=8BCFC3" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/javascript/" class="tag-link">
-        <img src="https://img.shields.io/badge/javascript-8-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/javascript-8-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/julia/" class="tag-link">
-        <img src="https://img.shields.io/badge/julia-91-542788.svg?style=for-the-badge&labelColor=f6ebfb" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/julia-91-053061.svg?style=for-the-badge&labelColor=8B9ECF" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/latex/" class="tag-link">
-        <img src="https://img.shields.io/badge/latex-1-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/latex-1-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/linux/" class="tag-link">
-        <img src="https://img.shields.io/badge/linux-3-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/linux-3-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
@@ -365,13 +334,13 @@
 &nbsp;
 <nobrs>
     <a href="/tag/nutshell/" class="tag-link">
-        <img src="https://img.shields.io/badge/nutshell-1-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/nutshell-1-016C59.svg?style=for-the-badge&labelColor=8BCFC3" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/odgi/" class="tag-link">
-        <img src="https://img.shields.io/badge/odgi-1-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/odgi-1-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
@@ -389,79 +358,79 @@
 &nbsp;
 <nobrs>
     <a href="/tag/perl/" class="tag-link">
-        <img src="https://img.shields.io/badge/perl-1-542788.svg?style=for-the-badge&labelColor=f6ebfb" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/perl-1-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/pipeline/" class="tag-link">
-        <img src="https://img.shields.io/badge/pipeline-1-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/pipeline-1-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/plot/" class="tag-link">
-        <img src="https://img.shields.io/badge/plot-2-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/plot-2-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/programming/" class="tag-link">
-        <img src="https://img.shields.io/badge/programming-3-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/programming-3-542788.svg?style=for-the-badge&labelColor=f6ebfb" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/r/" class="tag-link">
-        <img src="https://img.shields.io/badge/r-1-053061.svg?style=for-the-badge&labelColor=8B9ECF" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/r-1-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/random/" class="tag-link">
-        <img src="https://img.shields.io/badge/random-2-505050.svg?style=for-the-badge&labelColor=AAA5A5" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/random-2-053061.svg?style=for-the-badge&labelColor=8B9ECF" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/science/" class="tag-link">
-        <img src="https://img.shields.io/badge/science-1-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/science-1-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/singularity/" class="tag-link">
-        <img src="https://img.shields.io/badge/singularity-1-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/singularity-1-542788.svg?style=for-the-badge&labelColor=f6ebfb" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/skill/" class="tag-link">
-        <img src="https://img.shields.io/badge/skill-14-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/skill-14-38598b.svg?style=for-the-badge&labelColor=DADAEB" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/statistics/" class="tag-link">
-        <img src="https://img.shields.io/badge/statistics-15-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/statistics-15-053061.svg?style=for-the-badge&labelColor=8B9ECF" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/system/" class="tag-link">
-        <img src="https://img.shields.io/badge/system-9-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/system-9-016C59.svg?style=for-the-badge&labelColor=8BCFC3" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/tips/" class="tag-link">
-        <img src="https://img.shields.io/badge/tips-1-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/tips-1-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
 <nobrs>
     <a href="/tag/vegalite/" class="tag-link">
-        <img src="https://img.shields.io/badge/vegalite-6-053061.svg?style=for-the-badge&labelColor=8B9ECF" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/vegalite-6-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
@@ -473,7 +442,7 @@
 &nbsp;
 <nobrs>
     <a href="/tag/wga/" class="tag-link">
-        <img src="https://img.shields.io/badge/wga-1-BF5B17.svg?style=for-the-badge&labelColor=CFB98B" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/wga-1-00441B.svg?style=for-the-badge&labelColor=8BCFA6" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;
@@ -485,7 +454,7 @@
 &nbsp;
 <nobrs>
     <a href="/tag/wrapper/" class="tag-link">
-        <img src="https://img.shields.io/badge/wrapper-1-053061.svg?style=for-the-badge&labelColor=8B9ECF" style="display: inline-block;" align="center">
+        <img src="https://img.shields.io/badge/wrapper-1-FB9A99.svg?style=for-the-badge&labelColor=D8B1BD" style="display: inline-block;" align="center">
     </a>
 </nobrs>
 &nbsp;

@@ -5,40 +5,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="Songtao Gui">
-    <meta name="description" content="Julia 数据科学相关软件包用法">
+    <meta name="description" content="Linux系统使用介绍">
 
     <link rel="icon" href="/assets/favicon.png">
 
-    
-<link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
-    crossorigin=anonymous>
-<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
-    crossorigin=anonymous>
-<link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.5.1/leaflet.css" crossorigin=anonymous>
-<link rel="stylesheet" href="/libs/fonts/site-fonts.css">
-<!-- locally served -->
-<link rel="stylesheet" href="/css/pure.css">
-<link rel=stylesheet href="/libs/academic/academic.min.css">
-<link rel="stylesheet" href="/css/layout.css">
-<link rel="stylesheet" href="/css/extra.css">
-<link rel=stylesheet href="/css/codeset.css">
-<link rel=stylesheet href="/css/admonition.css">
-<link rel=stylesheet href="/css/cv.css">
-<link rel=stylesheet href="/css/search-box.css">
-<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
-<link rel=stylesheet href="/css/vega.css">
-
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-<!-- nutshell + highlight + katex + plotly -->
-
-
-
-
-
-
+    <link rel=stylesheet href="/css/site-search.css">
  
 <!-- end for isnotdef revealslide -->
+
+
+<!-- reveal.js related -->
+<link rel="stylesheet" href="/libs/katex/katex.min.css">
+<link rel=stylesheet href="/css/admonition-reveal.css">
+<link rel="icon" href="/assets/favicon-bright.svg">
+<link rel="stylesheet" href="/libs/reveal/dist/reset.css">
+<link rel="stylesheet" href="/libs/reveal/dist/reveal.css">
+<link rel="stylesheet" href="/libs/reveal/plugin/chalkboard/style.css">
+<link rel="stylesheet" href="/libs/reveal/plugin/customcontrols/style.css">
+<link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
+
+
+    <link rel="stylesheet" href="/libs/reveal/dist/theme/SDAU.css"> 
+<!-- Theme used for syntax highlighted code -->
+<link rel="stylesheet" href="/libs/reveal/plugin/highlight/atom-one.css">
+<!-- end reveal.js related -->
+
+<link rel="stylesheet" href="/css/darkmode.css">
 
 
 <!-- end for isdef revealslide -->
@@ -47,7 +39,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"
         integrity="sha256-Md1qLToewPeKjfAHU1zyPwOutccPAm5tahnaw7Osw0A=" crossorigin=anonymous async></script>
 
-     <title>Julia 数据科学相关软件包用法</title> 
+     <title>Linux系统使用介绍</title> 
 
 </head>
 
@@ -84,41 +76,19 @@
                 <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
             </ul>
         </div>
-        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
-        </div> -->
-        <!-- 基于bing site搜索: -->
-        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-            <form action="https://bing.com/search" id="searchForm">
-                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
+        <div class="navbar-search" data-pagefind-ignore>
+            <form class="navbar-search-form" role="search" autocomplete="off">
+                <input id="navbar-search-input" type="search" name="q" placeholder="Search this site, press Enter" aria-label="Search this site" aria-controls="navbar-search-results" disabled>
+                <button class="navbar-search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="navbar-search-input">
+                    <span aria-hidden="true"></span>
+                </button>
             </form>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
+            <div id="navbar-search-results" class="navbar-search-results" hidden>
+                <p class="navbar-search-status" role="status"></p>
+                <ul class="navbar-search-list"></ul>
+            </div>
         </div>
+        <script src="/libs/search/navbar-search.js" defer></script>
         <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
         <div class="nav-icon">
             <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
@@ -133,6 +103,7 @@
 
     </div>
 </nav>
+
 
     <span class="js-widget-page d-none"></span>
 
@@ -152,85 +123,120 @@
                 <!-- control the foot of the page, dynamic load related scripts based on variables in md head -->
 
 
-
-
+ <!-- seperate reveal.js scripts so that I can control it with 'revealslide=true' in the md file -->
 
 </div>
 
-<!--article container -->
-</article>
-
-
-<!-- CONTENT ENDS HERE -->
-
-
-
-<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
-    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>
-<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js
-    integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin=anonymous></script>
-<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js
-    integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin=anonymous></script>
-<script src=https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js
-    integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin=anonymous></script>
-<script src="/libs/academic/academic.min.js"></script>
-<script src="/libs/pure/ui.js"></script>
-
-</body>
-
- <!-- add back to top button to the end of the page -->
-<a class="js-back-to-top back-to-top-button" href="#">
-    <img src="/assets/img/up.svg" style="width: 100px;">
-</a>
-<!-- <button class="js-back-to-top back-to-top-button" title="BackToTop">︽</button> -->
-<script src="https://cdn.staticfile.org/jquery/2.2.4/jquery.min.js"></script>
+<script src="/libs/reveal/dist/reveal.js"></script>
+<script src="/libs/reveal/plugin/notes/notes.js"></script>
+<script src="/libs/reveal/plugin/markdown/markdown.js"></script>
+<script src="/libs/reveal/plugin/highlight/highlight.js"></script>
+<script src="/libs/reveal/plugin/search/search.js"></script>
+<script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script src="/libs/katex/reveal-local.js"></script>
+<script src="/libs/reveal/plugin/animate/plugin.js"></script>
+<script src="/libs/reveal/plugin/animate/svg.min.js"></script>
+<script src="/libs/reveal/plugin/chalkboard/plugin.js"></script>
+<script src="/libs/reveal/plugin/customcontrols/plugin.js"></script>
+<script src="/libs/reveal/plugin/chart/chart.min.js"></script>
+<script src="/libs/reveal/plugin/chart/plugin.js"></script>
+<!-- <script src="/libs/reveal/plugin/reveald3/plugin.js"></script> -->
 <script>
-    $(function () {
-        var $win = $(window);
-        var $backToTop = $('.js-back-to-top');
-        // show the button when the user scrolls past 100 pixels
-        $win.scroll(function () {
-            if ($win.scrollTop() > 100) {
-                $backToTop.show();
-            } else {
-                $backToTop.hide();
-            }
-        });
-        // when the user clicks on the button, scroll to the top of the document
-        $backToTop.click(function () {
-            $('html, body').animate({
-                scrollTop: 0
-            }, 200);
-        });
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+        hash: true,
+        width: 1400,
+        height: 700,
+        margin: 0.04,
+        center: false,
+        controls: true,
+        // controlsTutorial: true,
+        disableLayout: false,
+        slideNumber: 'c/t',
+        showSlideNumber: 'all', // all | print | speaker
+        touch: true,
+        // Learn about plugins: https://revealjs.com/plugins/
+        plugins: [ 
+            RevealMarkdown,
+            RevealHighlight,
+            RevealNotes,
+            RevealLocalMath,
+            RevealSearch,
+            RevealAnimate,
+            RevealCustomControls,
+            RevealChalkboard,
+            RevealChart,
+            // Reveald3
+        ],
+        animate: {
+            autoplay: true
+        },
+        chalkboard: {
+            boardmarkerWidth: 3,
+            chalkWidth: 7,
+            chalkEffect: 1.0,
+            storage: null,
+            src: null,
+            readOnly: undefined,
+            transition: 800,
+            theme: "whiteboard", // whiteboard, chalkboard
+            // background: ['rgba(127,127,127,.1)', path + 'img/blackboard.png'],
+            // background: ['rgba(127,127,127,.1)', path + 'img/whiteboard.png'],
+            grid: { color: '#F0F0F0', distance: 80, width: 1 },
+            eraser: { src: path + 'img/sponge.png', radius: 20 },
+            boardmarkers : [
+                { color: 'rgba(50,50,50,1)', cursor: 'url(' + path + 'img/boardmarker-black.png), auto'},
+                { color: 'rgba(30,144,255, 1)', cursor: 'url(' + path + 'img/boardmarker-blue.png), auto'},
+                { color: 'rgba(220,20,60,1)',   cursor: 'url(' + path + 'img/boardmarker-red.png), auto'},
+                { color: 'rgba(50,205,50,1)',   cursor: 'url(' + path + 'img/boardmarker-green.png), auto'},
+                { color: 'rgba(255,140,0,1)',   cursor: 'url(' + path + 'img/boardmarker-orange.png), auto'},
+                { color: 'rgba(150,0,20150,1)', cursor: 'url(' + path + 'img/boardmarker-purple.png), auto'},
+                { color: 'rgba(255,220,0,1)',   cursor: 'url(' + path + 'img/boardmarker-yellow.png), auto'}
+            ],
+            chalks: [
+                { color: 'rgba(50,50,50,1)', cursor: 'url(' + path + 'img/chalk-white.png), auto'},
+                { color: 'rgba(30,144,255, 1)', cursor: 'url(' + path + 'img/chalk-blue.png), auto'},
+                { color: 'rgba(220,20,60,1)',   cursor: 'url(' + path + 'img/chalk-red.png), auto'},
+                { color: 'rgba(50,205,50,1)',   cursor: 'url(' + path + 'img/chalk-green.png), auto'},
+                { color: 'rgba(255,140,0,1)',   cursor: 'url(' + path + 'img/chalk-orange.png), auto'},
+                { color: 'rgba(150,0,20150,1)', cursor: 'url(' + path + 'img/chalk-purple.png), auto'},
+                { color: 'rgba(255,220,0,1)',   cursor: 'url(' + path + 'img/chalk-yellow.png), auto'}
+            ]
+        },
+        customcontrols: {
+            controls: [
+                {
+                    icon: '<i class="fa fa-file"></i>',
+                    title: 'Blackboard (B)',
+                    action: 'RevealChalkboard.toggleChalkboard();'
+                },
+                {
+                    icon: '<i class="fa fa-pencil"></i>',
+                    title: 'Canvas (C)',
+                    action: 'RevealChalkboard.toggleNotesCanvas();'
+                }
+            ]
+        },
+        chart: {
+            defaults: {
+                color: '#090909', // color of labels
+                scale: {
+                    // beginAtZero: true,
+                    // ticks: { stepSize: 5 },
+                    grid: { color: "#dfdfdf" }, // color of grid lines
+                },
+            },
+            line: {
+                borderColor: ["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"],
+            },
+            bar: { backgroundColor: ["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"] },
+            pie: { backgroundColor: [["#377EB8", "#9E0142", "#4DAF4A", "#984EA3", "#FF7F00", "#E6AB02", "#F781BF", "#999999"]] },
+        },
     });
 </script>
-<style>
-    /* back to top button */
-    .back-to-top-button {
-        display: none;
-        position: fixed;
-        width: 50px;
-        bottom: 3%;
-        right: 3%;
-        z-index: 99;
-        font-size: 15px;
-        border: 0px solid #696969;
-        background-color: #fff;
-        color: #222222;
-        outline: none;
-        cursor: pointer;
-        padding: 7px;
-        border-radius: 40px;
-    }
-
-    .back-to-top-button:hover {
-        background-color: #c0dbf5;
-        color: #fff;
-    }
-</style> 
-
-
+</body>
 </html>
-
-
-
+ 

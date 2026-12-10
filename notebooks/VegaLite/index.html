@@ -10,14 +10,15 @@
     <meta name="author" content="Songtao Gui">
 
     
-    <meta name="description" content="Vega-Lite系列: 01_view
+    <meta name="description" content="Learning Vega-Lite: the future of my scientific 
+plot tool.
 ">
     
 
     
     
-    <meta name="keywords" content="Vega-Lite文档: 01_view">
-    <title>Vega-Lite文档: 01_view</title>
+    <meta name="keywords" content="Vega-Lite语法介绍">
+    <title>Vega-Lite语法介绍</title>
     
 
     <link rel="icon" href="/assets/favicon.svg">
@@ -45,7 +46,8 @@
         };
         window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
     </script> -->
-    
+    <link rel=stylesheet href="/css/site-search.css">
+
 <link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
     crossorigin=anonymous>
 <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
@@ -60,7 +62,6 @@
 <link rel=stylesheet href="/css/codeset.css">
 <link rel=stylesheet href="/css/admonition.css">
 <link rel=stylesheet href="/css/cv.css">
-<link rel=stylesheet href="/css/search-box.css">
 <link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
 <link rel=stylesheet href="/css/vega.css">
 
@@ -69,7 +70,6 @@
 <!-- nutshell + highlight + katex + plotly -->
 
 
-    <link rel=stylesheet href="/libs/highlight/styles/atom-one-light.min.css"> 
 
 
 
@@ -97,16 +97,6 @@
 </head>
 
 <body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
-    <!-- Swiftype -->
-    <script type="text/javascript">
-        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
-        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
-        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
-        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
-        
-        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
-    </script>
-    
      <!-- control the navbar of my blog -->
 <nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
     <div class=container>
@@ -137,41 +127,19 @@
                 <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
             </ul>
         </div>
-        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
-        </div> -->
-        <!-- 基于bing site搜索: -->
-        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-            <form action="https://bing.com/search" id="searchForm">
-                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
+        <div class="navbar-search" data-pagefind-ignore>
+            <form class="navbar-search-form" role="search" autocomplete="off">
+                <input id="navbar-search-input" type="search" name="q" placeholder="Search this site, press Enter" aria-label="Search this site" aria-controls="navbar-search-results" disabled>
+                <button class="navbar-search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="navbar-search-input">
+                    <span aria-hidden="true"></span>
+                </button>
             </form>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
+            <div id="navbar-search-results" class="navbar-search-results" hidden>
+                <p class="navbar-search-status" role="status"></p>
+                <ul class="navbar-search-list"></ul>
+            </div>
         </div>
+        <script src="/libs/search/navbar-search.js" defer></script>
         <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
         <div class="nav-icon">
             <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
@@ -185,14 +153,15 @@
         </div>
 
     </div>
-</nav> 
+</nav>
+ 
 
     <span class="js-widget-page d-none"></span>
 
     
     <article class=article>
         <div class="article-container pt-3">
-             <h1>Vega-Lite文档: 01_view</h1> 
+             <h1>Vega-Lite语法介绍</h1> 
         </div>
         
         <div class="article-container">
@@ -247,11 +216,11 @@
 
 <div class="card experience course">
 <div class=card-body>
-<span class="Sadmon Sadmon-tip" style="padding-left:0.1em;padding-right:0.3em;padding-top:0.1em">3</span>
+<span class="Sadmon Sadmon-note" style="padding-left:0.1em;padding-right:0.3em;padding-top:0.1em">3</span>
 
 <span style="padding-left:0em;padding-right:0.5em;padding-top:0.1em">
     <a class=card-link href="/notebooks/VegaLite/03_transform" rel=noopener>
-    <span class="sadmon sadmon-tip">Vega-Lite文档: 03_transform</span>
+    <span class="sadmon sadmon-note">Vega-Lite文档: 03_transform</span>
 </a>
 
 </span>
@@ -266,11 +235,11 @@
 
 <div class="card experience course">
 <div class=card-body>
-<span class="Sadmon Sadmon-warn" style="padding-left:0.1em;padding-right:0.3em;padding-top:0.1em">4</span>
+<span class="Sadmon Sadmon-info" style="padding-left:0.1em;padding-right:0.3em;padding-top:0.1em">4</span>
 
 <span style="padding-left:0em;padding-right:0.5em;padding-top:0.1em">
     <a class=card-link href="/notebooks/VegaLite/04_trigger_projection" rel=noopener>
-    <span class="sadmon sadmon-warn">Vega-Lite文档: 04_trigger_projection</span>
+    <span class="sadmon sadmon-info">Vega-Lite文档: 04_trigger_projection</span>
 </a>
 
 </span>
@@ -351,10 +320,7 @@
 
 <!-- CONTENT ENDS HERE -->
 
- <!-- seperate highlight.js so that I can control it with 'hascode=true' in the md file -->
-<script src="/libs/highlight/highlight.min.js"></script>
-<script>hljs.initHighlightingOnLoad();hljs.configure({tabReplace: '    '});</script>
- 
+
 
 <script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js
     integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin=anonymous></script>

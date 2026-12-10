@@ -45,7 +45,8 @@
         };
         window.addEventListener('DOMContentLoaded', addDarkmodeWidget);
     </script> -->
-    
+    <link rel=stylesheet href="/css/site-search.css">
+
 <link rel=stylesheet href="/libs/fontawesome-5/css/all.min.css"
     crossorigin=anonymous>
 <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"
@@ -60,7 +61,6 @@
 <link rel=stylesheet href="/css/codeset.css">
 <link rel=stylesheet href="/css/admonition.css">
 <link rel=stylesheet href="/css/cv.css">
-<link rel=stylesheet href="/css/search-box.css">
 <link rel="stylesheet" href="/libs/fontawesome-4/css/font-awesome.css">
 <link rel=stylesheet href="/css/vega.css">
 
@@ -97,16 +97,6 @@
 </head>
 
 <body id=top data-spy="scroll" data-offset="70" data-target=#navbar-main>
-    <!-- Swiftype -->
-    <script type="text/javascript">
-        (function(w,d,t,u,n,s,e){w['SwiftypeObject']=n;w[n]=w[n]||function(){
-        (w[n].q=w[n].q||[]).push(arguments);};s=d.createElement(t);
-        e=d.getElementsByTagName(t)[0];s.async=1;s.src=u;e.parentNode.insertBefore(s,e);
-        })(window,document,'script','//s.swiftypecdn.com/install/v2/st.js','_st');
-        
-        _st('install','J57vdqtTa8oYL-ikpKNG','2.0.0');
-    </script>
-    
      <!-- control the navbar of my blog -->
 <nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id=navbar-main>
     <div class=container>
@@ -137,41 +127,19 @@
                 <li class=nav-item><a class=nav-link href="/tag/"><span>Tags</span></a></li>
             </ul>
         </div>
-        <!-- <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-                <input type="text" class="st-default-search-input" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
-        </div> -->
-        <!-- 基于bing site搜索: -->
-        <div class="nav-linksmall d-none d-lg-inline-flex inputBox">
-            <form action="https://bing.com/search" id="searchForm">
-                <input type="text" name="q" value="" placeholder="Input then press ENTER" value="" required>
-                <div class="search"></div>
+        <div class="navbar-search" data-pagefind-ignore>
+            <form class="navbar-search-form" role="search" autocomplete="off">
+                <input id="navbar-search-input" type="search" name="q" placeholder="Search this site, press Enter" aria-label="Search this site" aria-controls="navbar-search-results" disabled>
+                <button class="navbar-search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="navbar-search-input">
+                    <span aria-hidden="true"></span>
+                </button>
             </form>
-            <script>
-                var searchForm = document.getElementById('searchForm');
-                searchForm.onsubmit = function () {
-                    var url = this.action;
-                    var q = this.children['q'].value;
-                    var q = 'site:songtaogui.github.io+' + q
-                    // var site = this.children['site'].value;
-                    var url = url + '?q=' + q;
-                    window.open(url,'__blank');
-                    return false;
-                };
-            </script>
+            <div id="navbar-search-results" class="navbar-search-results" hidden>
+                <p class="navbar-search-status" role="status"></p>
+                <ul class="navbar-search-list"></ul>
+            </div>
         </div>
+        <script src="/libs/search/navbar-search.js" defer></script>
         <!-- <div class="nav-icon d-none d-lg-inline-flex"> -->
         <div class="nav-icon">
             <a class=nav-linksmall href="/giants" target="_blank"><span><img class="nav-img"
@@ -185,7 +153,8 @@
         </div>
 
     </div>
-</nav> 
+</nav>
+ 
 
     <span class="js-widget-page d-none"></span>
 
@@ -282,7 +251,7 @@
 <pre><code class="language-json">&#123;
   &quot;background&quot;: &quot;#FFDD&quot;,
   &quot;view&quot;: &#123;&quot;fill&quot;: &quot;#92388850&quot;, &quot;stroke&quot;:&quot;#923&quot;,&quot;strokeWidth&quot;:4&#125;,
-  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/cars.json&quot;&#125;,
+  &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/cars.json&quot;&#125;,
   &quot;mark&quot;: &quot;point&quot;,
   &quot;encoding&quot;: &#123;
     &quot;x&quot;: &#123;&quot;field&quot;: &quot;Horsepower&quot;, &quot;type&quot;: &quot;quantitative&quot;&#125;,
@@ -300,7 +269,7 @@
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         "background": "#FFDD",
     "view": {"fill": "#92388850", "stroke":"#923","strokeWidth":4},
-    "data": {"url": "/assets/data/cars.json"},
+    "data": {"url": "/notebooks/VegaLite/data/cars.json"},
     "mark": "point",
     "encoding": {
         "x": {"field": "Horsepower", "type": "quantitative"},
@@ -322,7 +291,7 @@
 <td id="lov" height=90% style="width:60%">
 </p>
 <pre><code class="language-json">&#123;
-    &quot;data&quot;: &#123; &quot;url&quot;: &quot;/assets/data/population.json&quot;&#125;,
+    &quot;data&quot;: &#123; &quot;url&quot;: &quot;/notebooks/VegaLite/data/population.json&quot;&#125;,
     &quot;transform&quot;: &#91;&#123;
         &quot;filter&quot;: &quot;datum.year &#61;&#61; 2000&quot;
     &#125;&#93;,
@@ -343,7 +312,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": { "url": "/assets/data/population.json"},
+        "data": { "url": "/notebooks/VegaLite/data/population.json"},
     "transform": [{
         "filter": "datum.year == 2000"
     }],
@@ -380,7 +349,7 @@
 <pre><code class="language-json">&#123;
     &quot;width&quot;: 200,
     &quot;height&quot;: 200,
-    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/assets/data/cars.json&quot;&#125;,
+    &quot;data&quot;: &#123;&quot;url&quot;: &quot;/notebooks/VegaLite/data/cars.json&quot;&#125;,
     &quot;mark&quot;: &quot;bar&quot;,
     &quot;encoding&quot;:&#123;
         &quot;x&quot;: &#123;&quot;field&quot;: &quot;Origin&quot;&#125;,
@@ -398,7 +367,7 @@
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         "width": 200,
     "height": 200,
-    "data": {"url": "/assets/data/cars.json"},
+    "data": {"url": "/notebooks/VegaLite/data/cars.json"},
     "mark": "bar",
     "encoding":{
         "x": {"field": "Origin"},
@@ -656,7 +625,7 @@
     var opt = {renderer: "svg", actions: true};
     var vlSpec = {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        "data": {"url": "/assets/data/movies.json"},
+        "data": {"url": "/notebooks/VegaLite/data/movies.json"},
     "facet": {"column": {"field": "MPAA Rating"}},
     "spec": {
         "width": 75,
@@ -711,7 +680,7 @@
                 href="https://julialang.org" target="_blank" rel="noopener">Julia</a>.<br>
             Texts are licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
             Codes are licensed under the <a href="https://mit-license.org/">MIT License</a>.<br>
-            <strong>&copy; Songtao Gui</strong>. Last modified: August 16, 2023.
+            <strong>&copy; Songtao Gui</strong>. Last modified: December 10, 2026.
           </p>
     </footer>
     
